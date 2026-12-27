@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102640">
+<title>C109 D3 · 12 月 31 日选摊与导购</title>
+<style>
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 14px;background:#e4e9e6;padding:4px;border-radius:12px}
+.days a{display:flex;align-items:baseline;justify-content:center;gap:9px;font-size:14px;font-weight:640;padding:9px 0;color:#39576a;text-decoration:none;border-radius:9px;line-height:1.4}
+.days a:hover{background:#fff9}.days a[aria-current]{color:#fff;background:#102640}
+.days b{font:900 17px Arial}.days span{font-weight:560;font-size:13px}
+@media(max-width:600px){.days{margin-bottom:10px;gap:3px}.days a{display:block;text-align:center;font-size:12px;padding:6px 0}.days b{font-size:14px;margin-right:4px}.days span{display:block;font-size:11px}}
+*{box-sizing:border-box}:root{--ink:#102640;--paper:#f7f6ef;--muted:#526678;--hot:#bb3c1c;--line:#d4dbd8;--sea:#10635f;--card:#fffefa;--blue:#125e83}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 system-ui,"Microsoft Yahei",sans-serif;overflow-wrap:anywhere;padding-bottom:calc(106px + env(safe-area-inset-bottom))}.home{padding:0}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.34;letter-spacing:-.025em}h1{font-size:clamp(24px,4vw,32px)}h2{font-size:23px;margin:12px 0}h3{font-size:18px}a{color:var(--blue);text-underline-offset:3px}button,select,input,textarea,.tools a{border:1px solid var(--line);border-radius:9px;background:var(--card);color:inherit;font:inherit;min-width:0;padding:9px 13px;min-height:42px}input[type=search],textarea{width:100%;font-size:16px;background:white}textarea{display:block;margin:5px 0}button,select,.tools a,summary{cursor:pointer;font-weight:650;font-size:14px;touch-action:manipulation}button:hover,.tools a:hover,select:hover{border-color:#869397}button[disabled]{opacity:.52;cursor:default}button[aria-pressed=true],.main,.dock a.on,.tools .on{background:var(--ink);color:white;border-color:var(--ink)}.text{border:none;color:var(--blue);background:none;padding:5px}.wrap{width:min(1100px,93%);margin:auto}header{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:8}header+.wrap{padding-top:18px}
+.bar,.line,.tools,.seg,.pickbar .wrap,.dock,.filters>div,.row,.meta{display:flex;align-items:center;gap:10px}.bar{min-height:60px}.bar>span,.line>span,small,.hint,footer,.pref,#companyTip,#storage{color:var(--muted);font-size:13px}.bar>span{font:bold 14px monospace}.bar button{padding:5px 9px;font-size:13px;min-height:35px}.bar button:first-of-type,.home .bar a{margin-left:auto}.word{font:italic 1000 27px Arial;letter-spacing:-1px;color:var(--ink);text-decoration:none}.word i{font:800 15px system-ui;color:var(--hot);letter-spacing:0}.line{justify-content:space-between;margin:16px 0 9px}.line a{font-weight:700}.tools,.row,.meta{flex-wrap:wrap}.tools{gap:8px;margin:12px 0}.tools a{text-decoration:none;color:var(--blue)}
+.hero{position:relative;overflow:hidden;background:#102640;border-radius:20px;color:#fffaf0}.hero>div:first-child{position:relative;padding:4% 5%;z-index:1}.hero small,.intro small{font:700 12px monospace;letter-spacing:.1em;color:#b0dce2}.hero h1{font:950 clamp(38px,5.6vw,72px)/1.2 system-ui;margin:13px 0 21px;letter-spacing:-.05em}.hero h1 span{font-weight:520;margin-left:.2em}.hero p{font-weight:660;letter-spacing:.05em}.art{position:absolute;right:0;bottom:0;width:47%}.art svg{display:block;width:100%}
+.tickets{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.tickets a{--color:var(--hot);display:flex;flex-direction:column;background:var(--card);border-radius:13px;border:1px solid var(--line);border-top:5px solid var(--color);padding:20px 22px 15px;text-decoration:none;color:var(--ink);transition:transform .16s}.tickets a:nth-child(2){--color:var(--sea)}.tickets a:last-child{--color:#545292}.tickets a:hover{transform:translateY(-3px);border-color:var(--color)}.tickets em{display:flex;justify-content:space-between;align-items:center;font:800 14px monospace;letter-spacing:.1em;color:var(--color)}.tickets i{font:600 22px Arial}.tickets b{font:900 42px/1.3 Arial;letter-spacing:-.04em}.tickets small{font:700 15px system-ui}.tickets p,.info p,#explain p{margin:10px 0;color:var(--muted)}.tickets p{font-size:14px;flex:1}.tickets strong{border-top:1px dashed #b8c4c5;margin-top:7px;padding-top:12px;font-size:13px;color:var(--color)}.info{margin:28px 0}.intro{border-radius:14px;background:var(--ink);padding:22px 26px;color:var(--card)}.intro h1{margin:5px 0}.intro p{color:#d2e5ed}.pickbar,.dock{position:fixed;bottom:0;left:0;right:0;background:var(--card);z-index:7;border-top:1px solid var(--line);padding:10px 2vw calc(10px + env(safe-area-inset-bottom))}.pickbar .wrap,.dock{justify-content:space-between}.pickbar span{font-size:14px;color:var(--sea);font-weight:700}.pickbar button{margin-left:7px}.pickbar .main{background:var(--hot);border-color:var(--hot)}
+#interests h3{margin:22px 0 8px}#interests .grid{grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px}#interests button{text-align:left;position:relative;padding:11px 10px 10px 13px;line-height:1.35}#interests button b{display:block;padding-right:15px}#interests button:after{position:absolute;content:"＋";right:9px;top:9px;color:#577586}#interests button[aria-pressed=true]:after{content:"✓";color:#c4f4cb}#interests small{font-size:12px;display:block;margin-top:5px;font-weight:500}#interests button[aria-pressed=true] small{color:#c2dce3}
+.seg{background:#e4e9e6;border-radius:10px;gap:3px;padding:3px}.seg button{border:0;padding:6px 14px;min-height:36px;background:none}.seg button[aria-pressed=true]{background:var(--ink)}.pref{margin-bottom:15px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.filters{padding:12px;background:#e8eeeb;border-radius:13px}.filters>div{margin-top:8px}.filters select{flex:1}.filters button[aria-pressed=true]{background:var(--hot);border-color:var(--hot)}
+article,.panel,details{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:10px 0}article{display:flex;flex-direction:column;gap:9px;margin:0}article .row{margin-top:auto;gap:6px;padding-top:6px}article p,.panel p{font-size:14px;color:#43596b}article h3{font-size:17px;margin:5px 0}.meta{gap:6px;font-size:13px;color:var(--sea)}.meta b{font-size:17px;color:var(--blue)}.tag{background:#e5eeef;color:#315368;padding:3px 7px;border-radius:5px;font-size:12px;font-weight:650;display:inline-block}.only{background:#ffe3d8;color:#a22d13}.bonus{background:#ffefc9;color:#765007}.limited{background:#e9e2f6;color:#5e4293}.money{white-space:nowrap;font-size:17px;font-weight:800}.row .money{margin-right:auto}.row button{font-size:13px;padding:6px 10px;min-height:38px}.row a,.meta a{font-size:13px}.summary{display:flex;gap:14px}.summary>div{flex:1}.thumb{padding:0;background:#e9eeed;width:90px;height:116px;border:none;overflow:hidden;flex-shrink:0}.thumb img{width:100%;height:100%;object-fit:contain}.dock{justify-content:center;gap:min(6vw,74px)}.dock a{font-weight:700;text-decoration:none;border-radius:10px;color:inherit;padding:10px 14px}.dock i{font:800 12px monospace;background:#ff7853;color:#14243b;border-radius:6px;padding:2px 5px}#tip{margin:8px 0 14px}#summary{font-size:22px;font-weight:800}footer{margin:32px auto 16px;padding:18px 0;border-top:1px solid var(--line)}#toast:not(:empty){position:fixed;bottom:108px;left:50%;transform:translateX(-50%);z-index:12;background:var(--ink);color:white;padding:9px 15px;border-radius:10px;width:max-content;max-width:92vw}input[type=number]{width:70px}input[type=checkbox]{height:19px;width:19px;vertical-align:middle;accent-color:var(--sea)}.done{text-decoration:line-through;color:var(--muted)}
+dialog{border:0;border-radius:14px;background:var(--paper);color:var(--ink);padding:0;width:min(730px,97vw);max-width:none;max-height:94dvh}dialog::backdrop{background:#081e34bc}dialog .bar{position:sticky;top:0;background:var(--ink);color:white;padding:8px 14px;z-index:1}dialog button#close{color:var(--ink);flex-shrink:0}body:has(dialog[open]){overflow:hidden}#body{padding:14px}#body input:not([type=checkbox]){width:100%;margin:6px 0}.viewer,.mapview{overflow:auto;overscroll-behavior:contain;background:#e5ebe8;border-radius:10px;max-height:64dvh}.viewer img{display:block;width:100%;margin:auto}.mapview{height:54dvh;cursor:grab}.sheet{position:relative}.sheet img{display:block;width:100%;height:auto}.pin{position:absolute;transform:translate(-50%,-100%);font:bold 13px Arial;color:white;background:#146496;border:2px solid white;border-radius:20px 20px 20px 0;padding:0;width:29px;height:29px;min-height:0;box-shadow:0 1px 6px #10264061}.pin.focus{z-index:3;background:var(--hot);outline:3px solid #ffcb60}.pin:after{content:'';position:absolute;top:100%;left:50%;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:100%;border:2px solid white;background:#c44020}.directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:6px;margin:10px 0}.directory button{text-align:left;font-weight:500}.directory b{color:var(--blue);margin-right:6px}.directory button.on{border-color:var(--hot);background:#fff0df}#atlas svg{width:100%;max-width:740px;display:block;margin:auto}.alert{background:#fff0df;padding:12px 15px;border-radius:9px;margin:10px 0;color:#773d1a}.dock[hidden],[hidden]{display:none!important}
+@media(max-width:800px){.grid,.tickets{grid-template-columns:1fr}.tickets a{display:grid;grid-template-columns:92px 1fr;gap:4px 13px;padding:14px;border-top:1px solid var(--line);border-left:5px solid var(--color)}.tickets em{grid-area:1/1}.tickets h3{grid-area:1/2}.tickets b{grid-area:2/1;font-size:28px}.tickets small{display:block;font-size:13px}.tickets p{grid-area:2/2;margin:0;font-size:13px}.tickets strong{grid-column:1/-1;padding-top:7px;margin-top:4px;font-size:12px}.tickets{gap:10px}}
+@media(max-width:600px){body{font-size:14px}.bar{min-height:50px;gap:6px}.bar button{font-size:12px;padding:5px 8px}.word{font-size:23px}.bar>span{display:none}.hero>div:first-child{padding:19px 16px 26px}.hero h1{font-size:clamp(29px,8.4vw,42px);margin:9px 0 17px}.art{width:59%;right:-6%}.hero p{font-size:12px;max-width:47%;letter-spacing:0}.hero small{font-size:10px}.home .line{margin:6px 0 0}.line>span{font-size:12px}.intro{padding:14px 16px}.intro p{font-size:13px}header+.wrap{padding-top:10px}.tools,.row{gap:6px}.tools button,.tools a,select,.filters button{padding:7px 9px;font-size:13px}.filters{padding:9px}.filters>div{gap:6px}#interests .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#interests button{padding:10px 7px 10px 9px;font-size:13px}#interests small{font-size:11px}.pickbar .wrap{width:96%;gap:4px}.pickbar span{font-size:12px;flex:1}.pickbar button{padding:8px 11px;margin-left:4px;font-size:13px}.dock{gap:0;justify-content:space-around;padding-top:7px}.dock a{padding:10px 3vw}.thumb{width:80px;height:108px}.summary{gap:11px}article,.panel,details{padding:13px}.row .money{font-size:15px}.row button{padding:5px 8px}.line{margin-top:10px}article h3{font-size:16px}.tools a{font-size:13px}.tools{margin:9px 0}.seg button{font-size:13px}.tickets a{grid-template-columns:79px 1fr;gap:4px 10px}.tickets p{font-size:12px}.tickets em{font-size:13px}.tickets h3{font-size:17px}}
+@media(max-width:370px){.bar button{padding:4px 5px}.tickets a{padding:10px}.tickets p{font-size:11px}#shortcuts button{font-size:12px}.dock a{padding:9px 2vw}.pickbar button{padding:7px}.hero small{font-size:9px}.hero p{font-size:11px}}
+.tickets em{white-space:nowrap}.tickets b{white-space:nowrap}.row input[type=search]{margin-top:6px}
+.pin{transform:translate(-50%,calc(-100% - 13px))}.pin:after{top:calc(100% + 15px);width:14px;height:14px;background:transparent;border:2px solid #ce3610;box-shadow:0 0 0 1px white;pointer-events:none}
+.pin:before{content:"";position:absolute;width:2px;background:#c44020;top:100%;left:calc(50% - 1px);height:8px}
+.directory button{min-height:46px}#purchases .panel>label{display:block;margin:6px 0}#purchases .panel>.row+input{margin-top:8px}
+@media(max-width:800px){.tickets em{letter-spacing:.03em;font-size:12px}.tickets i{font-size:17px}.tickets b{font-size:25px}.tickets b small{margin-top:4px}.home .bar a{font-size:13px}}
+@media(max-width:600px){.hero .art{width:54%;right:-3%}.hero h1{font-size:clamp(28px,7.9vw,40px)}.hero p{max-width:55%}.home .line h2{font-size:21px}.filters>div button{white-space:nowrap}#summary{font-size:19px}.intro p{line-height:1.6}.tickets p{font-size:12.5px}}
+</style></head>
+<body id="top">
+<header><div class="wrap bar"><a href="../" class="word">C109 <i>D3</i></a><span>12 / 31</span><button id="lightMode">省流模式</button><button id="download">下载离线版</button></div></header>
+<main class="wrap">
+<div class="days" role="navigation" aria-label="切换观展日期"><a href="../d1/"><b>D1</b> 12/29 <span>游戏与偶像</span></a><a href="../d2/"><b>D2</b> 12/30 <span>VTuber 与动画</span></a><a href="../d3/" aria-current="page"><b>D3</b> 12/31 <span>乐队与原创</span></a></div>
+<section id="pick">
+<div class="intro"><small>DAY 03　 /　12.31</small><h1>想逛哪些 IP 或题材？</h1><p id="theme"></p></div>
+<div class="tools" id="shortcuts"><button id="preset">学マス、蔚蓝档案与 VTuber</button><button id="restore">上次所选</button><button id="clear">清空</button></div>
+<input type="search" id="ipquery" aria-label="查找感兴趣的 IP" placeholder="搜索 IP、日文名、题材或别名">
+<div id="interests"></div>
+<div class="pickbar"><div class="wrap"><span id="selection" aria-live="polite"></span><div><button id="skip">不限偏好</button><button class="main" id="start">查看导购 →</button></div></div></div>
+</section>
+<div id="views" hidden>
+<div class="line"><div class="seg"><button id="personal">我的偏好</button><button id="everyone">不限偏好</button></div><a href="#pick" id="adjust">重选 IP</a></div>
+<div class="pref" id="selected"></div>
+<section id="list" hidden>
+<h2>当日导购</h2><div id="tip"></div>
+<div class="filters"><input id="q" type="search" aria-label="搜索导购" placeholder="找摊号、IP、作者或商品"><div><select id="area" aria-label="选择展馆"></select><select id="kind" aria-label="购买渠道"><option value="">全部渠道</option><option value="only">仅场贩</option><option value="bonus">特典与活动</option><option value="limited">限量或限购</option><option value="check">通贩待核</option><option value="shop">有通贩安排</option></select><button id="exclusive">仅场贩</button></div></div>
+<div class="line"><span id="count" aria-live="polite"></span><button class="text" id="reset">重置筛选</button></div><div id="results" class="grid"></div>
+</section>
+<section id="map" hidden><h2>展馆地图</h2><div id="zones" class="tools"></div><div id="atlas"></div></section>
+<section id="company" hidden><h2>企业摊号索引</h2><p id="companyTip"></p><input id="cq" type="search" placeholder="输入企业名称、作品或编号" aria-label="搜索企业"><div id="companyList"></div></section>
+<section id="bag" hidden><h2>清单与逛展顺序</h2><div id="summary"></div>
+<div class="tools"><select id="order" aria-label="起点"><option value="west">西南出发</option><option value="east">东馆出发</option><option value="manual">按加入顺序</option></select><button id="custom">＋ 补充摊位</button><button id="saved">收藏的摊位</button></div>
+<p class="hint">按馆区归组，馆内优先列出仅场贩。请按票面选择起点，实际动线听从现场引导。</p>
+<div id="purchases"></div><label>缺货备选或给同行者的备注<textarea id="note" rows="2"></textarea></label>
+<details><summary>查看转发文本</summary><textarea rows="8" id="out" aria-label="清单预览" readonly></textarea></details><div class="tools"><button class="main" id="copy">复制清单</button><button id="txt">保存 TXT</button></div><p id="storage"></p>
+</section>
+<section id="info" hidden><h2>当日分区与入场</h2><div id="explain"></div></section>
+<nav class="dock" aria-label="功能导航"><a href="#list">导购</a><a href="#map">地图</a><a href="#company">企业</a><a href="#bag">清单 <i id="num">0</i></a><a href="#info">须知</a></nav>
+</div>
+<noscript>请启用 JavaScript 使用选摊功能，或直接查看<a href="https://comiket.co.jp/info-a/TAFO/C109TAFO/C109_InternationalMap.pdf#page=2">官方分馆表</a>。</noscript>
+<footer>非官方中文指南　/　2026.12.27 核对<br>点原帖确认临时变更。配图版权归原作者和主办方所有。<div class="tools" id="sources"></div></footer>
+</main>
+<dialog id="modal"><div class="bar"><b id="heading"></b><button id="close">关闭 ×</button></div><div id="body"></div></dialog><div id="toast" role="status"></div>
+<script id="data" type="application/json">{"day":3,"items":[{"ip":"MyGO!!!!! / Ave Mujica","booth":"西2 あ66ab","xy":[1473,1003],"seller":"INNOCENT · magia","name":"《FEMMES》冬季新刊六件套","price":4000,"kind":"only","note":"价目表明确标为 C109 场限。含画集、五款透明明信片、A4 文件袋、PET 色纸、钥匙扣和年玉袋。画集单本 ¥1,500，想要限定文件袋或年玉袋要选套装。","url":"https://x.com/kissshotmagia/status/2134916382181793924","post":"https://x.com/kissshotmagia/status/2134916382181793924","img":"https://pbs.twimg.com/media/HaC-4jubUAAjrfH.jpg?name=orig","options":[{"kind":"only","price":4000,"name":"《FEMMES》冬季新刊六件套","key":"2134916382181793924-2j5paw5YiK5YWt5Lu25aWX","post":"https://x.com/kissshotmagia/status/2134916382181793924"}],"tags":["BanG Dream!","MyGO!!!!!","Ave Mujica"],"pics":["menu-HaC-4jubUAAjrfH.jpg"]},{"ip":"hololive","booth":"西1 め52ab","xy":[778,149],"seller":"Mika Pikazo","name":"《NERD 2》会场六件套","price":3000,"kind":"only","note":"含 A4 画集、12 页制作草稿册、纸袋、明信片、文件夹和贴纸。摊位只卖套装，画集单本已在 Melonbooks 开放预订。","url":"https://www.melonbooks.co.jp/detail/detail.php?product_id=4024508","post":"https://x.com/MikaPikaZo/status/2136781552713621611","img":"https://pbs.twimg.com/media/HadfcYzbEAEAsqh.jpg?name=orig","options":[{"kind":"only","price":3000,"name":"《NERD 2》会场六件套","key":"2136781552713621611-CL5Lya5Zy65YWt5Lu25aWX","post":"https://x.com/MikaPikaZo/status/2136781552713621611"}],"tags":["hololive"],"pics":["menu-HadfcYzbEAEAsqh.jpg"]},{"ip":"hololive","booth":"西1 め52ab","xy":[778,149],"seller":"Mika Pikazo","name":"Hakos Baelz「REGALIA」立牌套装","price":4000,"kind":"only","note":"含 A4 亚克力立牌板和会场限定制作册，组装后角色约高 15 厘米。与《NERD 2》分开售卖，两套都买共 ¥7,000。","url":"https://x.com/MikaPikaZo/status/2136781552713621611","post":"https://x.com/MikaPikaZo/status/2136781552713621611","img":"https://pbs.twimg.com/media/HadfcYzbEAEAsqh.jpg?name=orig","options":[{"kind":"only","price":4000,"name":"Hakos Baelz「REGALIA」立牌套装","key":"2136781552713621611-lB44CN56uL54mM5aWX6KOF","post":"https://x.com/MikaPikaZo/status/2136781552713621611"}],"tags":["hololive"],"pics":["menu-HadfcYzbEAEAsqh.jpg"]},{"ip":"蔚蓝档案","booth":"东7 I25b","xy":[538,265],"seller":"北国とまと · 桜野緑","name":"若叶日向（若葉ヒナタ）新刊七件套","price":3000,"kind":"only","note":"D1 东1 カ26b 也有。合志 ¥1,000、个人插画本 ¥500 可单买，袋子、钥匙扣、台历、贴纸和透明卡只随套装。D3 另有约 3 张手绘色纸，中号 ¥6,000 起、大号 ¥10,000 起，先到先得。","url":"https://www.melonbooks.co.jp/detail/detail.php?product_id=3987734","post":"https://x.com/midori_oekk/status/2135687494012420202","img":"https://pbs.twimg.com/media/HaN8JzRaAAAljUJ.jpg?name=orig","options":[{"kind":"only","price":3000,"name":"若叶日向（若葉ヒナタ）新刊七件套","key":"2135687494012420202-yJ5paw5YiK5LiD5Lu25aWX","post":"https://x.com/midori_oekk/status/2135687494012420202"}],"tags":["蔚蓝档案"],"pics":["menu-HaN8JzRaAAAljUJ.jpg"]},{"ip":"原创插画 / 再见，拉拉","booth":"西1 め53ab","xy":[810,149],"seller":"モクモクセイ · あかもく","name":"《ゆきゆきて》新刊八件套","price":4000,"kind":"only","note":"含三本新刊和五样周边。2027 年历册与《さよならララ》插画及滋贺旅行小记均为场限。套装卖完后才会单卖主画集，单本 ¥1,000。","url":"https://x.com/akmkmk3/status/2137026739364831734","post":"https://x.com/akmkmk3/status/2137026739364831734","img":"https://pbs.twimg.com/media/Hag-afCbUAA6AvA.jpg?name=orig","options":[{"kind":"only","price":4000,"name":"《ゆきゆきて》新刊八件套","key":"2137026739364831734-CL5paw5YiK5YWr5Lu25aWX","post":"https://x.com/akmkmk3/status/2137026739364831734"}],"tags":["原创插画"],"pics":["menu-Hag-afCbUAA6AvA.jpg"]},{"ip":"Ave Mujica","booth":"西2 か33b","xy":[1551,878],"seller":"Lindeza · FiLha","name":"新刊附 Timoris 会场限定铝质贴纸","price":null,"kind":"bonus","note":"买新刊才送贴纸，每人一张，送完即止。贴纸能放进手机壳，图案会随角度反光。新刊本身是否通贩尚待确认，手绘色纸另售，先到先得。","url":"https://x.com/FiLha_art/status/2135331300991238486","post":"https://x.com/FiLha_art/status/2137105052682817554","img":"https://pbs.twimg.com/media/HaiFt6UbAAA0VO_.jpg?name=orig","options":[{"kind":"bonus","price":null,"name":"新刊附 Timoris 会场限定铝质贴纸","key":"2137105052682817554-mQ5a6a6ZOd6LSo6LS057q4","post":"https://x.com/FiLha_art/status/2137105052682817554"}],"tags":["BanG Dream!","Ave Mujica"],"pics":["menu-HaiFt6UbAAA0VO_.jpg"]},{"ip":"炽焰天穹 / Heaven Burns Red","booth":"西2 く01b","xy":[1770,717],"seller":"ゆりりさいくらー · 里彩","name":"月歌与雪的四季合志《月雪日和》","price":1500,"kind":"bonus","note":"27 位作者合作的全年龄合志，A5 开本。新刊附特典，送完即止。价目表另列的 ¥1,000 套装不含这本合志。","url":"https://x.com/Risai_TW/status/2129411758716772353","post":"https://x.com/Risai_TW/status/2134242356534845865","img":"https://pbs.twimg.com/media/HYz7Jx3a8AAb6Sl.jpg?name=orig","options":[{"kind":"bonus","price":1500,"name":"月歌与雪的四季合志《月雪日和》","key":"2134242356534845865-CK5pyI6Zuq5pel5ZKM44CL","post":"https://x.com/Risai_TW/status/2134242356534845865"}],"tags":["Key 社","炽焰天穹","美少女游戏"],"pics":["menu-HYz7Jx3a8AAb6Sl.jpg"]},{"ip":"原创插画 / 吸血鬼","booth":"西1 つ12ab","xy":[921,248],"seller":"SEVENTHRUN · 魔界の住民","name":"吸血鬼主题双画集附限定手提袋","price":2500,"kind":"bonus","note":"《UNTARNISHED》单本 ¥1,000，《SANGUINE BANQUET》单本 ¥1,500。两本一起买才送会场限定手提袋，画集本身未标场限。","url":"https://x.com/makaiJ/status/2134982215562039436","post":"https://x.com/makaiJ/status/2134982215562039436","img":"https://pbs.twimg.com/media/HaAC4wmbUAAOOSc.jpg?name=orig","options":[{"kind":"bonus","price":2500,"name":"吸血鬼主题双画集附限定手提袋","key":"2134982215562039436-mE6ZmQ5a6a5omL5o-Q6KKL","post":"https://x.com/makaiJ/status/2134982215562039436"}],"tags":["原创插画"],"pics":["menu-HaAC4wmbUAAOOSc.jpg"]},{"ip":"MyGO!!!!! / Ave Mujica","booth":"西2 あ66ab","xy":[1473,1003],"seller":"INNOCENT · magia","name":"《FEMMES》六件套加五款透明角色碟","price":11000,"kind":"limited","note":"全套已含 ¥4,000 六件套。五款透明碟是装饰品，不含音频或数据，单买每款 ¥1,500。另售的手绘色纸改为事先线上投标，现场仅供得标者领取。","url":"https://x.com/kissshotmagia/status/2137011439969923546","post":"https://x.com/kissshotmagia/status/2134916382181793924","img":"https://pbs.twimg.com/media/HaC-4jubUAAjrfH.jpg?name=orig","options":[{"kind":"limited","price":11000,"name":"《FEMMES》六件套加五款透明角色碟","key":"2134916382181793924-y-6YCP5piO6KeS6Imy56Kf","post":"https://x.com/kissshotmagia/status/2134916382181793924"}],"tags":["BanG Dream!","MyGO!!!!!","Ave Mujica"],"pics":["menu-HaC-4jubUAAjrfH.jpg"]},{"ip":"Ave Mujica","booth":"西2 か34ab","xy":[1551,918],"seller":"トリコのたまり場","name":"佐佐木李子非官方粉丝本","price":null,"kind":"check","note":"社团预告将带声优佐佐木李子的新刊和 Ave Mujica 周边。图为社团报名图，款式、价格和通贩安排请到摊位确认。","url":"https://x.com/toricontamariba/status/2118639415392358908","post":"https://x.com/toricontamariba/status/2118639415392358908","img":"https://pbs.twimg.com/media/HQP0t3kbkAAbluX.jpg?name=orig","options":[{"kind":"check","price":null,"name":"佐佐木李子非官方粉丝本","key":"2118639415392358908-2e5a6Y5pa557KJ5Lid5pys","post":"https://x.com/toricontamariba/status/2118639415392358908"}],"tags":["BanG Dream!","Ave Mujica"],"pics":["menu-HQP0t3kbkAAbluX.jpg"]},{"ip":"BanG Dream! / Roselia","booth":"西2 あ01ab","xy":[1535,1338],"seller":"Endlose Reise · ジョニー監督","name":"凑友希那角色写真集《Beautiful World》","price":1500,"kind":"check","note":"全彩 40 页，为 Roselia 十周年制作。D2 西1 と22b 也有售，D3 换到西2 あ01ab，未见通贩安排。","url":"https://x.com/Johnny_Director/status/2136773943826813435","post":"https://x.com/Johnny_Director/status/2136773943826813435","img":"https://pbs.twimg.com/media/HadYkqbbcAAKZ9Y.jpg?name=orig","options":[{"kind":"check","price":1500,"name":"凑友希那角色写真集《Beautiful World》","key":"2136773943826813435-VhdXRpZnVsIFdvcmxk44CL","post":"https://x.com/Johnny_Director/status/2136773943826813435"}],"tags":["BanG Dream!","Roselia"],"pics":["menu-HadYkqbbcAAKZ9Y.jpg"]},{"ip":"Summer Pockets / 炽焰天穹","booth":"西2 あ39b","xy":[1904,222],"seller":"トリノス · うら","name":"短篇漫画集《いろとりどりのおもちゃ箱》","price":1000,"kind":"check","note":"B5 黑白 58 页，以 Summer Pockets 和《炽焰天穹》为主。¥2,000 的「ツミレ鍋」套装也含这本，另有《anemoi》角色漫画、纸模型和随机立牌等。","url":"https://x.com/ura530/status/2134485188680048649","post":"https://x.com/ura530/status/2136372642886365351","img":"https://pbs.twimg.com/media/HaXq_w4bEAI43wX.jpg?name=orig","options":[{"kind":"check","price":1000,"name":"短篇漫画集《いろとりどりのおもちゃ箱》","key":"2136372642886365351-GK44KC44Gh44KD566x44CL","post":"https://x.com/ura530/status/2136372642886365351"}],"tags":["Key 社","炽焰天穹","美少女游戏"],"pics":["menu-HaXq_w4bEAI43wX.jpg"]},{"ip":"动画师画集","booth":"西2 あ44b","xy":[1692,149],"seller":"撞球館 · 田中将賀","name":"田中将贺《ラクガキショウガヂル2》","price":2000,"kind":"check","note":"新作 B5 共 78 页，第一册也会再版，单售 ¥1,500。价目图为 あ44ab 两家共用，买田中将贺的画集找撞球館。","url":"https://x.com/BenK_DO/status/2134482819112145068","post":"https://x.com/tanamasa0119/status/2136374205222691185","img":"https://pbs.twimg.com/media/HaXsrIAakAA323n.jpg?name=orig","options":[{"kind":"check","price":2000,"name":"田中将贺《ラクガキショウガヂル2》","key":"2136374205222691185-44Km44Ks44OC44OrMuOAiw","post":"https://x.com/tanamasa0119/status/2136374205222691185"}],"tags":["原创插画"],"pics":["menu-HaXsrIAakAA323n.jpg"]},{"ip":"原创插画","booth":"西1 め19b","xy":[149,1163],"seller":"かり屋 · 刈谷仁美","name":"八人烫箔插画合志《Petals of Iridescence》","price":5000,"kind":"shop","note":"B6 全彩，米山舞、刈谷仁美等八位画师参与，每幅插画都做了烫箔。摊主计划展后开通网购，赶时间可留到最后。","url":"https://x.com/KRY_aia/status/2133870741833818145","post":"https://x.com/KRY_aia/status/2133870741833818145","img":"https://pbs.twimg.com/media/HZ0G5mMbcAAZ-Kw.jpg?name=orig","options":[{"kind":"shop","price":5000,"name":"八人烫箔插画合志《Petals of Iridescence》","key":"2133870741833818145-9mIElyaWRlc2NlbmNl44CL","post":"https://x.com/KRY_aia/status/2133870741833818145"}],"tags":["原创插画"],"pics":["menu-HZ0G5mMbcAAZ-Kw.jpg"]},{"ip":"旅行漫画","booth":"东3 ミ19a","xy":[451,578],"seller":"きさろは · くもゆに","name":"乌兰巴托旅行漫画","price":500,"kind":"only","note":"两姐妹逛蒙古首都，从相扑宫殿一路看到满街的普锐斯。作者只在 Comiket 与 COMITIA 面售漫画，往届旅行短篇也各卖 ¥500。","post":"https://x.com/ku_mo_yu_ni/status/2134438054157017380","url":"https://note.com/kmyn147/n/nd0cb72e3fac6","img":"https://pbs.twimg.com/media/HZ8MDBzbAAAU2jw.png?name=orig","options":[{"kind":"only","price":500,"name":"乌兰巴托旅行漫画","key":"2134438054157017380-e05omY5peF6KGM5ryr55S7","post":"https://x.com/ku_mo_yu_ni/status/2134438054157017380"}],"tags":["旅行"],"pics":["menu-2134438054157017380.jpg"]},{"ip":"美食与插画","booth":"南2 d46a","xy":[1646,933],"seller":"赤島食堂","name":"四社团联合作品套装","price":10000,"kind":"limited","note":"四本新刊、四款可串联挂件和签名色纸。d46b 也列出同款，买一份即可。只想看 21 位画师参与的《赤島食堂の裏メニュー》，单本 ¥2,500。","post":"https://x.com/akashimashokudo/status/2135584054263394487","url":"https://x.com/Sukekiyo_d/status/2135714624150663674","img":"https://pbs.twimg.com/media/HaMeYCAbkAARKye.jpg","options":[{"kind":"limited","price":10000,"name":"四社团联合作品套装","key":"2135584054263394487-GU5ZCI5L2c5ZOB5aWX6KOF","post":"https://x.com/akashimashokudo/status/2135584054263394487"}],"tags":["美食","评论与资讯"],"pics":["menu-HaMeYCAbkAARKye.jpg"]},{"ip":"原创插画","booth":"西1 と09b","xy":[771,315],"seller":"unnun. · ひかがみひなみ","name":"《Shortcake Odette》红盒套装","price":3000,"kind":"bonus","note":"画集可单买 ¥600。红盒内另有装饰挂件、纸品和仿收据丝带。消费满 ¥3,000 送会场限定烘焙点心，买之前先问赠品余量。","post":"https://x.com/moucou/status/2133161877979148438","url":"https://x.com/moucou/status/2137147762571632953","img":"https://pbs.twimg.com/media/HZqDRicagAA_FHq.jpg?name=orig","options":[{"kind":"bonus","price":3000,"name":"《Shortcake Odette》红盒套装","key":"2133161877979148438-ZeOAi-e6ouebkuWll-ijhQ","post":"https://x.com/moucou/status/2133161877979148438"}],"tags":["原创插画"],"pics":["menu-2133161877979148438.jpg"]},{"ip":"原创插画","booth":"西1 ぬ20b","xy":[556,332],"seller":"THE CHROME CORE · 万年喪服","name":"外星少女画集与毛绒挂件套装","price":3500,"kind":"check","note":"22 页全彩画集单本 ¥1,000，16 厘米毛绒挂件单买 ¥3,000。套装还含明信片、飞碟贴纸和 PVC 袋。未见仅限会场的说明。","post":"https://x.com/mnnnmfk/status/2135357809026011626","url":"https://x.com/mnnnmfk/status/2135357809026011626","img":"https://pbs.twimg.com/media/HaJQl0OaIAAvVIX.jpg","options":[{"kind":"check","price":3500,"name":"外星少女画集与毛绒挂件套装","key":"2135357809026011626--b57uS5oyC5Lu25aWX6KOF","post":"https://x.com/mnnnmfk/status/2135357809026011626"}],"tags":["原创插画"],"pics":["menu-HaJQl0OaIAAvVIX.jpg"]},{"ip":"美食 / 餐厅随笔","booth":"南2 b42a","xy":[1810,838],"seller":"PlasticHero · いっと","name":"《ごひいきレストラン》私藏餐厅小册","price":200,"kind":"only","note":"作者注明这本 A5 全彩小册仅在活动现场发售，未限定只卖这一次。12 页从早餐店写到咖啡馆、酒吧。同摊的茶馆新刊是另一本书。","url":"https://x.com/mdomd/status/2134293593246601559","post":"https://x.com/mdomd/status/2135014378672111733","img":"https://pbs.twimg.com/media/HZ6IlyybYAAMpfO.jpg?name=orig","options":[{"kind":"only","price":200,"name":"《ごひいきレストラン》私藏餐厅小册","key":"2135014378672111733-eB6JeP6aSQ5Y6F5bCP5YaM","post":"https://x.com/mdomd/status/2135014378672111733"}],"tags":["美食","评论与资讯"],"pics":["menu-HZ6IlyybYAAMpfO.jpg"]},{"ip":"美食 / 城市探店","booth":"南2 d27b","xy":[1645,370],"seller":"Kinetic Knowledge Base · KKB","name":"东京与中津的日式炸鸡探店指南","price":1000,"kind":"check","note":"全彩 20 页，收录日本各地 35 家店，附等位时间。重点介绍东京晚上也供应炸鸡定食的店，还有作者在大分县中津市的探店记录。","url":"https://webcatalog.circle.ms/circle/24024186","post":"https://x.com/kkb_saitama/status/2125602209673216077","img":"https://pbs.twimg.com/media/HX-nATsacAENKTD.jpg?name=orig","options":[{"kind":"check","price":1000,"name":"东京与中津的日式炸鸡探店指南","key":"2125602209673216077-K46bih5o6i5bqX5oyH5Y2X","post":"https://x.com/kkb_saitama/status/2125602209673216077"}],"tags":["美食","评论与资讯"],"pics":["menu-HX-nATsacAENKTD.jpg"]},{"ip":"文学 / 奇幻小说","booth":"南1 s44b","xy":[303,934],"seller":"ファンタズマ文庫","name":"虚构的治水月报《フーテラだより》","price":1000,"kind":"check","note":"八位作家把奇幻故事写成一份治水协会的月报，连刊期都是虚构的「1078 年 15 月号」。价目表中的「会場限定」只标在另售的《NECRO GAME》试玩版下载卡上，卡价 ¥500。","url":"https://x.com/fantasmabunko/status/2137150911529304385","post":"https://x.com/fantasmabunko/status/2129169044234441042","img":"https://pbs.twimg.com/media/HaiuQHCakAAAp3v.jpg?name=orig","options":[{"kind":"check","price":1000,"name":"虚构的治水月报《フーテラだより》","key":"2129169044234441042-OG44Op44Gg44KI44KK44CL","post":"https://x.com/fantasmabunko/status/2129169044234441042"}],"tags":["历史与文学"],"pics":["menu-HaiuQHCakAAAp3v.jpg"]},{"ip":"文学 / 微型小说","booth":"南1 s39b","xy":[303,815],"seller":"寝子杓子 · 箱感望歩","name":"《千話鶴 vol.1》50 篇微型小说","price":800,"kind":"check","note":"A6 口袋本，98 页。每篇日文约 400 至 800 字，题材从日常心情到奇幻故事。摊位另有免费短篇《積荷》，可以先读一篇再决定。","url":"https://note.com/juicy_eel7808/n/nf370548748cb","img":"https://assets.st-note.com/production/uploads/images/351946450/rectangle_large_type_2_5b457eab7c7180646fc31fe2eecc829c.png?width=1200","options":[{"kind":"check","price":800,"name":"《千話鶴 vol.1》50 篇微型小说","key":"南1 s39b-Ag56-H5b6u5Z6L5bCP6K-0"}],"tags":["历史与文学"],"pics":[]},{"ip":"地方文化 / 江之岛","booth":"南1 l34ab","xy":[898,585],"seller":"鎧田 × 江ノ島さんぽちゃん","name":"江之岛上有多少个「三鳞纹」？","price":null,"kind":"check","note":"作者在江之岛寻找并清点由三个三角形组成的家纹，再用照片和漫画记录沿途发现。找摊时注意，编号开头是小写字母 l。","url":"https://x.com/0Fami/status/2133873823871336932","post":"https://x.com/0Fami/status/2133873823871336932","img":"https://pbs.twimg.com/media/HZ0K7XabcAAaumh.jpg?name=orig","options":[{"kind":"check","price":null,"name":"江之岛上有多少个「三鳞纹」？","key":"2133873823871336932-CM5LiJ6bOe57q544CN77yf","post":"https://x.com/0Fami/status/2133873823871336932"}],"tags":["评论与资讯"],"pics":["menu-HZ0K7XabcAAaumh.jpg"]},{"ip":"铁路周边 / 仙台站","booth":"东2 ハ15a","xy":[734,579],"seller":"みやぎRailway制作工房 · 京浜極東北線代售","name":"仙台站 LED 发车信息牌亚克力钥匙扣","price":500,"kind":"check","note":"11 款发车牌每款 ¥500，正面日文、背面英文，约 6.8 × 2.2 厘米。另有两款 E721 系列车图标钥匙扣，同价。可用现金或电子支付。","url":"https://sen719h33st.com/2026/12/post-1675/","post":"https://x.com/E721_P1/status/2134191962031059253","img":"https://pbs.twimg.com/media/HZ4sLrhbYAAqgvT.jpg?name=orig","options":[{"kind":"check","price":500,"name":"仙台站 LED 发车信息牌亚克力钥匙扣","key":"2134191962031059253-prlhYvlipvpkqXljJnmiaM","post":"https://x.com/E721_P1/status/2134191962031059253"}],"tags":["铁路与交通"],"pics":["menu-HZ4sLrhbYAAqgvT.jpg"]},{"ip":"铁路 / 机械原理","booth":"东2 ネ40ab","xy":[826,549],"seller":"オジサンチャレンジ×チューボーチャレンジ · 北條大","name":"前司机讲火车刹车《やさしい自動空気ブレーキ》","price":1000,"kind":"check","note":"从空气如何流动讲起，解释蒸汽机车和 DE10 型柴油机车怎样减速停车。摊主只收现金，建议备好千元纸币。","url":"https://houjyoudai.blog.jp/archives/31018945.html","img":"https://livedoor.blogimg.jp/houjyoudai/imgs/0/9/09d7947d-s.jpg","options":[{"kind":"check","price":1000,"name":"前司机讲火车刹车《やさしい自動空気ブレーキ》","key":"东2 ネ40ab-CX44OW44Os44O844Kt44CL"}],"tags":["铁路与交通","机械与模型"],"pics":[]},{"ip":"铁路 / 广告设计","booth":"东2 ネ15a","xy":[844,692],"seller":"nagisano. · 長沢めい","name":"把车站写成楼盘广告的《駅を、詠う。》","price":400,"kind":"shop","note":"每一站都是独立篇章，还写到了会场旁的国际展示场站。B5 共 56 页，会场预计 ¥400，Melonbooks 标价 ¥600，想节省排队时间可网购。","url":"https://note.com/may_nagasawa/n/nb86f23b9214a","img":"https://assets.st-note.com/production/uploads/images/342501525/rectangle_large_type_2_d926a31ddb91f5e55565819152b85323.png?width=1200","options":[{"kind":"shop","price":400,"name":"把车站写成楼盘广告的《駅を、詠う。》","key":"东2 ネ15a-KS44CB6Kmg44GG44CC44CL"}],"tags":["铁路与交通"],"pics":[]},{"ip":"舰船 / 摄影","booth":"东3 ヤ12b","xy":[229,738],"seller":"HMS TAKUTO","name":"访日舰艇摄影集《かんサツ！-2025》","price":1500,"kind":"check","note":"B5 开本，34 页，收录七艘舰艇，包括英国「威尔士亲王」号航母和西班牙「门德斯·努涅斯」号护卫舰。与旧刊《地方遠征編 Vol.2》合购共 ¥2,000，省 ¥500。","url":"https://webcatalog-auth.circle.ms/Perma/Circle/10461777/","post":"https://x.com/HMS_Takuto/status/2131715488556482903","img":"https://pbs.twimg.com/media/HZVf168agAAgL6D.jpg?name=orig","options":[{"kind":"check","price":1500,"name":"访日舰艇摄影集《かんサツ！-2025》","key":"2131715488556482903-4K144OE77yBLTIwMjXjgIs","post":"https://x.com/HMS_Takuto/status/2131715488556482903"}],"tags":["机械与模型"],"pics":["menu-HZVf168agAAgL6D.jpg"]},{"ip":"摄影 / 玩偶旅行","booth":"东3 ヘ12b","xy":[579,738],"seller":"稔ル田探査機関 · 雪波","name":"带着「東北ずん子」玩偶逛白石的街拍集","price":1000,"kind":"check","note":"B5 开本，全彩 40 页。作者带着「東北ずん子」玩偶逛宫城县白石市，用同一支 HEXANON 50mm F2.4 镜头分别在胶片机和数码相机上拍摄。","url":"https://x.com/y_dslra900/status/2135729111964553255","post":"https://x.com/y_dslra900/status/2135729111964553255","img":"https://pbs.twimg.com/media/HaOd5fyaAAAin_b.jpg?name=orig","options":[{"kind":"check","price":1000,"name":"带着「東北ずん子」玩偶逛白石的街拍集","key":"2135729111964553255-m955-z55qE6KGX5ouN6ZuG","post":"https://x.com/y_dslra900/status/2135729111964553255"}],"tags":["旅行","机械与模型"],"pics":["menu-HaOd5fyaAAAin_b.jpg"]},{"ip":"超时空辉夜姬！ / 少女与战车","booth":"东3 マ20b","xy":[494,564],"seller":"まるく製作所 · MARK","name":"为了看电影跑遍各地的《劇場行脚編》","price":2000,"kind":"check","note":"作者为看《超かぐや姫！》和《少女与战车 最终章》第 5 话，走访了 24 家影院、27 个影厅。全彩 74 页，介绍音响系统和放映格式。与价目表右上四本旧刊中的任一本合购可减 ¥200。","url":"https://x.com/mark8629/status/2137164033220661615","post":"https://x.com/mark8629/status/2135569331346194759","img":"https://pbs.twimg.com/media/HaKBRn4agAEDyEb.jpg?name=orig","options":[{"kind":"check","price":2000,"name":"为了看电影跑遍各地的《劇場行脚編》","key":"2135569331346194759-qH5aC06KGM6ISa57eo44CL","post":"https://x.com/mark8629/status/2135569331346194759"}],"tags":["超时空辉夜姬！ / 少女与战车"],"pics":["menu-HaKBRn4agAEDyEb.jpg"]},{"ip":"Key / anemoi","booth":"西2 あ39b","xy":[1904,222],"seller":"トリノス · うら","name":"《ツミレの大切なもの》漫画与插画两册装","price":500,"kind":"check","note":"以ツミレ为主角的 22 页漫画，附 8 页全彩插画册。同摊 ¥2,000 的「ツミレ鍋」套装已含这两本，选大套装就不用再买。","url":"https://x.com/ura530/status/2136736936379478504","post":"https://x.com/ura530/status/2136372642886365351","img":"https://pbs.twimg.com/media/HaXq_w4bEAI43wX.jpg?name=orig","options":[{"kind":"check","price":500,"name":"《ツミレの大切なもの》漫画与插画两册装","key":"2136372642886365351-iO5o-S55S75Lik5YaM6KOF","post":"https://x.com/ura530/status/2136372642886365351"}],"tags":["Key 社","美少女游戏"],"pics":["menu-HaXq_w4bEAI43wX.jpg"]},{"ip":"Love Live! 莲之空","booth":"西4 #1351","seller":"蓮ノート","name":"歌词 MV 插画集限定套装","price":5000,"kind":"only","note":"官方计划仅在 C109 销售这套，含随机五款明信片。画集单本 ¥3,000 只附一款，可网购。每天分配库存，仍可能提前售罄。","post":"https://x.com/hasunosora_note/status/2135299904193110116","url":"https://note.com/lovelive_hasu/n/n5118c415f88f","corp":"ll","options":[{"kind":"only","price":5000,"name":"歌词 MV 插画集限定套装","key":"2135299904193110116-u-mbhumZkOWumuWll-ijhQ","post":"https://x.com/hasunosora_note/status/2135299904193110116"}],"tags":["Love Live! 莲之空"],"pics":["ll.webp"],"thumb":"thumb-ll.webp"},{"ip":"Girls Band Cry","booth":"南3 #2322","seller":"First Riff · DONUTS","name":"First Riff 轻量套装","price":2000,"kind":"only","note":"文件夹和四张贴纸，手島nari 新绘。另有豪华套装 ¥10,000，含亚克力砖、四个立牌和四枚徽章。每人每款限一套。","post":"https://x.com/gbc_firstriff/status/2131222454949552422","url":"https://www.donuts.ne.jp/products/games/news/261211_gbcfr_comiket/","corp":"gbc","options":[{"kind":"only","price":2000,"name":"First Riff 轻量套装","key":"2131222454949552422-mlmZiDovbvph4_lpZfoo4U","post":"https://x.com/gbc_firstriff/status/2131222454949552422"}],"tags":["Girls Band Cry"],"pics":["gbc.webp"],"thumb":"thumb-gbc.webp"},{"ip":"蔚蓝档案","booth":"西3 #1111","seller":"Yostar","name":"C108 四校套装余货 · 每款","price":10000,"kind":"only","note":"圣三一、千年、百鬼夜行、狂猎四选一，价格按一套算。这批旧款没有同期网售。最后一天不保证有货，先查售罄公告再决定是否绕路。","post":"https://x.com/Blue_ArchiveJP/status/2123623832099713025","url":"https://plus.yostar.co.jp/goods_c109/","corp":"ba","options":[{"kind":"only","price":10000,"name":"C108 四校套装余货 · 每款","key":"2123623832099713025-XkvZnotKcgwrcg5q-P5qy-","post":"https://x.com/Blue_ArchiveJP/status/2123623832099713025"}],"tags":["蔚蓝档案"],"pics":["ba.webp"],"thumb":"thumb-ba.webp"},{"ip":"蔚蓝档案","booth":"西3 #1111","seller":"Yostar","name":"C109 驿传套装 · 每款","price":10000,"kind":"shop","note":"新品可网订至 2027 年 1 月 17 日 23:59。现场买才有对应购物袋。只要套装本体就可跳过队伍。驿传图见展商公告。","post":"https://x.com/Blue_ArchiveJP/status/2123623832099713025","url":"https://plus.yostar.co.jp/goods_c109/","corp":"ba","options":[{"kind":"shop","price":10000,"name":"C109 驿传套装 · 每款","key":"2123623832099713025-DlpZfoo4Ugwrcg5q-P5qy-","post":"https://x.com/Blue_ArchiveJP/status/2123623832099713025"}],"tags":["蔚蓝档案"],"pics":[]},{"ip":"学园偶像大师","booth":"西4 #1272","seller":"Gift & あみあみ","name":"花海咲季或花海佑芽毛绒玩偶 · 每只","price":5000,"kind":"shop","note":"约 17 厘米，三天分别配货。Gift 计划从 12 月 29 日 10:30 开放网购至 2027 年 2 月 14 日 23:59。两只都要就把数量改为 2。","post":"https://x.com/gift_news/status/2127287985855173000","url":"https://www.gift-gift.jp/event/special/202612_c109.html","corp":"fumo","options":[{"kind":"shop","price":5000,"name":"花海咲季或花海佑芽毛绒玩偶 · 每只","key":"2127287985855173000-546p5YG2IMK3IOavj-WPqg","post":"https://x.com/gift_news/status/2127287985855173000"}],"tags":["学园偶像大师"],"pics":["fumo.webp"],"thumb":"thumb-fumo.webp"},{"ip":"hololive","booth":"南4 #2411","seller":"ホロライブプロダクション","name":"ホロじゃん 随机纸巾","price":0,"kind":"bonus","note":"共 38 款，随机发放，不可指定成员。出示已关注官方 X 的页面还可领可可糖，发完即止。","post":"https://x.com/hololivemahjong/status/2126286675265692033","url":"https://www.famitsu.com/article/202612/98462","corp":"holo","options":[{"kind":"bonus","price":0,"name":"ホロじゃん 随机纸巾","key":"2126286675265692033-44KTIOmaj-acuue6uOW3vg","post":"https://x.com/hololivemahjong/status/2126286675265692033"}],"tags":["hololive"],"pics":["holo.webp"],"thumb":"thumb-holo.webp"}],"list":[{"name":"MyGO!!!!!","hall":"西2","aliases":"BanG Dream 邦邦 迷子 邦邦 バンドリ Bang Dream"},{"name":"Ave Mujica","hall":"西2","aliases":"母鸡卡 颂乐人偶 邦邦 バンドリ Bang Dream"},{"name":"Roselia","hall":"西2","aliases":"凑友希那"},{"name":"BanG Dream!","hall":"西2","aliases":"バンドリ 邦邦"},{"name":"Key 社","hall":"西2","aliases":"Summer Pockets anemoi 小小克星"},{"name":"炽焰天穹","hall":"西2","aliases":"Heaven Burns Red 绯染天空"},{"name":"命运石之门","hall":"西2","aliases":"Steins Gate"},{"name":"D4DJ","hall":"西2","aliases":"电音派对"},{"name":"IDOLY PRIDE","hall":"西2","aliases":"偶像荣耀"},{"name":"电音部","hall":"西2","aliases":"電音部 Tokyo 7th Sisters"},{"name":"美少女游戏","hall":"西2","aliases":"Galgame 柚子社 圣诞之吻 ToHeart Muv-Luv"},{"name":"原创插画","hall":"西1、西2","aliases":"画集 原画 动画师"},{"name":"原创漫画","hall":"西1、西2","aliases":"少年 少女 学校漫研"},{"name":"男性向同人","hall":"东1、东2、东7","aliases":"全年龄与年龄限制作品同区"},{"name":"铁路与交通","hall":"东2","aliases":"电车 铁道 汽车 飞机 公交"},{"name":"旅行","hall":"东3","aliases":"游记 地图"},{"name":"机械与模型","hall":"东2、东3","aliases":"军事 摄影 相机 纸模型"},{"name":"美食","hall":"南2","aliases":"料理 咖啡 餐饮"},{"name":"评论与资讯","hall":"南2、南1","aliases":"生活体验 活动研究"},{"name":"历史与文学","hall":"南1","aliases":"历史 小说 诗歌"},{"name":"蔚蓝档案","hall":"东7、西3","aliases":"碧蓝档案 ブルアカ buruaka BA 碧蓝档案 ブルアカ ブルーアーカイブ buruaka blue archive"},{"name":"hololive","hall":"西1、南4","aliases":"Hakos Baelz VTuber"},{"name":"超时空辉夜姬！ / 少女与战车","hall":"东3","aliases":""},{"name":"Love Live! 莲之空","hall":"西4","aliases":""},{"name":"Girls Band Cry","hall":"南3","aliases":""},{"name":"学园偶像大师","hall":"西4","aliases":" 学マス gakumas 学園アイドルマスター"}],"pics":{"map0":"map0.webp","map1":"map1.webp","map2":"map2.webp","map3":"map3.webp","acc0":"acc0.webp"},"companies":{"111":"Easiverse","112":"トロンプルイユ","121":"ぞんびーず","122":"日本ファルコム創立45周年展 / 轨迹・伊苏","911":"サクラフルーツパレット","912":"創作菓子工房 Sayabo","913":"しあわせの珈琲・紅茶TE HAUS MOZART","1111":"Yostar / 蔚蓝档案・碧蓝航线・雀魂","1121":"ネクストン","1122":"藤商事","1123":"ケロQ&枕","1124":"TOYPLA","1131":"スーパーリアル麻雀 Venus Returns","1132":"対魔忍","1133":"DLsite","1134":"アリスソフト","1141":"角川 KADOKAWA","1151":"GRYPHLINE","1161":"戦姫絶唱シンフォギア","1162":"ムービック","1171":"TYPE-MOON / 型月","1172":"Aiming チームキャラバン","1173":"Pアニメストア","1174":"ツインエンジン","1221":"神姫PROJECT","1222":"とらのあな&Fantia/ツクルノモリ","1223":"カプセルトイ / ゲーマーズ","1224":"フロンティアワン×ルネソフト","1225":"きゃべつそふと","1226":"まどそふと","1231":"メロンブックス","1232":"FANZA同人","1233":"FAVORITE","1234":"ωstar","1236":"ダイキ工業","1241":"ドールズフロントライン2:エクシリウム/HAOPLAY","1271":"ビジュアルアーツ","1272":"Gift & あみあみ","1321":"アニまるっ！/TBSグロウディア","1322":"AQUAPLUS / アクアプラス","1323":"あいりすミスティリア！/オーガスト","1324":"フロンティアワークス","1331":"TERBIS","1332":"ディフェンスゲームの暴君になった：LAST STAGE","1334":"郵便局ブース","1341":"パールインブルー","1351":"蓮ノート / Love Live! 蓮ノ空","1352":"きゃらON！","1361":"白銀の城","1421":"工画堂スタジオ","1422":"アイマリンプロジェクト＋＋ by SANYO","1431":"Muv-Luv / マブラヴ","1441":"スターセイヴァー","1451":"HONEY∞PARADE GAMES","1461":"MIRESI：視えない未来","1911":"072 Project","1913":"クロノア","1914":"Chillweeb","1921":"株式会社日創クリエイティブ","1922":"ナンバーナイン","1923":"ゴンゾ","1931":"アニメスタイル","1933":"すのこタン。","1941":"デジタル熊野筆","1942":"ヒットスター アニソン","2121":"秋田書店","2122":"TOブックス","2141":"麻雀ファイトガール","2221":"Aniplex / アニプレックス","2222":"ufotable / ユーフォーテーブル","2231":"「推し旅」JR東海","2232":"Fine-Art’s Design TRINITY","2234":"みつばちのーと","2241":"中外鉱業","2242":"二次元コスパ","2243":"GEE!STORE","2311":"ブシロード / Bushiroad","2312":"アリス・ギア・アイギス","2313":"ガストショップ＆KT SPOT / 光荣特库摩","2321":"ボートレース多摩川","2322":"Girls Band Cry First Riff","2323":"FaNeMa／システムサービス","2324":"サンライズ","2331":"GODOX","2333":"女装・変身スタジオcotton","2341":"フォーカス","2343":"電音部","2344":"RHINO by LUMICA","2345":"eeo Store×竹書房STORE","2411":"hololive production / ホロライブ","2421":"Muse Dash 2","2422":"エンターグラム","2423":"ラストオリジン","2424":"「Fit Boxing」シリーズ","2431":"Phase Connect","2432":"VEXZ","2433":"REALITYブース","2434":"ハコネクト/Lilyette/e-VALT","2441":"すぺしゃりて","2511":"星穹铁道 & 绝区零 / 物販","2521":"シーズナルプランツ","2522":"トリッカル・もちもちほっぺ大作戦","2523":"カーテン魂/Parflette","2531":"NTE","2541":"ブラウンダスト2","2621":"星穹铁道 & 绝区零 / 展示","2641":"胜利女神 NIKKE","2911":"公益財団法人 日本骨髄バンク","2912":"天竜浜名湖鉄道","2913":"知多娘。","2914":"ワンダーフェスティバル","2915":"Chocolatier KAITO","2916":"焼き菓子ASHLEY"},"plans":[[["1161",9,33,68],["1162",81,33,50],["1171",9,66,56],["1172",69,66,62],["1271",149,33,64],["1272",149,66,64],["1321",231,33,47],["1322",282,33,48],["1324",231,66,47],["1323",282,66,48],["1351",231,99,99],["1331",345,33,53],["1332",402,33,49],["1334",345,66,53],["1341",402,66,49],["1451",464,33,66],["1431",464,66,66],["1441",464,99,66],["1151",9,157,61],["1141",9,190,61],["1132",82,157,54],["1133",140,157,52],["1131",82,190,54],["1134",140,190,52],["1122",82,231,54],["1123",140,231,52],["1121",82,264,54],["1124",140,264,52],["1111",9,303,183],["1241",209,157,102],["1231",209,198,48],["1232",261,198,50],["1233",261,231,50],["1221",209,271,48],["1222",261,271,50],["1223",261,303,50],["1931",330,157,54],["1933",388,157,54],["1923",330,198,54],["1922",330,231,54],["1914",402,231,54],["1913",402,264,54],["1911",402,303,54]],[["2621",72,31,178],["2641",290,31,178],["2511",9,73,102],["2521",123,73,82],["2523",209,73,58],["2531",288,73,117],["2541",420,73,110],["2411",9,127,100],["2422",123,111,65],["2423",192,111,75],["2421",123,143,65],["2424",192,143,75],["2432",288,111,58],["2433",350,111,55],["2431",288,143,58],["2434",350,143,55],["2441",420,127,110],["2311",9,225,56],["2312",69,210,55],["2313",69,242,55],["2322",139,210,55],["2323",198,210,54],["2321",139,242,55],["2324",198,242,54],["2331",269,242,54],["2333",327,210,55],["2341",404,242,59],["2343",467,210,63],["2221",9,291,87],["2222",100,291,88],["2232",209,277,67],["2231",209,309,67],["2234",280,309,60],["2242",365,277,77],["2243",446,277,84],["2241",365,309,165],["2121",9,331,87],["2122",100,331,88],["2141",365,346,165]]]}</script>
+<script id="media" type="application/json">{}</script>
+<script>'use strict';
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const G=JSON.parse($('#data').textContent), embedded=JSON.parse($('#media').textContent);
+const original='<!doctype html>'+document.documentElement.outerHTML, offline=!!embedded.offline;
+const {day:d,items,list,companies}=G, urlRoot='https://cwecvchan.github.io/c109/';
+const media=k=>embedded[k]||'../assets/'+k;
+const esc=t=>String(t??'').replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
+const norm=s=>String(s).normalize('NFKC').toLowerCase().replace(/東/g,'东').replace(/學/g,'学').replace(/譜/g,'谱').replace(/[\s＃#・_!！/：:.-]/g,'');
+const yen=n=>n==null?'现场问价':n===0?'免费或达标赠':'¥'+n.toLocaleString('en-US');
+const link=(u,t)=>u&&/^https:\/\//.test(u)?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(t)+' ↗</a>':'';
+const labels={only:'仅场贩',bonus:'特典与活动',limited:'限量或限购',check:'通贩待核',shop:'有通贩安排'},rank=k=>Object.keys(labels).indexOf(k);
+const tag=k=>'<span class="tag '+k+'">'+labels[k]+'</span>', press=(b,v)=>b.setAttribute('aria-pressed',String(!!v));
+const web='https://int-webcatalog.circle.ms/', official='https://www.comiket.co.jp/info-a/C109/', atlasPdf=official+'C109Map_all_B4.pdf',
+ corpSite='https://www2.comiket.co.jp/info-a/C109/C109kigyou/', general='https://www.comiket.co.jp/info-a/TAFO/C109TAFO/', genre=official+'C109CtlgNotes.pdf#page='+(d===3?39:38);
+const key='c109-v2-day'+d,legacyKey='cm109-guide-2026-ws.4';
+let persistent=true;
+function get(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch{persistent=false;return {}}}
+function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{persistent=false}}
+const s=Object.assign({fav:[],bag:{},picked:[],mine:false,order:'west',note:'',extra:[]},get(key));
+let lite=get('c109-lite')===true, choice=new Set(s.picked), current='',activeZone='',focus=-1,showFav=false;
+const favID=x=>x.original||x.booth+' '+x.seller,chosen=x=>s.fav.includes(favID(x));
+items.forEach((x,i)=>{x.i=i;x.h=x.booth.split(' ')[0];x.area=x.booth.includes('#')?'企业':x.h;x.search=norm([x.booth,x.seller,x.name,x.ip,x.keywords,x.note,...x.tags,...x.options.map(o=>o.name),...list.filter(t=>x.tags.includes(t.name)).map(t=>t.aliases)].join(' '))});
+let choices=new Map();
+for(const x of items)for(const o of x.options)choices.set(o.key,{x,o});
+function syncLegacy(read){
+  if(d!==2)return;
+  const old=get(legacyKey);if(!old.bag&&read)return;
+  old.bag??={};old.fav??=[];
+  const from=read?old:s,to=read?s:old;
+  for(const x of items.filter(x=>x.original)){
+    const id=x.original;
+    to.fav=to.fav.filter(k=>k!==id);if(from.fav.includes(id))to.fav.push(id);
+    for(const {key:k} of x.options){if(from.bag[k])to.bag[k]=from.bag[k];else delete to.bag[k]}
+  }
+  if(read)s.note=old.memo||'';else{old.memo=s.note;put(legacyKey,old)}
+}
+syncLegacy(true);
+function update(){put(key,s);syncLegacy(false);$('#num').textContent=Object.values(s.bag).reduce((v,b)=>v+b.q,0);
+$('#storage').textContent=persistent?'清单和偏好只保存在当前浏览器。给朋友转发清单请用复制或 TXT，网址与离线文件不含个人记录。':'浏览器未能保存，请在关闭前复制清单。'}
+function toast(t){const el=$('#toast');clearTimeout(window.timer);el.textContent=t;window.timer=setTimeout(()=>el.textContent='',2600)}
+function zone(h){return h.startsWith('西')?Number(h[1])>2?'wc':'west':h.startsWith('南')?Number(h[1])>2?'sc':'south':h.startsWith('东')?h[1]==='7'?'seven':'east':'start'}
+const zonenames={start:'总览',west:'西 1·2',south:'南 1·2',east:'东 1–3',seven:'东 7',wc:'西 3·4',sc:'南 3·4'};
+const mainHall={west:'map2',east:'map0',seven:'map1',south:'map3',start:'acc0'};
+const quick=[[],['学园偶像大师','蔚蓝档案','hololive'],['星街彗星 / miComet','常闇トワ','ReGLOSS','神椿 / 花谱','学园偶像大师','蔚蓝档案','MyGO!!!!!','Ave Mujica'],['MyGO!!!!!','Ave Mujica','hololive','蔚蓝档案','学园偶像大师']][d];
+const theme=['','首日以游戏为主。学マス在西 2，蔚蓝档案分布在东 1、东 2。两边都想去，请先按票面选首站。','西 2、南 1 集中看 VTuber。找动画原画和漫画去东 1–3，找东方、音乐和软件去东 7。','西 2 看乐队与美少女游戏，东馆逛铁路和旅行，南馆找美食与文学。今天企业摊也在 16:00 结束。'][d];
+function topicHits(t){return items.filter(x=>x.tags.includes(t.name))}
+function picks(){
+ const q=norm($('#ipquery').value);
+ const matches=list.filter(t=>norm(t.name+t.aliases+t.hall).includes(q)||topicHits(t).some(x=>x.search.includes(q)));
+ $('#interests').innerHTML=[true,false].map(hit=>{
+ const group=matches.filter(t=>!!topicHits(t).length===hit);
+ return !group.length?'':'<h3>'+(hit?'有商品导购':'更多题材 · 查主展馆')+'</h3><div class="grid">'+group.map(t=>{
+ const count=topicHits(t).length;
+ return '<button data-topic="'+list.indexOf(t)+'" aria-pressed="'+choice.has(t.name)+'"><b>'+esc(t.name)+'</b><small>'+esc(t.hall)+(count?' · '+count+' 条':' · 分区指引')+'</small></button>'}).join('')+'</div>'}).join('')||'<p class="panel">没有匹配题材。可选「不限偏好」按摊号查找，或到官方目录查社团。</p>';
+ $('#selection').textContent=choice.size?'已选 '+choice.size+' 个兴趣':'可多选';
+ $('#start').disabled=!choice.size;$('#restore').hidden=!s.picked.length;
+}
+function enter(mine){s.mine=mine;if(choice.size)s.picked=[...choice];query.value=area.value=kind.value='';showFav=false;update();location.hash='list'}
+$('#theme').textContent=theme;$('#ipquery').oninput=picks;
+$('#preset').textContent=['','学マス＋蔚蓝＋hololive','星街＋神椿＋乐队等','邦邦＋蔚蓝＋hololive 等'][d];
+$('#preset').onclick=()=>{choice=new Set(quick.filter(n=>list.some(t=>t.name===n)));$('#ipquery').value='';picks()};
+$('#restore').onclick=()=>{choice=new Set(s.picked);$('#ipquery').value='';picks()};
+$('#clear').onclick=()=>{choice.clear();$('#ipquery').value='';picks()};
+$('#skip').onclick=()=>enter(false);$('#start').onclick=()=>enter(true);
+$('#sources').innerHTML=link(web,'官方目录')+link(genre,'题材分区')+link(general+'C109_InternationalMap.pdf#page=2','中文分馆表')+(d===2?'<a href="../field.html">西南早鸟手册 ↗</a>':'');
+
+function relevant(x){return !s.mine||x.tags.some(t=>s.picked.includes(t))}
+function setMode(mine){if(mine&&!s.picked.length){location.hash='pick';return}
+ s.mine=mine;showFav=false;update();nav(false)}
+$('#personal').onclick=()=>setMode(true);$('#everyone').onclick=()=>setMode(false);
+const kind=$('#kind'),area=$('#area'),query=$('#q');
+area.add(new Option('全部展馆',''));for(let h of ['西1','西2','南1','南2','东1','东2','东3','东7','企业','场外'])if(items.some(x=>x.area===h))area.add(new Option(h==='企业'?'企业摊':h,h));
+function filtered(){
+ const word=norm(query.value);
+ return items.filter(x=>relevant(x)&&(!area.value||x.area===area.value)&&(!showFav||chosen(x))&&x.search.includes(word))
+ .map(x=>({...x,options:x.options.filter(o=>!kind.value||o.kind===kind.value).sort((a,b)=>rank(a.kind)-rank(b.kind))}))
+ .filter(x=>x.options.length).sort((a,b)=>rank(a.options[0].kind)-rank(b.options[0].kind)||Number(!!a.corp)-Number(!!b.corp));
+}
+function source(x){
+ const extra=x.url===x.post?'':link(x.url,x.corp?'展商说明':x.url?.includes('melonbooks')?'网店信息':'补充说明');
+ return link(x.post,x.broad?'展位公告':'原推')+extra;
+}
+const locate=x=>'<button data-locate="'+x.i+'">地图</button>';
+const addBtn=o=>'<button data-add="'+esc(o.key)+'" aria-pressed="'+!!s.bag[o.key]+'">'+(s.bag[o.key]?'已加入 ✓':'＋ 清单')+'</button>';
+function card(x){
+ const o=x.options[0], many=items[x.i].options.length>1, thumb=x.thumb||x.pics[0];
+ return '<article id="card-'+x.i+'"><div class="meta"><b>'+esc(x.booth)+'</b>'+tag(o.kind)+'<span>'+esc(x.ip)+'</span></div><div class="summary">'+(!lite&&thumb?'<button class="thumb" data-photo="'+x.i+'" aria-label="放大配图"><img src="'+media(thumb)+'" alt="'+esc(x.ip)+'" loading="lazy"></button>':'')+
+ '<div><h3>'+esc(many?o.name:x.name)+'</h3><small>'+esc(x.seller)+'</small><p>'+esc(x.note)+'</p></div></div><div class="meta">'+source(x)+(x.pics.length?'<button class="text" data-photo="'+x.i+'">看图 '+x.pics.length+'</button>':'')+(x.original?'<a href="../field.html#item-'+x.original+'">原手册 ↗</a>':'')+'</div><div class="row"><span class="money">'+yen(o.price)+'</span><button aria-label="收藏摊位" data-fav="'+x.i+'" aria-pressed="'+chosen(x)+'">'+(chosen(x)?'★':'☆')+'</button>'+locate(x)+(many?'<button class="main" data-detail="'+x.i+'">选款 · '+x.options.length+'</button>':addBtn(o))+'</div></article>';
+}
+function results(){
+ const hits=filtered(),n=hits.reduce((a,x)=>a+x.options.length,0);
+ press($('#exclusive'),kind.value==='only');$('#exclusive').textContent=kind.value==='only'?'取消场限':'仅场贩';
+ $('#count').textContent=(showFav?'收藏 · ':'')+new Set(hits.map(x=>x.booth)).size+' 个摊位 · '+n+' 个选项';
+ $('#results').innerHTML=hits.map(card).join('')||'<div class="panel"><h3>当前筛选下没有收录的商品</h3><p>试试重置筛选，或在「须知」查看分区。也可以把自己查到的摊位加入清单。</p><div class="tools"><a href="#info">查分区</a>'+link(web,'官方目录')+'<button data-custom>补充摊位</button></div></div>';
+}
+function reset(){query.value=area.value=kind.value='';showFav=false;results()}
+query.oninput=results;kind.onchange=area.onchange=results;$('#reset').onclick=reset;
+$('#exclusive').onclick=()=>{kind.value=kind.value==='only'?'':'only';results()};
+function show(title,html){
+ const m=$('#modal');$('#heading').textContent=title;$('#body').innerHTML=html;
+ if(!m.open)m.showModal();m.scrollTop=0;
+}
+function close(){if($('#modal').open)$('#modal').close()}
+$('#close').onclick=close;
+function detail(x,limit=''){
+ show(x.booth+' · '+x.ip,'<h3>'+esc(x.name)+'</h3><p>'+esc(x.note)+'</p><div class="tools">'+source(x)+locate(x)+(x.pics.length?'<button data-photo="'+x.i+'">看图</button>':'')+'</div>'+x.options.filter(o=>!limit||o.kind===limit).map(o=>'<div class="panel">'+tag(o.kind)+' '+esc(o.name)+'<div class="row"><span class="money">'+yen(o.price)+'</span>'+link(o.post,x.broad?'展位公告':'原推')+addBtn(o)+'</div></div>').join(''));
+}
+function photo(x,j=0){
+ show(x.booth+' · '+(j+1)+' / '+x.pics.length,'<div class="viewer"><img src="'+media(x.pics[j])+'" alt="'+esc(x.name)+'"></div><div class="tools"><button data-zoom="-1">−</button><button data-zoom="0">适应屏幕</button><button data-zoom="1">＋</button>'+(x.pics.length>1?'<button id="next">下一张</button>':'')+link(x.img,'原图')+link(x.post,'原帖')+'</div><b>'+esc(x.name)+'</b><p>'+esc(x.note)+'</p><button class="main" data-detail="'+x.i+'">查看款式与价格</button>');
+ if($('#next'))$('#next').onclick=()=>photo(x,(j+1)%x.pics.length);
+ let scale=1;
+ all('[data-zoom]').forEach(b=>b.onclick=()=>{const v=$('.viewer'),img=$('.viewer img'),z=+b.dataset.zoom;
+ const a=(v.scrollLeft+v.clientWidth/2)/img.width,c=(v.scrollTop+v.clientHeight/2)/img.height;
+ scale=z?Math.max(1,Math.min(6,scale*(z>0?1.6:1/1.6))):1;img.style.width=(scale*100)+'%';v.scrollTo(a*img.width-v.clientWidth/2,c*img.height-v.clientHeight/2)});
+}
+function lightUI(){press($('#lightMode'),lite);$('#lightMode').textContent=lite?'省流已开':'省流模式'}
+$('#lightMode').onclick=()=>{lite=!lite;put('c109-lite',lite);lightUI();if(current==='list')results();toast(lite?'已隐藏列表配图，点「看图」时才加载':'已恢复列表配图')};
+
+let mapBag=false;
+const inBag=x=>x.options.some(o=>s.bag[o.key]);
+function gotoMap(z,i=-1){close();mapBag=false;const h='#map-'+z+(i>=0?'-'+i:'');if(location.hash===h)nav();else location.hash=h}
+function atlas(z='start',i=-1){
+ activeZone=z;focus=i;
+ const stage=$('#atlas'),k=mainHall[z],officialLink=link(k?(z==='start'?general+'C109_InternationalMap.pdf':atlasPdf+'#page='+({east:1,seven:2,west:3,south:4}[z])):corpSite+'C109_Kigyou_Booth_Pamphlet.pdf#page='+(z==='wc'?10:12),'官方原图');
+ const mp=items.filter(x=>zone(x.h)===z&&(mapBag?inBag(x):relevant(x)||x.i===i));
+ $('#zones').innerHTML=Object.entries(zonenames).map(([v,n])=>'<button data-map="'+v+'" aria-pressed="'+(v===z)+'">'+n+'</button>').join('');
+ const directory='<div class="directory">'+mp.map((x,n)=>'<button class="'+(x.i===i?'on':'')+'" data-jump="'+x.i+'"><b>'+(n+1)+' · '+esc(x.booth)+'</b>'+esc(x.name)+'</button>').join('')+'</div>';
+ const ctrl='<div class="tools"><button id="mineMap" aria-pressed="'+mapBag+'">只看清单</button>'+officialLink+'</div>';
+ if(!k){
+   const west=z==='wc',div=west?134:185;
+   stage.innerHTML=ctrl+'<p>企业展位示意图只标部分编号。橙色为当前目标，蓝色有导购，其他展位可在企业索引查找。</p><svg viewBox="0 0 540 '+(west?341:385)+'"><path d="M5 '+div+'h530" stroke="#97acae" stroke-dasharray="4 3"/><g font-size="16" font-weight="700" fill="#15385a"><text x="10" y="19">'+(west?'西':'南')+' 4</text><text x="10" y="'+(div+17)+'">'+(west?'西':'南')+' 3</text></g>'+G.plans[west?0:1].map(([no,a,b,w])=>{
+     let match=mp.filter(x=>x.booth.endsWith('#'+no)),x=match.find(x=>x.i===i)||match[0];
+     return '<g '+(x?'data-detail="'+x.i+'" style="cursor:pointer"':'')+'><title>'+esc(companies[no])+'</title><rect x="'+a+'" y="'+b+'" width="'+w+'" height="28" rx="4" fill="'+(x?(x.i===i?'#bc3e20':'#14597b'):'#dbe4e5')+'"/><text x="'+(a+w/2)+'" y="'+(b+20)+'" text-anchor="middle" fill="'+(x?'white':'#486275')+'">'+no+'</text></g>'}).join('')+'</svg>'+directory;
+   $('#mineMap').onclick=()=>{mapBag=!mapBag;atlas(z)};return;
+ }
+ stage.innerHTML=(z==='start'?'<p>先按票面确认东侧或西南侧入口。换馆请跟随会场指示。选择上方展馆，在底图上查看当天收录的摊位。</p>':'')+
+ '<div class="tools"><button data-scale="-1">缩小</button><button data-scale="1">放大</button><button data-scale="0">全图</button>'+(z==='start'?'':'<button id="mineMap" aria-pressed="'+mapBag+'">只看清单</button>')+officialLink+'</div>'+
+ '<div class="mapview"><div class="sheet"><img draggable="false" alt="C109 '+zonenames[z]+'地图" src="'+media(G.pics[k])+'" width="2048" height="1447"><div id="pins"></div></div></div><div id="where"></div>'+
+ (z==='start'?'':'<p class="hint">点编号看商品，点下方摊位可放大定位。图钉指向摊号格，a、b 共用一格。'+(mp.length?'':'此区域无匹配摊位，仍可查看底图。')+'</p>')+directory;
+ if($('#mineMap'))$('#mineMap').onclick=()=>{mapBag=!mapBag;atlas(z)};
+ const pane=$('.mapview'),sheet=$('.sheet');
+ let width=pane.clientWidth;
+ function resize(w,point){
+   const cx=(pane.scrollLeft+pane.clientWidth/2)/width,cy=(pane.scrollTop+pane.clientHeight/2)/width;
+   width=Math.max(pane.clientWidth,Math.min(w,6900));sheet.style.width=width+'px';
+   const drawn=new Set();
+   $('#pins').innerHTML=mp.map((x,n)=>{
+    if(!x.xy||z==='start'||(drawn.has(x.booth)&&x.i!==i))return '';
+    drawn.add(x.booth);
+    return '<button class="pin '+(x.i===i?'focus':'')+'" data-detail="'+x.i+'" title="'+esc(x.booth)+'" style="left:'+x.xy[0]/20.48+'%;top:'+x.xy[1]/14.47+'%">'+(n+1)+'</button>'
+   }).join('');
+   pane.scrollTo(point?point[0]*width/2048-pane.clientWidth/2:cx*width-pane.clientWidth/2,point?point[1]*width/2048-pane.clientHeight/2:cy*width-pane.clientHeight/2);
+ }
+ const target=items[i];
+ if(target?.xy&&z!=='start'){
+   resize(2650,target.xy);$('#where').innerHTML='<button class="text" data-detail="'+i+'">'+esc(target.booth+' · '+target.name)+' →</button>';
+ }else resize(width,[0,0]);
+ all('[data-scale]').forEach(b=>b.onclick=()=>{const n=+b.dataset.scale;resize(n?width*(n>0?1.65:1/1.65):pane.clientWidth,n?null:[0,0])});
+ let drag;
+ pane.onpointerdown=e=>{if(e.pointerType!=='mouse'||e.target.closest('button'))return;drag=[e.clientX+pane.scrollLeft,e.clientY+pane.scrollTop];pane.setPointerCapture(e.pointerId)};
+ pane.onpointermove=e=>{if(drag)pane.scrollTo(drag[0]-e.clientX,drag[1]-e.clientY)};pane.onlostpointercapture=()=>drag=null;
+}
+function company(){
+ const q=norm($('#cq').value);
+ const matches=Object.entries(companies).filter(([no,name])=>norm(no+name).includes(q)||items.some(x=>x.booth.endsWith('#'+no)&&x.search.includes(q)));
+ $('#companyTip').innerHTML='收录 '+Object.keys(companies).length+' 个企业及关联展位。点击编号查找位置。未列入简图的摊位请对照 '+link(corpSite,'主办方企业图册')+'。';
+ $('#companyList').innerHTML='<div class="directory">'+matches.map(([no,name])=>'<button data-no="'+no+'"><b>#'+no+'</b>'+esc(name)+'</button>').join('')+'</div>'+(matches.length?'':'未找到匹配展位。');
+}
+$('#cq').oninput=company;
+function companyDetail(no){
+ const x=items.filter(x=>x.booth.endsWith('#'+no));
+ const n=G.plans.findIndex(rows=>rows.some(r=>r[0]===no));
+ const pdf=n<0?corpSite:corpSite+'C109_Kigyou_Booth_Pamphlet.pdf#page='+(n?12:10);
+ show('#'+no+' '+companies[no],'<div class="tools">'+link(pdf,'官方展位图')+'<button data-custom="'+no+'">记到清单</button></div>'+
+ x.map(t=>'<div class="panel"><strong>'+esc(t.booth+' · '+t.name)+'</strong><div class="tools">'+locate(t)+'<button data-detail="'+t.i+'">查看商品</button></div></div>').join('')+
+ (x.length?'':'<p>这个展位只收录了编号。请在官方图册查展位位置和出展内容。</p>'));
+}
+
+function add(k){
+ if(s.bag[k]){delete s.bag[k];s.extra=s.extra.filter(x=>x.key!==k)}
+ else s.bag[k]={q:1,done:false,comment:''};
+ update();
+ all('[data-add]').filter(b=>b.dataset.add===k).forEach(b=>{press(b,!!s.bag[k]);b.textContent=s.bag[k]?'已加入 ✓':'＋ 清单'});
+ if(current==='bag')bag();
+}
+function entries(){
+ const order=s.order==='west'?['西2','西1','南1','南2','西3','西4','南3','南4','东1','东2','东3','东7']:['东1','东2','东3','东7','西1','西2','南1','南2','西3','西4','南3','南4'];
+ const rows=Object.keys(s.bag).map(k=>choices.get(k)||s.extra.find(e=>e.key===k)).filter(Boolean);
+ const reg=x=>order.includes(x.h)?order.indexOf(x.h):99;
+ if(s.order!=='manual')rows.sort((a,b)=>reg(a.x)-reg(b.x)||rank(a.o.kind)-rank(b.o.kind)||a.x.booth.localeCompare(b.x.booth,'ja'));
+ return rows;
+}
+function total(){
+ let n=0,sum=0,unpriced=0,finished=0,route=new Set(),lines=['C109 · D'+d+'  12 月 '+(28+d)+' 日'];
+ for(const {x,o} of entries()){
+   const b=s.bag[o.key];route.add(x.h);
+   n+=b.q;if(o.price==null)unpriced+=b.q;else sum+=b.q*o.price;
+   if(b.done)finished+=b.q;
+   lines.push((b.done?'☑ ':'□ ')+x.booth+' '+x.seller,o.name+' ×'+b.q+' · '+yen(o.price)+(b.comment?' · '+b.comment:''));if(o.post||x.url)lines.push(o.post||x.url);
+ }
+ const text=n+' 件 · 已知合计 '+yen(sum).replace('免费或达标赠','¥0')+(unpriced?' · '+unpriced+' 件待问价':'');
+ $('#summary').innerHTML='<b>'+n+' 件 · 已知合计 '+(sum?yen(sum):'¥0')+'</b><p class="hint">已完成 '+finished+' 件'+(unpriced?' · '+unpriced+' 件待问价':'')+'　'+esc([...route].join(' → '))+'</p>';
+ $('#out').value=[...lines,'',text,s.note].join('\n').trim();update();
+}
+function bag(){
+ $('#order').value=s.order;$('#note').value=s.note;
+ $('#purchases').innerHTML=entries().map(({x,o})=>{
+ const b=s.bag[o.key],k=esc(o.key);
+ return '<div class="panel"><div class="row"><b>'+esc(x.booth+' · '+x.seller)+'</b>'+(x.i!=null?locate(x):'')+link(o.post||x.url,'来源')+'</div><label class="'+(b.done?'done':'')+'"><input type="checkbox" data-done="'+k+'" '+(b.done?'checked':'')+'> '+esc(o.name)+'</label><div class="row"><b class="money">'+yen(o.price)+'</b><input type="number" aria-label="数量" min="1" max="99" data-qty="'+k+'" value="'+b.q+'"><button data-remove="'+k+'">移除</button></div><input type="search" aria-label="款式和备选" placeholder="备注款式或备选" data-comment="'+k+'" value="'+esc(b.comment)+'"></div>'
+ }).join('')||'<p class="panel">清单还没有商品。去<a href="#list">导购</a>选款，或补充自己的摊位。</p>';
+ total();
+}
+$('#order').onchange=e=>{s.order=e.target.value;bag()};
+$('#purchases').oninput=e=>{
+ const a=e.target.dataset,v=e.target.value;
+ if(a.qty)s.bag[a.qty].q=Math.max(1,Math.min(99,Math.floor(+v||1)));
+ if(a.done){s.bag[a.done].done=e.target.checked;e.target.parentElement.classList.toggle('done',e.target.checked)}
+ if(a.comment)s.bag[a.comment].comment=v;total()
+};
+$('#purchases').onchange=e=>{if(e.target.dataset.qty)e.target.value=s.bag[e.target.dataset.qty].q};
+$('#note').oninput=e=>{s.note=e.target.value;total()};
+$('#saved').onclick=()=>{s.mine=false;query.value=kind.value=area.value='';showFav=true;location.hash='list'};
+function custom(no=''){
+ show('补充当天的摊位','<form><label>摊号<input required id="address" maxlength="48" placeholder="例如 西2 け20ab" value="'+(no?'企业 #'+esc(no):'')+'"></label><label>社团或展商<input id="shop" maxlength="60" value="'+esc(companies[no])+'"></label><label>想买的商品<input id="product" required maxlength="100"></label><label>单价（日元，可留空）<input id="price" type="number" min="0" max="99999999"></label><button type="submit" class="main">加入清单</button></form>');
+ $('#body form').onsubmit=e=>{
+  e.preventDefault();let booth=$('#address').value.trim(),name=$('#product').value.trim(),v=$('#price').value;if(!name||!booth)return;
+  const k='mine-'+Date.now(),h=norm(booth).match(/^[东西南]\d/)?.[0]||'其他';
+  s.extra.push({key:k,x:{booth,h,seller:$('#shop').value.trim()},o:{name,key:k,price:v===''?null:Number(v),kind:'check'}});
+  add(k);close();location.hash='bag'
+ }
+}
+$('#custom').onclick=()=>custom();
+function saveFile(blob,file){
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+$('#txt').onclick=()=>saveFile(new Blob(['\uFEFF'+$('#out').value],{type:'text/plain;charset=utf-8'}),'C109-D'+d+'-list.txt');
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#out').value);toast('清单已复制')}catch{$('#out').parentElement.open=true;$('#out').select();toast('已选中文字，可长按复制')}};
+
+function info(){
+ const end=d===3?'16:00':'17:00';
+ $('#explain').innerHTML='<div class="panel"><h3>12 月 '+(28+d)+' 日 · 东京国际展示场</h3><p>同人区 10:30–16:00，企业区 10:30–'+end+'。开场时间不等于你的入场时间，请按当日票种、指定入口和报到时段到场。拍照前先征得同意，排队认准「最後尾」。</p>'+link(general+'index_sc.html','官方中文参会须知')+'　'+link(official+'C109Info.html','活动日程')+'</div>'+
+ '<div class="panel"><h3>如何看导购标签</h3><p>「仅场贩」只针对列出的具体商品或组合，可能在其他线下活动再次出售。仅附赠品、限购或优先发售都单独标注。通贩即网上销售。</p><p>会場限定ですか？　这款只在会场卖吗？<br>通販の予定はありますか？　以后会网售吗？<br>このセットを一つお願いします。　请给我一套这个。</p></div>'+
+ '<h3>按题材查展馆</h3><p>下列位置包括主办方题材分区及本手册选录摊位。各天摊位不同，具体请看原帖。东 1、2 和东 7 的部分区域有年龄限制作品，请遵守摊位规定。</p><div class="directory">'+list.map(t=>'<button data-map="'+zone(t.hall)+'"><b>'+esc(t.hall)+'</b>'+esc(t.name)+'</button>').join('')+'</div><div class="tools">'+link(genre,'官方分区')+link(web,'查更多社团')+(d===2?'<a href="../field.html#price">二手行情</a><a href="../field.html#memo">早鸟报到与日语</a>':'')+'</div>';
+}
+function prefUI(){
+ press($('#personal'),s.mine);press($('#everyone'),!s.mine);
+ const onlyHall=list.filter(t=>s.picked.includes(t.name)&&!topicHits(t).length);
+ $('#selected').innerHTML=s.mine?esc(s.picked.join(' · ')):'全部题材 · 仅场贩优先';
+ if(s.mine&&onlyHall.length)$('#selected').innerHTML+='<div class="alert">以下题材暂有分区信息，尚未收录具体商品。<div class="tools">'+onlyHall.map(t=>'<button data-map="'+zone(t.hall)+'">'+esc(t.name+' · '+t.hall)+'</button>').join('')+link(web,'查官方目录')+'</div></div>';
+}
+function nav(top=true){
+ close();
+ const [page,z,id]=location.hash.slice(1).split('-');
+ current=['list','map','company','bag','info'].includes(page)?page:'pick';
+ $('#pick').hidden=current!=='pick';$('#views').hidden=current==='pick';
+ all('#views>section').forEach(e=>e.hidden=e.id!==current);all('.dock a').forEach(a=>a.classList.toggle('on',a.hash==='#'+current));
+ if(current==='pick'){choice=new Set(s.picked);$('#ipquery').value='';picks()}
+ else {
+  prefUI();
+  const scoped=current==='list'||current==='map';
+  $('#views>.line').hidden=$('#selected').hidden=!scoped;
+  if(current==='list'){
+   const intro=['','抢学マス套装，先看西 2 け20ab。东侧入场可先去东 1 ア31ab，再看カ26b、カ44ab。','西南入场可先看西 2 け排，东侧入场可先看东 1 动画原画。','西 2 あ66ab 有邦邦限定六件套。去西 1 可连看相邻的め52ab 和め53ab。'][d];
+   $('#tip').innerHTML=(s.mine?'按所选题材展示。找到目标后点「地图」定位，点星号收藏。':intro)+(d===2?' <a href="../field.html">西南早鸟路线与行情 ↗</a>':'');
+   results()
+  }
+  if(current==='map')atlas(Object.hasOwn(zonenames,z)?z:'start',id===undefined?-1:Number(id));
+  if(current==='company')company();
+  if(current==='bag')bag();
+  if(current==='info')info();
+ }
+ if(top)scrollTo(0,0);
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,[data-detail]');if(!b)return;const a=b.dataset;
+ if('topic'in a){let n=list[+a.topic].name;if(choice.has(n))choice.delete(n);else choice.add(n);press(b,choice.has(n));$('#selection').textContent=choice.size?'已选 '+choice.size+' 个兴趣':'可多选';$('#start').disabled=!choice.size}
+ if('detail'in a){detail(items[+a.detail],current==='list'&&b.closest('#results')?kind.value:'')}
+ if('photo'in a)photo(items[+a.photo]);
+ if('fav'in a){const id=favID(items[+a.fav]);s.fav=s.fav.includes(id)?s.fav.filter(t=>t!==id):[...s.fav,id];update();results()}
+ if('add'in a)add(a.add);
+ if('remove'in a)add(a.remove);
+ if('custom'in a)custom(a.custom);
+ if('no'in a)companyDetail(a.no);
+ if('map'in a)gotoMap(a.map);
+ if('locate'in a){const x=items[+a.locate];gotoMap(zone(x.h),x.i)}
+ if('jump'in a){const x=items[+a.jump];if(!x.xy)detail(x);else{atlas(activeZone,x.i);$('.mapview').scrollIntoView({block:'center'})}}
+});
+window.addEventListener('hashchange',()=>nav());
+window.addEventListener('pageshow',e=>{if(e.persisted){Object.assign(s,get(key));syncLegacy(true);update();nav(false)}});
+const download=$('#download');
+if(offline){
+ download.textContent='打开在线版';download.onclick=()=>location.href=urlRoot+'d'+d+'/';
+ document.addEventListener('click',e=>{const a=e.target.closest('a');if(a?.getAttribute('href')?.startsWith('../')){e.preventDefault();location.href=urlRoot+a.getAttribute('href').slice(3)}});
+}else download.onclick=async()=>{
+ const files=[...new Set([...Object.values(G.pics),...items.flatMap(x=>[...x.pics,x.thumb]).filter(Boolean)])];
+ const cache={offline:true};
+ let n=0;download.disabled=true;
+ async function load(){
+   while(files.length){
+     const k=files.shift(),r=await fetch(media(k));
+     if(!r.ok)throw Error(k);
+     const blob=await r.blob();if(!blob.type.startsWith('image/'))throw Error(k);
+     cache[k]=await new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(f.result);f.onerror=rej;f.readAsDataURL(blob)});
+     download.textContent='已加载 '+(++n)+' 张';
+   }
+ }
+ try{
+  await Promise.all([load(),load(),load(),load()]);
+  const txt=original.replace('id="media" type="application/json">{}',()=> 'id="media" type="application/json">'+JSON.stringify(cache));
+  if(txt.length<1000000)throw Error();
+  saveFile(new Blob([txt],{type:'text/html;charset=utf-8'}),'C109-D'+d+'.html');toast('已生成离线版，清单请另存 TXT')
+ }catch{files.length=0;toast('部分图片未加载，请联网后重试')}
+ finally{download.disabled=false;download.textContent='下载离线版'}
+};
+lightUI();update();nav();
+</script></body></html>
