@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102640">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6f9ff">
 <title>C109 冬コミ · 三日观展指南</title><meta name="description" content="2026 年 12 月 29–31 日，东京 Big Sight。按日期和 IP 找摊、查场限、看地图、规划购物路线。">
 <script>if(/^#(home|list|map|item-|cart|only|east|price|special|corp|memo|vt)/.test(location.hash))location.replace('./field.html'+location.hash)</script>
 <style>
@@ -26,48 +26,177 @@ dialog{border:0;border-radius:14px;background:var(--paper);color:var(--ink);padd
 .directory button{min-height:46px}#purchases .panel>label{display:block;margin:6px 0}#purchases .panel>.row+input{margin-top:8px}
 @media(max-width:800px){.tickets em{letter-spacing:.03em;font-size:12px}.tickets i{font-size:17px}.tickets b{font-size:25px}.tickets b small{margin-top:4px}.home .bar a{font-size:13px}}
 @media(max-width:600px){.hero .art{width:54%;right:-3%}.hero h1{font-size:clamp(28px,7.9vw,40px)}.hero p{max-width:55%}.home .line h2{font-size:21px}.filters>div button{white-space:nowrap}#summary{font-size:19px}.intro p{line-height:1.6}.tickets p{font-size:12.5px}}
+:root{--ink:#152753;--blue:#204ecd;--card:white;--paper:#f3f7ff;--line:#d5dfef;--muted:#526484;--hot:#284ee0;--sea:#37528b;--accent:#2d56e4;--light:#deebff;--shadow:0 4px 0 #13265510}
+body{font-family:Inter,"Segoe UI","Microsoft YaHei",system-ui,sans-serif;background-color:var(--paper);background-image:radial-gradient(#b8c9e442 .85px,transparent 1px);background-size:14px 14px}
+.d2,.tickets a:nth-child(2){--accent:#c53629;--light:#ffe5db}
+.d3,.tickets a:nth-child(3){--accent:#7041c9;--light:#eee5ff}
+.wrap{width:min(1152px,93%)}
+header{background:#fffffff7;backdrop-filter:blur(9px)}.word{display:inline-flex;align-items:center;gap:7px;font-size:27px}.word svg{width:33px;height:36px}.word i{font-size:15px;color:var(--accent)}
+.bar a:not(.word){text-decoration:none;font-weight:650;font-size:14px;color:var(--ink)}#saveLink{margin-left:auto}.bar #download{margin-left:7px;background:var(--ink);color:white;border:none;padding:7px 13px}.home .bar a:hover,.bar a:not(.word):hover{color:var(--blue)}
+button,.tools a,.tickets a{transition:background .14s,box-shadow .14s,transform .14s,border-color .14s}button:not(:disabled):active{transform:scale(.98)}:focus-visible{outline:3px solid #ffaf24;outline-offset:1px}
+button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radius:13px;padding-left:15px}
+.hero{min-height:clamp(250px,23vw,285px);display:flex;align-items:center;background:linear-gradient(110deg,#163bce,#3168f1 50%,#6faff8);border-radius:23px;box-shadow:var(--shadow);isolation:isolate}
+.hero:before,.intro:before,.stub:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff5e 1px,transparent 1.25px);background-size:6px 6px;mask-image:linear-gradient(125deg,#000,transparent 48%,#000);pointer-events:none}
+.hero>div:first-child{padding:30px 4.3%}.hero h1{font-size:clamp(40px,5.4vw,67px);font-weight:1000;line-height:1.25;letter-spacing:-.06em;white-space:nowrap;margin:14px 0 18px;text-shadow:0 4px 0 #092ea085}.hero h1 span{color:#ffdc61;font-weight:900;margin-left:.12em}
+.hero p{display:inline-flex;align-items:center;gap:14px;font-size:16px;font-weight:700}.hero p i{height:5px;width:5px;background:#ffda4b;border-radius:50%}.hero small{color:#fff;letter-spacing:.13em;font:750 12px Arial}.hero .art{width:55%;right:0}
+.home .line{margin:20px 0 10px}.home h2,#interests h3{display:flex;align-items:center;gap:10px;font-size:22px}
+.home h2:before,#interests h3:before{content:"";width:7px;height:1em;background:var(--accent);border-radius:8px;transform:skew(-13deg)}
+.tickets{gap:20px}.tickets a{position:relative;display:flex;flex-direction:column;padding:0;gap:0;border:1px solid #c9d5ed;border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.tickets a:hover{border-color:var(--accent);box-shadow:0 7px 0 var(--light);transform:translateY(-4px)}
+.tickets .stub{width:100%;position:relative;background:var(--light);padding:21px 23px 14px}
+.tickets .stub>*{position:relative}
+.tickets em{display:inline-block;background:var(--accent);font:800 12px/1.3 Arial;color:white;border-radius:5px;letter-spacing:.09em;padding:4px 8px}
+.tickets b{display:block;font:1000 45px/1.2 Arial;letter-spacing:-.055em;margin-top:8px}
+.tickets small{display:inline-block;margin:0;font-size:14px;letter-spacing:0;color:var(--ink)}
+.stub svg{position:absolute!important;right:4%;top:5%;width:38%;height:90%;filter:drop-shadow(0 4px 0 #2535621a)}
+.ticketbody{padding:17px 22px 13px;width:100%;position:relative;border-top:2px dashed #b6c5df}
+.ticketbody:before,.ticketbody:after{content:"";position:absolute;width:20px;height:20px;border:1px solid #c9d5ed;border-radius:100%;background:var(--paper);left:-12px;top:-12px}
+.ticketbody:after{left:auto;right:-12px}
+.tickets h3{font-size:21px}.tickets p{font-size:14px;margin:7px 0}.tickets strong{display:flex;align-items:center;justify-content:space-between;margin:13px 0 0;padding:0;border:0;color:var(--accent);font-weight:750}
+.tickets i{font:600 21px Arial;line-height:32px;background:var(--accent);width:34px;height:34px;text-align:center;border-radius:50%;color:white}
+.info{margin-top:32px}.info p{font-size:14px}
+.days,.seg,.filters{background:#e3ebfb}.days a[aria-current],.pickbar .main{background:var(--accent);border-color:var(--accent)}.days{gap:4px}
+.intro{position:relative;isolation:isolate;background:var(--light);color:var(--ink);border-radius:18px;padding:22px 30px;box-shadow:0 2px 0 #18294f13}
+.intro small{color:var(--accent);font:bold 13px Arial}.intro p{color:#314775;font-size:14px}.intro svg{width:17%;height:92%;position:absolute;top:3%;right:4%;z-index:-1}
+.picksearch{display:flex;align-items:center;gap:12px;margin-top:17px}
+#shortcuts{flex:none;margin:0}#shortcuts #preset{color:var(--accent);border-color:var(--accent)}
+#interests h3{margin:24px 0 12px;font-size:18px}#interests .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+#interests button{display:flex;align-items:center;gap:12px;padding:14px;border-radius:13px;box-shadow:0 2px 0 #1523490b;min-height:72px;font-size:15px;background:white}
+#interests button[aria-pressed=true]{background:var(--light);color:var(--ink);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+#interests button[aria-pressed=true] small{color:var(--accent)}#interests button:after{border-radius:50%;color:#7284a3;background:#f0f4fc;line-height:21px;text-align:center;width:21px;right:10px;top:11px;font-size:13px}
+#interests button[aria-pressed=true]:after{background:var(--accent);color:white}
+#interests button span:last-child{flex:1}#interests b{padding-right:20px}.symbol{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:12px;transform:rotate(-6deg);background:#ffead5;color:#db5c12}.symbol svg{width:64%}.c1,.c6{background:#d9f3ff;color:#0074be}.c2,.c5{background:#ffe3ef;color:#d92b79}.c3,.c7{background:#e1f6e9;color:#08796b}.c4{background:#eee5ff;color:#6536b4}
+.dock,.pickbar{box-shadow:0 -6px 28px #1726510a;background:#fffe;backdrop-filter:blur(12px)}.dock a.on,.main{background:#2954df;border-color:#2954df}.dock i{background:#ffdb66}.pickbar .main{min-width:155px}.pickbar .main:disabled{background:#647394;border-color:#647394;opacity:.78}
+.mapfind,#zones,.stats,.sidehead,#where,.spot{display:flex;align-items:center;gap:8px}
+#views>.line{margin:6px 0}#views>.line a{font-size:14px;text-decoration:none}.pref{margin:5px 0 10px}.mapfind button{flex:none}.mapfind button[aria-pressed=true]{background:#264dd9}.mapfind input{height:42px}
+#zones{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin;position:relative;padding-bottom:3px;gap:6px}
+#zones button{white-space:nowrap;flex:1;padding:6px 9px;min-height:36px}#zones small{font:600 12px Arial}#zones [aria-pressed=true] small{color:white}
+.mapgrid{--plot:clamp(372px,54dvh,620px);display:grid;grid-template-columns:minmax(0,1.85fr) minmax(318px,1fr);gap:14px}
+.side,.plot{border-radius:17px;border:1px solid var(--line);background:white;overflow:hidden;box-shadow:var(--shadow)}
+.plot{align-self:start}.stats,.sidehead,#where{justify-content:space-between;padding:0 16px;height:48px}
+.stats span,#where{font-size:13px;color:var(--muted)}.stats i{display:inline-block;width:10px;height:10px;border-radius:3px;background:#315df0;margin:0 5px 0 12px}.stats i+i{background:#ff6742}
+.chart{position:relative;height:var(--plot);background:linear-gradient(#dfe9fc80 1px,transparent 1px),linear-gradient(90deg,#dfe9fc80 1px,transparent 1px),#f8faff;background-size:22px 22px}
+.chart canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.chart canvas:active{cursor:grabbing}.zoom{position:absolute;bottom:10px;right:10px;display:grid;gap:5px}
+.zoom button,#base{box-shadow:0 2px 4px #1528501e;min-height:38px;background:#fffffff5;padding:5px 8px;font-size:13px}
+.zoom button:not(:last-child){font-size:18px;padding:1px}#base{position:absolute;left:10px;bottom:10px}#base[aria-pressed=true]{background:var(--ink)}
+#where a{white-space:nowrap;text-decoration:none}#where .chosen{width:100%;padding:0;text-align:left;border:none;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#where .chosen b{color:#2149ce}#where .chosen strong{float:right;color:var(--blue)}
+.sidehead{border-bottom:1px solid var(--line)}.sidehead select{font-size:13px;padding:4px 9px;min-height:32px}
+#desk{max-height:calc(var(--plot) + 48px);overflow:auto;scrollbar-width:thin}
+.spot{padding:8px 12px;border-bottom:1px solid #e5ecf6;gap:10px}.spot.on,.spot:hover{background:#edf4ff}.spot button{border:none;background:transparent;min-height:36px;padding:0;text-align:left}
+.spot button:first-child{color:#2047c4;width:66px;flex:none;background:#e8efff;border-radius:8px;text-align:center;font-size:14px}
+.spot button:nth-child(2){flex:1}.spot small,.spot b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.spot small{font-weight:400;font-size:12px;margin-top:1px}
+.spot button:last-child{flex:none;padding:3px 7px;font-size:20px;text-align:center}.spot .badge:last-child{background:#ffebe2;color:#aa3807;border-radius:6px;min-height:29px;font-size:12px}.spot .guide:last-child{background:#eae7ff;color:#5137ae}
+#moreBooths,.pair{width:100%;margin:5px 0}#body .profile{background:#fff;padding:18px;border-radius:14px;margin-bottom:16px}.profile h2{margin:6px 0}.profile .tools{margin-bottom:0}.related span{display:inline-block;font-size:13px;padding:3px 8px;border-radius:6px;background:var(--light);margin:10px 6px 0 0}
+#results article{border-radius:16px;box-shadow:var(--shadow)}#results .meta .text{padding:5px 9px;background:#eef3ff;font-size:13px}
+@media(max-width:1000px){#interests .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.intro p{max-width:78%}.tickets b{font-size:34px}.tickets p{font-size:12px}.tickets{gap:11px}.ticketbody{padding:15px}.tickets .stub{padding:15px}.tickets .stub svg{width:34%}}
+@media(max-width:800px){
+ .mapgrid{grid-template-columns:minmax(0,1fr);--plot:clamp(287px,40dvh,425px);gap:12px}#desk{max-height:none}.stats,#where{height:43px;padding:0 11px}
+ #interests .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .picksearch{flex-direction:column;align-items:stretch;gap:8px;margin-top:12px}
+ .tickets a{display:grid;grid-template-columns:34% 1fr;align-items:stretch}
+ .tickets .stub{padding:15px}.stub svg{opacity:1;right:0!important;top:auto!important;bottom:0;height:56%}
+ .tickets .stub svg{width:55%}.tickets b{font-size:31px;line-height:1.1}.tickets small{display:block;margin-top:6px;font-size:12px}
+ .ticketbody{border:0;border-left:2px dashed #b6c5df;padding:16px}
+ .ticketbody:after{bottom:-12px;left:-12px;top:auto}
+ .tickets strong{margin:6px 0 0}.tickets p{font-size:13px}.tickets h3{font-size:18px}
+ .hero{min-height:190px}.hero h1{font-size:5.8vw}.hero p{font-size:13px;gap:8px;max-width:none}.hero small{font-size:10px}
+}
+@media(max-width:600px){
+ .bar{min-height:53px}.bar a:not(.word){font-size:12px}.bar #download{margin-left:3px;padding:6px 9px}.word{font-size:22px;gap:4px}.word svg{width:27px}.word i{font-size:13px}
+ .hero{border-radius:17px;align-items:start;min-height:clamp(200px,54vw,291px)}.hero>div:first-child{padding:15px 5%}.hero .art{width:80%;right:-1%;bottom:-2%}.hero small{font-size:10px}.hero h1{font-size:8.4vw;margin:4px 0 7px;line-height:1.2}.hero p{font-size:12px;display:block;line-height:1.7}.hero p i{display:block;height:0}
+ .home .line{margin:12px 0 6px}.home h2{font-size:19px}.tickets{gap:12px}.tickets a{border-radius:15px;grid-template-columns:32% 1fr}
+ .ticketbody{padding:14px 10px 11px 15px;display:flex;flex-direction:column;justify-content:center}
+ .tickets .stub{padding:12px 9px 9px 12px}.tickets b{font-size:26px;margin-top:6px}.tickets em{font-size:10px;letter-spacing:.05em;padding:3px 6px}.tickets h3{font-size:17px}.tickets i{height:26px;width:26px;line-height:25px;font-size:17px}
+ .tickets p{flex:0 1 auto;font-size:12px;margin:5px 0 3px}.tickets strong{font-size:12px}.tickets .stub svg{width:61%;height:48%;right:0;bottom:1px}
+ .tickets small{font-size:11px}.info{margin:22px 0}.info p{font-size:13px}
+ .intro{padding:15px 16px;border-radius:15px}.intro p{font-size:12px;line-height:1.6;max-width:76%}.intro svg{width:25%;right:3%;height:74%}.intro small{font-size:11px}.intro h1{font-size:23px;margin:2px 0 6px}
+ #shortcuts button{padding:6px 9px;min-height:35px;font-size:12px}#interests h3{font-size:16px;margin:18px 0 9px}
+ #interests button{font-size:13px;padding:10px 8px;gap:7px;min-height:68px}#interests button b{padding-right:13px}
+ #interests button:after{right:6px;top:7px;font-size:11px;width:17px;line-height:17px}
+ #interests small{font-size:10.5px}#interests .symbol{width:30px;height:32px;border-radius:8px}
+ .pickbar .main{min-width:126px}
+ .dock a{font-size:13px;padding:10px 2.5vw}.mapfind,#zones{gap:5px}.mapfind button{padding:5px 9px;font-size:12px;min-height:38px}.mapfind input[type=search]{padding:4px 10px;height:38px;min-height:38px;font-size:14px}
+ #zones button{font-size:13px;padding:5px 10px}#zones{margin:7px 0 5px;scrollbar-width:none}
+ #views>.line a{font-size:13px}.pref{font-size:12px}.seg button{font-size:12px;min-height:30px}
+ .stats span,#where{font-size:11px}.stats i{margin-left:6px}
+ .spot{padding:6px 12px}.spot button:nth-child(2){min-height:46px}
+}
+@media(max-width:360px){#interests .symbol{display:none}.tickets .stub{padding-left:9px}.dock a{padding:8px 1.6vw}.pickbar .main{min-width:108px}#shortcuts button{font-size:11px}}
+
+#zones button{min-width:max-content;flex:1 0 auto}
+@media(max-width:800px){.tickets a .stub svg{height:40%;width:53%;bottom:2px;right:2%!important}.tickets .stub{min-height:110px}.tickets b{margin-top:4px}}
+@media(max-width:600px){.intro p{max-width:71%}.tickets .stub{min-height:114px}.hero .art{bottom:0}.home .line h2{margin:9px 0}.tickets b small{margin-top:8px}.tickets .stub svg{bottom:2px}}
+
+.rail{display:none}
+@media(min-width:801px){
+ body:has(#map:not([hidden])) header+.wrap{padding-top:9px}
+ body:has(#map:not([hidden])) .days{margin:0 0 8px}
+ body:has(#map:not([hidden])) .days a{padding:5px 0}
+ body:has(#map:not([hidden])) #views{display:grid;grid-template-columns:auto 1fr}
+ body:has(#map:not([hidden])) #views>.line{gap:22px;margin:0 14px 9px 0}
+ body:has(#map:not([hidden])) #selected{align-self:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding-left:14px;border-left:1px solid var(--line)}
+ #map{grid-column:1/-1;min-width:0}
+ #zones{margin:8px 0 6px}#zones button{padding:5px 8px}
+ .mapgrid{--plot:clamp(334px,calc(100dvh - 452px),720px)}
+ .mapgrid .chart{overflow:hidden}
+ .rail{display:flex;position:absolute;left:12px;top:12px;width:102px;bottom:60px;flex-direction:column;gap:2px;padding:6px 5px;overflow:auto;scrollbar-width:thin;border-radius:12px;background:#fffffff5;border:1px solid #dbe4f3;box-shadow:0 2px 6px #23345812}
+ .rail>b{font-size:12px;padding:3px 7px 5px;color:var(--muted)}
+ .rail button{min-height:31px;display:flex;align-items:center;justify-content:space-between;padding:3px 7px;font-size:13px;background:none;border:0}
+ .rail button span{font-size:12px;font-weight:600;color:#596b8d}
+ .rail button[aria-pressed=true]{background:#2654e3}.rail button[aria-pressed=true] span{color:white}.rail button:hover:not([aria-pressed=true]){background:#edf2ff}
+ .chart canvas{margin-left:118px;width:calc(100% - 118px)}
+ #base{width:100px;left:12px}
+}
+@media(min-width:801px) and (max-width:1000px){.rail{display:none}.chart canvas{margin-left:0;width:100%}}
+#zones small{font-size:11px;color:#526484;border-radius:5px;background:#eff4ff;padding:2px 4px;margin-left:1px}#zones [aria-pressed=true] small{background:#ffffff2e}
+@media(max-width:800px){#zones button{padding:6px 8px}#zones{scroll-snap-type:x proximity}#zones button{scroll-snap-align:start}}
+
+#exclusive[aria-pressed=true]{background:#b63219;border-color:#b63219;color:#fff}
+#zones button{scroll-margin-left:5px}#zones button:hover{border-color:#6074a3}
+#zones::-webkit-scrollbar{height:4px}#zones::-webkit-scrollbar-thumb{background:#c1cce3;border-radius:5px}
+@media(min-width:801px){body:has(#map:not([hidden])) #selected:has(.alert){white-space:normal}#zones{padding-bottom:5px}}
 </style></head><body class="home">
-<header><div class="wrap bar"><strong class="word">C109 <i>冬コミ</i></strong><a href="./field.html">D2 西南早鸟手册 ↗</a></div></header>
+<header><div class="wrap bar"><strong class="word"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#162851" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"><path d="M3 9l11-4 12 4 11-4v26l-11 4-12-4-11 4z" fill="#fffef9" /><path d="M14 5v26l12 4V9Z" fill="#9dcfff" /><path d="M20 26c-2-4-9-9-9-15a9 9 0 0118 0c0 6-7 11-9 15Z" fill="#ff6449" /><circle cx="20" cy="11" r="3" fill="#fffef9" /></svg> C109 <i>冬コミ</i></strong><a href="./field.html">D2 西南早鸟手册 ↗</a></div></header>
 <main class="wrap">
-<section class="hero"><div><small>COMIC MARKET 109　 /　TOKYO BIG SIGHT</small><h1>冬コミ<span>观展指南</span></h1><p>2026 年 12 月 29 – 31 日</p><p>东京国际展示场</p></div><div class="art"><svg viewBox="0 0 480 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<defs>
+<section class="hero"><div><small>COMIC MARKET 109　 /　 WINTER 2026</small><h1>冬コミ<span>逛展地图</span></h1><p>12.29 – 12.31 <i></i> 东京国际展示场</p></div><div class="art"><svg viewBox="0 0 610 265" aria-hidden="true" fill="none" stroke="#162851" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"><defs>
 <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#fbffe8"/></pattern>
-<pattern id="glass" width="10" height="8" patternUnits="userSpaceOnUse"><path d="M0 0h10v8H0z" fill="#154665" stroke="#76b8c9" stroke-width=".6"/></pattern>
-<g id="tower" stroke="#10263e" stroke-width="2" stroke-linejoin="round">
+<pattern id="glass" width="10" height="8" patternUnits="userSpaceOnUse"><path d="M0 0h10v8H0z" fill="#2844a8" stroke="#9bd6ff" stroke-width=".6"/></pattern>
+<g id="tower" stroke="#162851" stroke-width="2" stroke-linejoin="round">
 <path d="M82 85h55v107H82z" fill="url(#glass)"/>
 <path d="M121 87h15v114h-15z" fill="#447795"/>
-<path d="M10 19 125 0l94 30-79 85-49-1Z" fill="#d8f0ee"/>
-<path d="M127 9 216 33l-76 82-17-3Z" fill="#66a9bb"/>
+<path d="M10 19 125 0l94 30-79 85-49-1Z" fill="#dbedff"/>
+<path d="M127 9 216 33l-76 82-17-3Z" fill="#6da5fa"/>
 <path d="M10 19 125 0l94 30v10L126 12 10 29Z" fill="#fffbed"/>
 <path d="M16 31 125 15l88 26" fill="none" stroke-width="4"/>
 <path d="M29 45 125 31l74 22M41 58l83-12 64 20M51 70l73-10 51 18M64 84l59-9 39 17M77 99l46-9 26 12M35 28l65 84M56 24l50 87M80 19l31 92M103 16l14 96M150 20l-22 93M173 28l-40 85M196 34l-59 81" fill="none" stroke-width="1" opacity=".6"/>
-<path d="M121 127v48M86 127v48" stroke="#d8f0ee" stroke-width="4"/>
+<path d="M121 127v48M86 127v48" stroke="#dbedff" stroke-width="4"/>
 </g>
 <path id="spark" d="M0 -9 Q1 -1 8 0 Q1 1 0 9 Q-1 1 -8 0 Q-1 -1 0 -9" fill="#fffbe9"/>
 </defs>
-<circle cx="312" cy="132" r="118" fill="#ff6042"/><circle cx="312" cy="132" r="110" fill="url(#dots)" opacity=".33"/>
-<path d="M63 130Q208-13 395 14M142 176Q346 39 493 64M28 189H438M70 196H463" fill="none" stroke="#a5d1d7" opacity=".6"/>
-<g fill="#a9d7db"><path d="M15 174H127V252H15zm18-24h35v40H33zm45-14h35v60H78zm308-2h42v95h-42zm50 11h37v73h-37z" opacity=".32"/><path d="M100 61h84l-27 3H46zm-80 42h55l41-3H34zm317-71h89l17 4h-99z"/></g>
-<use href="#tower" transform="translate(290 86) scale(.76)"/><use href="#tower" transform="translate(63 91) scale(.76)"/>
-<path d="M101 146L394 142V160H101Z" fill="url(#glass)" stroke="#10263e" stroke-width="3"/>
+<circle cx="275" cy="155" r="136" fill="#ffd34e" stroke="none"/><circle cx="275" cy="155" r="136" fill="url(#dots)" stroke="none"/><path d="M4 257v-55h34V257" fill="#86bbfa" stroke="none"/><path d="M46 257v-84h34V257" fill="#86bbfa" stroke="none"/><path d="M88 257v-113h34V257" fill="#86bbfa" stroke="none"/><path d="M130 257v-59h34V257" fill="#86bbfa" stroke="none"/><path d="M172 257v-88h34V257" fill="#86bbfa" stroke="none"/><path d="M214 257v-117h34V257" fill="#86bbfa" stroke="none"/><path d="M256 257v-63h34V257" fill="#86bbfa" stroke="none"/><path d="M298 257v-92h34V257" fill="#86bbfa" stroke="none"/><path d="M340 257v-121h34V257" fill="#86bbfa" stroke="none"/><path d="M382 257v-67h34V257" fill="#86bbfa" stroke="none"/><path d="M424 257v-96h34V257" fill="#86bbfa" stroke="none"/><path d="M466 257v-125h34V257" fill="#86bbfa" stroke="none"/><path d="M508 257v-71h34V257" fill="#86bbfa" stroke="none"/><path d="M550 257v-100h34V257" fill="#86bbfa" stroke="none"/><circle cx="32" cy="10" r="1" fill="#fffef9" stroke="none"/><circle cx="171" cy="48" r="2" fill="#fffef9" stroke="none"/><circle cx="310" cy="86" r="3" fill="#fffef9" stroke="none"/><circle cx="449" cy="124" r="1" fill="#fffef9" stroke="none"/><circle cx="16" cy="162" r="2" fill="#fffef9" stroke="none"/><circle cx="155" cy="2" r="3" fill="#fffef9" stroke="none"/><circle cx="294" cy="40" r="1" fill="#fffef9" stroke="none"/><circle cx="433" cy="78" r="2" fill="#fffef9" stroke="none"/><circle cx="0" cy="116" r="3" fill="#fffef9" stroke="none"/><circle cx="139" cy="154" r="1" fill="#fffef9" stroke="none"/><circle cx="278" cy="192" r="2" fill="#fffef9" stroke="none"/><circle cx="417" cy="32" r="3" fill="#fffef9" stroke="none"/><circle cx="556" cy="70" r="1" fill="#fffef9" stroke="none"/><circle cx="123" cy="108" r="2" fill="#fffef9" stroke="none"/><circle cx="262" cy="146" r="3" fill="#fffef9" stroke="none"/><circle cx="401" cy="184" r="1" fill="#fffef9" stroke="none"/><circle cx="540" cy="24" r="2" fill="#fffef9" stroke="none"/><circle cx="107" cy="62" r="3" fill="#fffef9" stroke="none"/><circle cx="246" cy="100" r="1" fill="#fffef9" stroke="none"/><circle cx="385" cy="138" r="2" fill="#fffef9" stroke="none"/><circle cx="524" cy="176" r="3" fill="#fffef9" stroke="none"/><circle cx="91" cy="16" r="1" fill="#fffef9" stroke="none"/><circle cx="230" cy="54" r="2" fill="#fffef9" stroke="none"/><circle cx="369" cy="92" r="3" fill="#fffef9" stroke="none"/><circle cx="508" cy="130" r="1" fill="#fffef9" stroke="none"/><circle cx="75" cy="168" r="2" fill="#fffef9" stroke="none"/><circle cx="214" cy="8" r="3" fill="#fffef9" stroke="none"/><circle cx="353" cy="46" r="1" fill="#fffef9" stroke="none"/><circle cx="492" cy="84" r="2" fill="#fffef9" stroke="none"/><circle cx="59" cy="122" r="3" fill="#fffef9" stroke="none"/><circle cx="198" cy="160" r="1" fill="#fffef9" stroke="none"/><circle cx="337" cy="0" r="2" fill="#fffef9" stroke="none"/><path d="M72 138Q206-4 442 26M17 165Q143 43 269 32M333 72L575 2" fill="none" stroke="#fff" opacity=".68" stroke-width="1.5"/><g transform="translate(5 4)" stroke="none"><use href="#tower" transform="translate(290 86) scale(.76)"/><use href="#tower" transform="translate(63 91) scale(.76)"/>
+<path d="M101 146L394 142V160H101Z" fill="url(#glass)" stroke="#162851" stroke-width="3"/>
 <use href="#tower" transform="translate(145 42) scale(1.1)"/>
-<path d="M0 242 139 205h179l119-30 43 17v68H0Z" fill="#639eae" stroke="#10263e" stroke-width="2"/>
-<path d="M81 238 214 187h84l145 43-71-3-57-14H169z" fill="#fff8e5" stroke="#10263e" stroke-width="2"/>
-<path d="M65 260l145-58h96l172 58" fill="url(#glass)" stroke="#10263e" stroke-width="3"/>
-<path d="M0 259 211 204H306L480 248v12h-32l-147-45h-83L80 260Z" fill="#ebf2e8" stroke="#10263e" stroke-width="2"/>
+<path d="M0 242 139 205h179l119-30 43 17v68H0Z" fill="#689af5" stroke="#162851" stroke-width="2"/>
+<path d="M81 238 214 187h84l145 43-71-3-57-14H169z" fill="#fff8e5" stroke="#162851" stroke-width="2"/>
+<path d="M65 260l145-58h96l172 58" fill="url(#glass)" stroke="#162851" stroke-width="3"/>
+<path d="M0 259 211 204H306L480 248v12h-32l-147-45h-83L80 260Z" fill="#ebf2e8" stroke="#162851" stroke-width="2"/>
 <path d="M45 196V81m5 117V85M428 184V104" stroke="#d4f1eb" stroke-width="2"/>
 <path d="M50 87l38 9-38 10zm379 21 31 10-31 8z" fill="#ff6142"/>
-<use href="#spark" x="150" y="28"/><use href="#spark" x="407" y="58"/><use href="#spark" x="19" y="137"/><use href="#spark" x="461" y="38"/>
-</svg>
-</div></section>
-<div class="line"><h2>哪天去逛？</h2><span>选日期，再选喜欢的 IP</span></div>
+</g><path d="M1 265Q159 239 287 251T610 234V275H0Z" fill="#dfefff" stroke-width="2"/><g transform="translate(82 87) scale(0.8333333333333334)"><path d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12Z" fill="#fffef9" stroke-width="2.3"/></g><g transform="translate(385 39) scale(1)"><path d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12Z" fill="#fffef9" stroke-width="2.3"/></g><g transform="translate(412 77) scale(0.4166666666666667)"><path d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12Z" fill="#ffd34e" stroke-width="2.3"/></g><g transform="translate(551 47) scale(1)"><path d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12Z" fill="#ffd34e" stroke-width="2.3"/></g><g transform="translate(417 76) rotate(-8 100 100) scale(.94)"><path d="M40 95Q16 64 9 70Q-4 79 23 115L48 128" fill="#162851" /><path d="M141 181q25 5 29 16H109l-1-22M84 181q-26 0-38 16h58l4-26" fill="#ffd34e" /><path d="M37 109Q35 35 102 35Q158 35 158 104Q184 173 142 184Q114 194 68 183Q22 170 37 109Z" fill="#162851" /><path d="M46 104Q40 55 74 60Q85 61 93 76Q115 43 134 71Q149 90 137 113Q158 167 124 184Q51 185 48 163Q34 149 46 104Z" fill="#fffef9" /><path d="M39 104Q85 122 153 101L159 119Q90 145 35 122Z" fill="#ff6449" /><path d="M56 129L47 157L68 163L75 132Z" fill="#ff6449" /><path d="M49 149L69 155 M49 158l-2 6m11-4-2 6m10-4-2 6" fill="none" stroke="#fffef9" stroke-width="3"/><path d="M142 117Q169 104 181 146L142 149" fill="#162851" /><path d="M137 120Q160 72 171 123M123 124Q151 79 157 124" fill="none" /><path d="M112 126L169 113L199 169L139 185Z" fill="#ffd34e" /><path d="M169 113L199 169L185 166L164 125Z" fill="#ff9445" /><g transform="translate(150 149) scale(1.1666666666666667)"><path d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12Z" fill="#fffef9" stroke-width="2.3"/></g><circle cx="69" cy="90" r="4" fill="#162851" /><circle cx="112" cy="87" r="4" fill="#162851" /><path d="M77 96L87 89L99 95L89 103Z" fill="#ffd34e" /><path d="M57 98h9m45-2h10" fill="none" stroke="#ff6449" stroke-width="4"/><path d="M39 58Q38 18 84 12Q130 1 150 42L42 66Z" fill="#ff6449" /><path d="M64 51Q55 19 82 13Q100 21 105 48M130 42Q126 24 105 14" fill="none" /><path d="M31 56Q92 36 149 37L154 54Q89 55 34 74Z" fill="#ff6449" /><circle cx="81" cy="10" r="13" fill="#fffef9" /><path d="M82 131l14 17 12-18" fill="none" /><path d="M85 145h25v22H85z" fill="#95d6ff" /><path d="M91 153h13M91 159h7" fill="none" stroke-width="2"/></g></svg></div></section>
+<div class="line"><h2>选一天出发</h2><span>选择 IP，直接看摊位分布</span></div>
 <div class="tickets">
-<a href="./d1/"><em>DAY 01<i>↗</i></em><b>12.29 <small>周二</small></b><h3>游戏与偶像</h3><p>西 2 学园偶像大师、Love Live!<br>东 1・2 蔚蓝档案，东 7 手游<br>南馆赛马娘、舰队收藏与碧蓝航线</p><strong>45 条导购　·　同人 16:00 结束</strong></a>
-<a href="./d2/"><em>DAY 02<i>↗</i></em><b>12.30 <small>周三</small></b><h3>VTuber 与动画</h3><p>西 2、南 1 的 VTuber 同人<br>东馆动画原画、漫画、东方与音乐<br>西 1 摄影，南馆手作与杂货</p><strong>76 条导购　·　同人 16:00 结束</strong></a>
-<a href="./d3/"><em>DAY 03<i>↗</i></em><b>12.31 <small>周四</small></b><h3>乐队、原创与旅行</h3><p>西 2 邦邦与美少女游戏，西馆原创<br>东馆男性向、铁道、旅行与机械<br>南馆美食、评论和文学</p><strong>36 条导购　·　全场 16:00 结束</strong></a>
+<a href="./d1/"><div class="stub"><em>DAY 01</em><b>12.29 <small>周二</small></b><svg viewBox="0 0 140 112" aria-hidden="true" fill="none" stroke="#162851" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><g transform="translate(120 19) scale(0.9166666666666666)"><path d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12Z" fill="#ffd34e" stroke-width="2.3"/></g><g transform="translate(15 69) scale(0.6666666666666666)"><path d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12Z" fill="#fffef9" stroke-width="2.3"/></g><g transform="rotate(-14 70 52)"><path d="M45 27Q29 25 23 44L11 81Q6 102 24 102Q33 102 48 80H90Q107 103 117 101Q133 99 127 80L115 43Q111 26 94 27Z" fill="#91bbff" /><path d="M45 20Q28 19 22 38L11 75Q6 96 24 96Q33 96 48 74H90Q107 97 117 95Q133 93 127 74L115 37Q111 19 94 20Z" fill="#fffef9" /><path d="M38 33h10v9h9v10h-9v9h-10v-9h-9V42h9z" fill="#305cef" /><circle cx="88" cy="51" r="6.5" fill="#ff6449" /><circle cx="103" cy="40" r="6.5" fill="#ffd34e" /><path d="M64 60h9 M69 20v-8q0-10 12-10h8" fill="none" /></g></svg></div>
+<div class="ticketbody"><h3>游戏与偶像</h3><p>学园偶像大师 · 蔚蓝档案 · 赛马娘</p>
+<strong><span>10,345 个社团摊位</span><i>→</i></strong></div></a>
+<a href="./d2/"><div class="stub"><em>DAY 02</em><b>12.30 <small>周三</small></b><svg viewBox="0 0 140 112" aria-hidden="true" fill="none" stroke="#162851" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><g transform="translate(26 32) scale(1.0833333333333333)"><path d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12Z" fill="#ffd34e" stroke-width="2.3"/></g><g transform="translate(117 61) scale(0.9166666666666666)"><path d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12Z" fill="#fffef9" stroke-width="2.3"/></g><path d="M41 91Q38 118 70 102Q91 89 100 98Q106 103 115 98" fill="none" /><g transform="rotate(38 72 54)"><path d="M53 44L61 102H83L91 44Z" fill="#fffef9" /><path d="M65 54l3 40M81 54l-3 40" fill="none" /><circle cx="72" cy="31" r="28" fill="#ffd34e" /><path d="M50 14Q67 27 64 51M62 6Q83 27 79 53M77 5Q94 26 92 44M46 23L93 14M46 36L98 26M56 48L96 39" fill="none" stroke-width="2"/><path d="M47 45H97V56H47Z" fill="#ff6449" /></g><path d="M113 10v25a7 6 0 1 1-7-6h7M113 10l17-5v10l-17 5" fill="#fffef9" /></svg></div>
+<div class="ticketbody"><h3>VTuber 与动画</h3><p>hololive · 动画原画 · 东方 Project</p>
+<strong><span>9,789 个社团摊位</span><i>→</i></strong></div></a>
+<a href="./d3/"><div class="stub"><em>DAY 03</em><b>12.31 <small>周四</small></b><svg viewBox="0 0 140 112" aria-hidden="true" fill="none" stroke="#162851" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><g transform="translate(24 24) scale(0.9166666666666666)"><path d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12Z" fill="#ffd34e" stroke-width="2.3"/></g><g transform="translate(121 75) scale(1)"><path d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12Z" fill="#fffef9" stroke-width="2.3"/></g><g transform="rotate(37 70 56)"><path d="M49 48Q30 45 35 70Q15 80 31 99Q50 117 82 100Q105 86 88 70Q98 51 80 47Q67 62 49 48Z" fill="#f796d0" /><path d="M57 54L61 16H74L76 56Q95 64 75 83L54 77Z" fill="#fffef9" /><path d="M58 60L61 13H74L75 60Z" fill="#ffd34e" /><path d="M58 16V2H78V16Z" fill="#fffef9" /><path d="M53 5h4m21 0h4m-29 7h4m21 0h4M60 27h14M60 36h14M59 46h15M55 66h22M52 75h24M52 87h18" fill="none" /><circle cx="43" cy="86" r="3" fill="#fffef9" /></g></svg></div>
+<div class="ticketbody"><h3>乐队、原创与旅行</h3><p>MyGO!!!!! · Ave Mujica · 铁路与美食</p>
+<strong><span>10,059 个社团摊位</span><i>→</i></strong></div></a>
 </div>
-<section class="info"><h2>先看地图，还是直接查摊？</h2>
-<p>三天的同人摊位每天更换。企业摊在西 3・4、南 3・4，前两天到 17:00，最后一天到 16:00。入场区域和时间请按当天票面确认。</p>
-<div class="tools"><a href="./d1/#map">D1 地图</a><a href="./d2/#map">D2 地图</a><a href="./d3/#map">D3 地图</a><a href="./d1/#company">企业摊号</a><a href="https://int-webcatalog.circle.ms/">官方目录 ↗</a><a href="https://www.comiket.co.jp/info-a/TAFO/C109TAFO/index_sc.html">入场指南 ↗</a></div></section>
-</main><footer class="wrap">C109 非官方中文指南 · 2026.12.27 核对　<a href="https://comiket.co.jp/info-a/TAFO/C109TAFO/C109_InternationalMap.pdf#page=2">主办方分馆表 ↗</a><br>这是分题材精选。展商与社团可能调整售价、库存或销售方式，请出发前查看原帖。</footer>
+<section class="info"><h2>快速入口</h2>
+<div class="tools"><a href="./d1/#map">D1 地图</a><a href="./d2/#map">D2 地图</a><a href="./d3/#map">D3 地图</a><a href="./d1/#company">企业摊号</a><a href="https://int-webcatalog.circle.ms/">官方目录 ↗</a><a href="https://www.comiket.co.jp/info-a/TAFO/C109TAFO/index_sc.html">入场指南 ↗</a></div>
+<p>同人摊每天更换，16:00 结束。企业摊在西 3・4、南 3・4，前两天到 17:00，最后一天到 16:00。请按票面时间和入口入场。</p></section>
+</main><footer class="wrap">C109 非官方中文指南　·　2026.12.28 更新　<a href="https://comiket.co.jp/info-a/TAFO/C109TAFO/C109_InternationalMap.pdf#page=2">主办方分馆表 ↗</a><br>按日、摊号和 a/b 统计社团，部分社团只有题材信息。品书、库存和临时变动以社团公告为准。<a href="./d1/#info">查看资料来源</a></footer>
 </body></html>
