@@ -340,7 +340,7 @@ let persistent=true;
 function get(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch{persistent=false;return {}}}
 function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{persistent=false}}
 const s=Object.assign({fav:[],bag:{},picked:[],mine:false,order:'west',note:'',extra:[]},get(key));
-let subTopic='',guidePage=0;
+let savedMine=null,subTopic='',guidePage=0;
 let choice=new Set(s.picked), current='',activeZone='',focus=-1,showFav=false;
 const favID=x=>x.original||x.booth+' '+x.seller,chosen=x=>s.fav.includes(favID(x));
 items.forEach((x,i)=>{x.i=i;x.h=x.booth.split(' ')[0];x.area=x.booth.includes('#')?'企业':x.h;x.search=norm([x.booth,x.seller,x.name,x.ip,x.keywords,x.note,...x.tags,...x.options.map(o=>o.name),...list.filter(t=>x.tags.includes(t.name)).map(t=>t.aliases)].join(' '))});
@@ -359,7 +359,7 @@ function syncLegacy(read){
   if(read)s.note=old.memo||'';else{old.memo=s.note;put(legacyKey,old)}
 }
 syncLegacy(true);
-function update(){put(key,s);syncLegacy(false);$('#num').textContent=Object.values(s.bag).reduce((v,b)=>v+b.q,0);
+function update(){put(key,savedMine===null?s:{...s,mine:savedMine});syncLegacy(false);$('#num').textContent=Object.values(s.bag).reduce((v,b)=>v+b.q,0);
 $('#storage').textContent=persistent?'清单和偏好只保存在当前浏览器。给朋友转发清单请用复制或 TXT，网址与离线文件不含个人记录。':'浏览器未能保存，请在关闭前复制清单。'}
 function toast(t){const el=$('#toast');clearTimeout(window.timer);el.textContent=t;window.timer=setTimeout(()=>el.textContent='',2600)}
 function zone(h){return h.startsWith('西')?Number(h[1])>2?'wc':'west':h.startsWith('南')?Number(h[1])>2?'sc':'south':h.startsWith('东')?h[1]==='7'?'seven':'east':'start'}
@@ -396,7 +396,7 @@ const index=G.circles.map(([booth,seller,author,id,handle,g,t,x,y,links,guides,a
 const num=n=>n.toLocaleString('en-US');
 function topicHits(t){return items.filter(x=>x.tags.includes(t.name))}
 const featured=[null,['学园偶像大师','蔚蓝档案','偶像大师','Love Live!','Fate / 型月','赛马娘','原神','明日方舟'],
-['hololive','VTuber','星街彗星 / miComet','常闇トワ','ReGLOSS','彩虹社','东方 Project','高达'],
+['hololive','神椿 / 花谱','VSinger','其他 V','VSPO!','个人势','学园偶像大师','蔚蓝档案','VTuber','星街彗星 / miComet','常闇トワ','ReGLOSS','彩虹社','东方 Project','高达'],
 ['MyGO!!!!!','Ave Mujica','BanG Dream!','美少女游戏','原创少年漫画','铁路、旅行与机械','美食','评论与资讯']][d];
 const icons=[
 'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',
@@ -429,10 +429,10 @@ function picks(){
  const title=collapsed?'<details class="moreTopics"><summary>'+sectionTitle+' · '+group.length+' 项</summary>':'<h3>'+sectionTitle+'</h3>';
  return title+'<div class="grid g'+i+'">'+group.map(({t,n,star})=>{
  const hall=t.hall.split('、').slice(0,2).join(' · ');
- return '<button data-topic="'+list.indexOf(t)+'" aria-pressed="'+choice.has(t.name)+'">'+(i?'':topicIcon(star))+'<span><b>'+esc(t.name)+'</b><small>'+esc(hall)+(t.count?'　'+num(t.count)+' 摊':n?'　'+n+' 件精选商品':'　分区')+'</small></span></button>'}).join('')+'</div>'+(collapsed?'</details>':'')}).join('')||'<p class="panel">没有匹配题材。选择「不限偏好」后，可用摊号或社团名查找。</p>';
+ return '<button data-topic="'+list.indexOf(t)+'" aria-pressed="'+choice.has(t.name)+'">'+(i?'':topicIcon(star%icons.length))+'<span><b>'+esc(t.name)+'</b><small>'+esc(hall)+(t.count?'　'+num(t.count)+' 摊':n?'　'+n+' 件精选商品':'　分区')+'</small></span></button>'}).join('')+'</div>'+(collapsed?'</details>':'')}).join('')||'<p class="panel">没有匹配题材。选择「不限偏好」后，可用摊号或社团名查找。</p>';
  selectCount()
 }
-function enter(mine){subTopic='';s.mine=mine;if(choice.size||mine)s.picked=[...choice];query.value=area.value=kind.value='';showFav=false;resetMap();update();location.hash='map'}
+function enter(mine){savedMine=null;subTopic='';s.mine=mine;if(choice.size||mine)s.picked=[...choice];query.value=area.value=kind.value='';showFav=false;resetMap();update();location.hash='map'}
 $('#theme').textContent=['','西 2 看学园偶像大师，东 1、东 2 逛蔚蓝档案。可同时选多个 IP。','西 2、南 1 逛 VTuber，东馆找动画、漫画和同人音乐。','西 2 看乐队，东馆逛铁路与旅行，南馆找美食。'][d];$('#ipquery').oninput=picks;
 $('#preset').textContent=['','学マス＋蔚蓝＋hololive','星街＋神椿＋乐队等','邦邦＋蔚蓝＋hololive 等'][d];
 $('#preset').onclick=()=>{choice=new Set(quick.filter(n=>list.some(t=>t.name===n)));$('#ipquery').value='';picks()};
@@ -449,7 +449,7 @@ function pager(n,step,p,set){
  const max=Math.ceil(n/step);
  return '<div class="pager"><button data-'+set+'="'+(p-1)+'" '+(p?'':'disabled')+'>上一页</button><span>'+(p+1)+' / '+max+' 页</span><button data-'+set+'="'+(p+1)+'" '+(p+1<max?'':'disabled')+'>下一页</button></div>'
 }
-function setMode(mine){if(mine&&!s.picked.length){location.hash='pick';return}
+function setMode(mine){savedMine=null;if(mine&&!s.picked.length){location.hash='pick';return}
  const mode=browseView();subTopic='';s.mine=mine;showFav=false;resetMap();update();if(current==='map')history.replaceState(null,'','#'+mode);nav(false)}
 $('#personal').onclick=()=>setMode(true);$('#everyone').onclick=()=>setMode(false);
 const kind=$('#kind'),area=$('#area'),query=$('#q');
@@ -672,7 +672,9 @@ function salesNote(x){
 function circleDetail(x){
  const tags=x.tags.filter(t=>t!==list[x.g].name),frames=circleFrames(x);
  const standalone=x.links.filter(([u])=>!frames.some(m=>m.url===u));
- const links=standalone.map(([u],i)=>link(u,'品书'+(standalone.length>1?' '+(i+1):'')+' · '+sourceName(u))).join('')+
+ const used=new Set([...x.links.map(l=>l[0]),x.note.ad?.[0],...(x.note.otherAds||[]).map(l=>l[0]),...x.note.notices||[],...(x.note.items||[]).map(t=>t[2]),...(x.note.web||[]).map(t=>t[2])]);
+ const attribution=(x.note.topicSources||[]).filter(u=>!used.has(u));
+ const links=attribution.map((u,i)=>link(u,'作品关联来源'+(attribution.length>1?' '+(i+1):''))).join('')+standalone.map(([u],i)=>link(u,'品书'+(standalone.length>1?' '+(i+1):'')+' · '+sourceName(u))).join('')+
  (x.note.notices||[]).map((u,i,arr)=>link(u,'商品公告'+(arr.length>1?' '+(i+1):'')+' · '+sourceName(u))).join('');
  show('D'+d+'　'+x.booth,'<div class="identity"><h2>'+esc(x.seller)+'</h2><small>'+esc(x.author)+'</small></div>'+
  (frames.length?galleryMarkup():'')+salesNote(x)+
@@ -972,7 +974,7 @@ $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#out').v
 
 function info(){
  const end=d===3?'16:00':'17:00';
- $('#explain').innerHTML='<div class="panel"><h3>地图收录范围</h3><p>当天共 '+num(index.length)+' 个社团摊位。作品标签综合目录、社团关联作品及公开告知，部分由角色名或刊名推定，可能包含旧作。没有标签的社团仍可按摊号或名称找到。品书是摊主发布的商品价目表。画廊只列有配图的社团，显示的起价取自已收录的收费商品。作者主页和社团店铺只提供查找线索，不代表这次的商品有通贩。商品公告和网店商品图会单独标明。摊位有多种配图时，可在大图上方切换。网店价不一定等于现场价。学マス和蔚蓝档案的部分角色名来自品书原帖，可能包含旧作。本页汇总公开链接，外部图片可能失效，现场销售以作者为准。a 和 b 共用桌号格，ab 表示同一社团占两格。</p><div class="tools">'+link("https://comicmarket-labo.com/c109/","コミケラボ")+link("https://github.com/Matt2919/c109-map","三日社团索引")+link("https://github.com/dickton/comiket_109_map","首日作品标签")+link("https://github.com/amahamiucat526-ops/c109-map","品书与社团信息")+link("https://github.com/tjatmbtm-rgb/comiket-navi","作品分类参考")+link('https://github.com/takoooo1201/c109-sakuna-guide','结城佐久奈专题')+link('https://animegyokaihon-clarinht.jimdofree.com/c109-2/','动画师告知汇总')+link(atlasPdf,"官方摊位图")+'</div></div>'+'<div class="panel"><h3>12 月 '+(28+d)+' 日 · 东京国际展示场</h3><p>同人区 10:30–16:00，企业区 10:30–'+end+'。开场时间不等于你的入场时间，请按当日票种、指定入口和报到时段到场。拍照前先征得同意，排队认准「最後尾」。</p>'+link(general+'index_sc.html','官方中文参会须知')+'　'+link(official+'C109Info.html','活动日程')+'</div>'+
+ $('#explain').innerHTML='<div class="panel"><h3>地图收录范围</h3><p>当天共 '+num(index.length)+' 个社团摊位。作品标签综合目录和公开告知，可能包含旧作。“其他 V”只收录能确认具体创作者或团体，且未标注 hololive 或彩虹社的摊位。没有标签的社团仍可按摊号或名称找到。品书是摊主发布的商品价目表。画廊只列有配图的社团，显示的起价取自已收录的收费商品。作者主页和社团店铺只提供查找线索，不代表这次的商品有通贩。商品公告和网店商品图会单独标明。摊位有多种配图时，可在大图上方切换。网店价不一定等于现场价。学マス和蔚蓝档案的部分角色名来自品书原帖，可能包含旧作。本页汇总公开链接，外部图片可能失效，现场销售以作者为准。a 和 b 共用桌号格，ab 表示同一社团占两格。</p><div class="tools">'+link("https://comicmarket-labo.com/c109/","コミケラボ")+link("https://github.com/Matt2919/c109-map","三日社团索引")+link("https://github.com/dickton/comiket_109_map","首日作品标签")+link("https://github.com/amahamiucat526-ops/c109-map","品书与社团信息")+link("https://github.com/tjatmbtm-rgb/comiket-navi","作品分类参考")+link('https://github.com/takoooo1201/c109-sakuna-guide','结城佐久奈专题')+link('https://animegyokaihon-clarinht.jimdofree.com/c109-2/','动画师告知汇总')+link(atlasPdf,"官方摊位图")+'</div></div>'+'<div class="panel"><h3>12 月 '+(28+d)+' 日 · 东京国际展示场</h3><p>同人区 10:30–16:00，企业区 10:30–'+end+'。开场时间不等于你的入场时间，请按当日票种、指定入口和报到时段到场。拍照前先征得同意，排队认准「最後尾」。</p>'+link(general+'index_sc.html','官方中文参会须知')+'　'+link(official+'C109Info.html','活动日程')+'</div>'+
  '<div class="panel"><h3>如何看商品标签</h3><p>「仅场贩」只针对列出的具体商品或组合，可能在其他线下活动再次出售。仅附赠品、限购或优先发售都单独标注。通贩即网上销售。地图和列表按摊位标注，可能同摊部分商品仅场贩、其他商品有通贩。没有找到明确说明时标为「通贩待确认」。稀缺优先依次列出仅场贩、特典与活动、限量或限购，再列出其他摊位。</p><p>会場限定ですか？　这款只在会场卖吗？<br>通販の予定はありますか？　以后会网售吗？<br>このセットを一つお願いします。　请给我一套这个。</p></div>'+
  '<h3>按题材查展馆</h3><p>下列位置包括主办方题材分区及本手册选录摊位。各天摊位不同，具体请看原帖。东 1、2 和东 7 的部分区域有年龄限制作品，请遵守摊位规定。</p><div class="directory">'+list.map(t=>'<button data-showtopic="'+list.indexOf(t)+'"><b>'+esc(t.hall)+'</b>'+esc(t.name)+'</button>').join('')+'</div><div class="tools">'+link(genre,'官方分区')+link(web,'查更多社团')+(d===2?'<a href="../field.html#price">二手行情</a><a href="../field.html#memo">早鸟报到与日语</a>':'')+'</div>';
 }
@@ -1006,7 +1008,15 @@ function prefUI(){
 }
 function nav(top=true){
  close();stopPictures();disposeCanvas();
- const [page,z,id]=location.hash.slice(1).split('-');
+ let [page,z,id]=location.hash.slice(1).split('-');
+ if(z==='ip'&&['gallery','map','directory'].includes(page)){
+  const shortcuts={gakumas:'学园偶像大师',bluearchive:'蔚蓝档案',kamitsubaki:'神椿 / 花谱',vsinger:'VSinger',otherV:'其他 V',indie:'个人势',vspo:'VSPO!'};
+  const topic=shortcuts[id];
+  if(topic&&list.some(t=>t.name===topic)){
+   resetMap();if(savedMine===null)savedMine=s.mine;s.mine=false;subTopic=topic;
+  }
+  z=undefined;id=undefined;
+ }
  current=['gallery','directory'].includes(page)?'map':['list','map','company','bag','info'].includes(page)?page:'pick';
  $('#viewSwitch').hidden=current!=='map';
  if(current==='map'){tiles=page==='gallery';compact=tiles||page==='directory';chosenHall=halls.find(k=>hallCode(k)===z)||(['sc','wc','start'].includes(z)?z:'')}
