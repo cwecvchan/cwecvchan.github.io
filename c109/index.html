@@ -71,7 +71,7 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
 #views>.line{margin:6px 0}#views>.line a{font-size:14px;text-decoration:none}.pref{margin:5px 0 10px}.mapfind button{flex:none}.mapfind button[aria-pressed=true]{background:#264dd9}.mapfind input{height:42px}
 #zones{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin;position:relative;padding-bottom:3px;gap:6px}
 #zones button{white-space:nowrap;flex:1;padding:6px 9px;min-height:36px}#zones small{font:600 12px Arial}#zones [aria-pressed=true] small{color:white}
-.mapgrid{--plot:clamp(372px,54dvh,620px);display:grid;grid-template-columns:minmax(0,1.85fr) minmax(318px,1fr);gap:14px}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(336px,1fr);gap:14px}
 .side,.plot{border-radius:17px;border:1px solid var(--line);background:white;overflow:hidden;box-shadow:var(--shadow)}
 .plot{align-self:start}.stats,.sidehead,#where{justify-content:space-between;padding:0 16px;height:48px}
 .stats span,#where{font-size:13px;color:var(--muted)}.stats i{display:inline-block;width:10px;height:10px;border-radius:3px;background:#315df0;margin:0 5px 0 12px}.stats i+i{background:#ff6742}
@@ -90,7 +90,7 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
 #results article{border-radius:16px;box-shadow:var(--shadow)}#results .meta .text{padding:5px 9px;background:#eef3ff;font-size:13px}
 @media(max-width:1000px){#interests .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.intro p{max-width:78%}.tickets b{font-size:34px}.tickets p{font-size:12px}.tickets{gap:11px}.ticketbody{padding:15px}.tickets .stub{padding:15px}.tickets .stub svg{width:34%}}
 @media(max-width:800px){
- .mapgrid{grid-template-columns:minmax(0,1fr);--plot:clamp(287px,40dvh,425px);gap:12px}#desk{max-height:none}.stats,#where{height:43px;padding:0 11px}
+ .mapgrid{grid-template-columns:minmax(0,1fr);--plot:clamp(206px,27dvh,320px);gap:8px}#desk{max-height:none}.stats,#where{height:37px;padding:0 11px}
  #interests .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .picksearch{flex-direction:column;align-items:stretch;gap:8px;margin-top:12px}
  .tickets a{display:grid;grid-template-columns:34% 1fr;align-items:stretch}
@@ -277,6 +277,65 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
 
 .gameHint{font-size:12px;line-height:1.5;color:#284271;overflow-wrap:anywhere;padding:0 0 3px}
 .gameInfo{font-size:14px;background:#edf4ff;color:#183b76;overflow-wrap:anywhere}
+
+/* Map results share one canvas, whatever the presentation or page. */
+.mapgrid .side{min-width:0;align-self:start}
+.mapgrid .sidehead{padding:0 10px;gap:6px}
+.mapgrid .sidehead em{white-space:nowrap;margin:0;font-size:11px}
+.mapgrid #block{margin-left:auto;background-color:white}
+#mapViews{display:flex;align-items:center;padding:3px;border-radius:11px;background:#eaf0fc;gap:2px}
+#mapViews button{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-size:14px;min-height:32px;padding:4px 10px;border:0;border-radius:8px;background:transparent;color:#41567a}
+#mapViews button[aria-pressed=true]{color:white;background:#244ed5;box-shadow:0 2px 5px #19389428}
+#mapViews small{font:700 12px/1.4 Arial;color:inherit}
+.mapgrid #galleryGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px;background:#f4f7ff}
+.mapgrid .photoCard{padding:0 8px 8px;border-radius:12px}
+.mapgrid .photoCard .thumb{width:calc(100% + 16px);margin:0 -8px 5px}
+.mapgrid .photoCard .photoName{font-size:14px}
+.mapgrid .photoCard.on{border-color:#244ed5;box-shadow:0 0 0 2px #244ed5}
+.mapgrid .stamp button:first-child{display:flex;align-items:center;gap:4px;font-size:14px}
+.mapgrid .stamp button:first-child:before{content:"";width:13px;height:15px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20' fill='none' stroke='%23214bcf' stroke-width='2'%3E%3Cpath d='M15 8c0 4-7 10-7 10S1 12 1 8a7 7 0 1 1 14 0Z'/%3E%3Ccircle cx='8' cy='8' r='2.4'/%3E%3C/svg%3E")}
+.mapgrid .photoSource{font-size:12px}
+.mapgrid #galleryGrid .pager{padding:2px 0}
+.mapgrid .stats strong{font-weight:600}
+#toFilters{display:none}
+@media(min-width:1001px){
+ #map:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 18px}
+ #map .facet{margin:0;grid-column:1/-1}
+ #map .mapfind{grid-area:1/1}
+ #map .resources{grid-area:1/2}
+ #map #memberFacet{grid-area:2/2}
+ #map #memberFacet:not([hidden])~.sales{grid-area:2/1}
+ #memberFacet select{max-width:200px}
+ #atlas{grid-column:1/-1}
+ .mapgrid{--plot:clamp(330px,calc(100dvh - 530px),720px)}
+}
+@media(max-width:1000px){
+ .mapgrid .sidehead em{display:none}
+ .mapgrid .stamp button:first-child{font-size:13px}
+ .mapgrid .photoSource{flex-wrap:wrap}
+}
+@media(max-width:800px){
+ .mapgrid .side{border:0;box-shadow:none;overflow:visible;background:transparent}
+ .mapgrid .sidehead{position:sticky;top:61px;z-index:3;border-radius:13px;background:white;border:1px solid var(--line);box-shadow:0 3px 10px #2c4b920d;margin-bottom:8px;padding:0 7px}
+ .mapgrid .sidehead select{font-size:13px}
+ #toFilters{display:block;font-size:13px;min-height:34px;white-space:nowrap;padding:4px}
+ .mapgrid #desk{overflow:visible}
+ .mapgrid #desk:has(.spot),.mapgrid #desk:has(.empty){border-radius:12px;background:white;border:1px solid var(--line);overflow:hidden}
+ .mapgrid #galleryGrid{padding:0;gap:10px 9px;background:transparent}
+ .mapgrid .photoCard{scroll-margin-top:120px}
+ .mapgrid .stats{font-size:14px}
+ .mapgrid #where{font-size:11px}
+ .mapgrid .zoom button,.mapgrid #base{min-height:35px}
+}
+@media(min-width:601px) and (max-width:800px){.mapgrid #galleryGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.mapgrid .sidehead{top:54px}}
+@media(max-width:360px){
+ #mapViews button{font-size:13px;padding:3px 7px;gap:4px}
+ .mapgrid #block{font-size:12px;padding-inline:4px}
+ #toFilters{font-size:12px;padding-inline:1px}
+ .mapgrid .stamp button:first-child{gap:3px;font-size:12px}
+ .mapgrid #where{font-size:10px}
+}
 #accountOpen{display:inline-flex;align-items:center;justify-content:center;gap:.3rem;border:1px solid var(--line);background:white;color:var(--accent);padding:6px 10px;font-size:14px;font-weight:700;border-radius:20px;white-space:nowrap;line-height:1.4}
 #accountOpen svg{width:17px;height:17px;flex-shrink:0}
 #accountOpen[data-signed=yes]{background:var(--light);border-color:transparent}
