@@ -201,6 +201,71 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
  #channels{margin:6px 0 0}#selected{margin-bottom:6px}.mapfind button{font-size:12px;padding:5px 8px}
  #views #zones{margin:5px 0}.mapfind{gap:5px}.flat .spot button:first-child{width:84px;font-size:13px}.spot{gap:7px}}
 @media(max-width:365px){.mapfind button{padding:4px 5px}.flat .spot{padding:6px 8px}.flat .spot button:first-child{width:77px}}
+
+/* Day directory and gallery */
+#viewSwitch:not([hidden]){display:grid;grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #d6e1f7;padding:4px;gap:5px;border-radius:14px;background:#fff;box-shadow:0 3px 10px #2c4b9208;margin:5px 0 11px}
+#viewSwitch button{display:flex;gap:7px;align-items:center;justify-content:center;border:0;min-height:37px;padding:7px 0;color:#425777;background:transparent;font-size:15px;letter-spacing:.05em}
+#viewSwitch button[aria-pressed=true]{background:#244ed5;color:white;box-shadow:0 2px 5px #19389428}
+#viewSwitch svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#map .facet{display:flex;align-items:center;gap:11px;min-width:0;margin:6px 0}
+.facet>b,#selected:has(#refine):before{font-size:12px;color:#536784;white-space:nowrap;font-weight:650;flex:none}
+#selected:has(#refine){display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px}
+#selected:has(#refine):before{content:"兴趣"}#selected>.alert{grid-column:1/-1}
+#map .facet #channels,#map .facet #zones{margin:0;min-width:0;flex:1}
+#resetMap{font-size:13px;color:#2b52bc;padding:6px}
+.photoHead{display:flex;justify-content:space-between;align-items:center;margin:12px 0 9px}
+.photoHead strong{font-size:16px}.photoHead small{font-size:12px}
+#galleryGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+#atlas{scroll-margin-top:70px}
+#galleryGrid>.empty{margin:4px 0}
+.photoCard{display:flex;flex-direction:column;gap:0;min-width:0;background:#fff;border-radius:15px;box-shadow:0 3px 12px #223f750c;border:1px solid #d6e1f4;overflow:hidden;padding:0 12px 10px}
+.photoCard button{border:0;background:none;padding:0;min-height:0;text-align:left;border-radius:0}
+.photoCard .thumb{display:block;position:relative;height:auto;aspect-ratio:3/4;width:calc(100% + 24px);margin:0 -12px 8px;background:linear-gradient(145deg,#f7faff,#dee8f7);overflow:hidden;border-bottom:1px solid #e0e7f5}
+.photoCard .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;transition:opacity .18s;opacity:0}
+.photoCard .thumb.decoded img{opacity:1}
+.thumb .imgType,.thumb .imgCount{position:absolute;left:6px;bottom:6px;background:#0a1934dd;border:1px solid #ffffff42;color:white;font-weight:600;line-height:1.3;padding:3px 6px;border-radius:6px;font-size:11px}
+.thumb .imgCount{left:auto;right:6px;font-family:Arial}
+.thumb .fail{position:absolute;inset:40% 0 auto;text-align:center;color:#45618a;font-size:12px}
+.stamp,.photoSource{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.stamp button:first-child{color:#214bcf;font-weight:750;font-size:15px;min-height:30px}
+.stamp .saveSmall{background:#eaf0ff;color:#244ed5;border-radius:50%;font-size:19px;line-height:30px;height:30px;width:30px;text-align:center}
+.stamp .saveSmall[aria-pressed=true]{background:#026b59;color:#fff}
+.photoCard .photoName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px;padding:3px 0;font-weight:700}
+.photoTags{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:3px 0 9px}
+.photoTags span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0}
+.photoTags span:last-child{font-size:11px;padding:1px 5px;border-radius:4px;background:#eaf0ff;color:#2948a4}
+.photoSource{margin-top:auto;padding-top:7px;border-top:1px solid #ebeff8;font-size:13px}
+.photoSource a{font-weight:650;text-decoration:none}
+.priceRow{display:flex;align-items:baseline;gap:5px 9px;flex-wrap:wrap;padding:8px 0 3px;border-top:1px solid var(--line);margin-top:8px;font-size:13px}
+.priceRow span{flex:1;min-width:120px}.priceRow b{color:#2248af}.stock h3{font-size:16px;margin-bottom:4px}.stock p{margin:5px 0}
+@media(max-width:940px){#galleryGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+@media(max-width:670px){
+ body:has(#map:not([hidden])) header+.wrap{padding-top:6px}
+ body:has(#map:not([hidden])) .days{margin-bottom:7px}
+ body:has(#map:not([hidden])) .days a{padding:5px 0}
+ #viewSwitch:not([hidden]){margin:0 0 6px;gap:3px;padding:3px}
+ #viewSwitch button{font-size:14px;min-height:33px;padding:5px}
+ #viewSwitch svg{width:16px;height:16px}
+ #map .facet{margin:4px 0;gap:8px}
+ #selected:has(#refine){gap:8px}
+ #galleryGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 9px}
+ .photoCard{padding:0 8px 8px;border-radius:12px}
+ .photoCard .thumb{width:calc(100% + 16px);margin:0 -8px 5px}
+ .photoCard .photoName{font-size:14px}
+ .photoHead{margin:7px 0}.photoHead strong{font-size:14px}
+ .stamp button:first-child{font-size:13px}
+ .stamp .saveSmall{width:28px;height:28px;line-height:28px}
+ .photoSource{font-size:12px;padding-top:6px}.photoTags{margin-bottom:6px;gap:3px}
+ .photoTags span,.photoTags span:last-child{font-size:10.5px;padding:2px 4px}
+ #map .mapfind input{font-size:16px}
+}
+
+#resources button[aria-pressed=true]{background:#234ed6;border-color:#234ed6}
+#resources button{padding-inline:12px}
+.spot small .fromPrice{display:inline;font-size:11px;margin-right:5px;color:#2246a8}
+.priceRow button{font-size:12px;padding:5px 9px;min-height:32px}
+@media(max-width:600px){#resources button{padding-inline:9px}#resetMap{font-size:12px}}
+@media(max-width:355px){#resources button{padding-inline:6px}}
 </style></head><body class="home">
 <header><div class="wrap bar"><strong class="word"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#162851" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"><path d="M3 9l11-4 12 4 11-4v26l-11 4-12-4-11 4z" fill="#fffef9" /><path d="M14 5v26l12 4V9Z" fill="#9dcfff" /><path d="M20 26c-2-4-9-9-9-15a9 9 0 0118 0c0 6-7 11-9 15Z" fill="#ff6449" /><circle cx="20" cy="11" r="3" fill="#fffef9" /></svg> C109 <i>冬コミ</i></strong><a href="./field.html">D2 西南早鸟手册 ↗</a></div></header>
 <main class="wrap">
@@ -229,7 +294,7 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
 <path d="M45 196V81m5 117V85M428 184V104" stroke="#d4f1eb" stroke-width="2"/>
 <path d="M50 87l38 9-38 10zm379 21 31 10-31 8z" fill="#ff6142"/>
 </g><path d="M1 265Q159 239 287 251T610 234V275H0Z" fill="#dfefff" stroke-width="2"/><g transform="translate(82 87) scale(0.8333333333333334)"><path d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12Z" fill="#fffef9" stroke-width="2.3"/></g><g transform="translate(385 39) scale(1)"><path d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12Z" fill="#fffef9" stroke-width="2.3"/></g><g transform="translate(412 77) scale(0.4166666666666667)"><path d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12Z" fill="#ffd34e" stroke-width="2.3"/></g><g transform="translate(551 47) scale(1)"><path d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12Z" fill="#ffd34e" stroke-width="2.3"/></g><g transform="translate(417 76) rotate(-8 100 100) scale(.94)"><path d="M40 95Q16 64 9 70Q-4 79 23 115L48 128" fill="#162851" /><path d="M141 181q25 5 29 16H109l-1-22M84 181q-26 0-38 16h58l4-26" fill="#ffd34e" /><path d="M37 109Q35 35 102 35Q158 35 158 104Q184 173 142 184Q114 194 68 183Q22 170 37 109Z" fill="#162851" /><path d="M46 104Q40 55 74 60Q85 61 93 76Q115 43 134 71Q149 90 137 113Q158 167 124 184Q51 185 48 163Q34 149 46 104Z" fill="#fffef9" /><path d="M39 104Q85 122 153 101L159 119Q90 145 35 122Z" fill="#ff6449" /><path d="M56 129L47 157L68 163L75 132Z" fill="#ff6449" /><path d="M49 149L69 155 M49 158l-2 6m11-4-2 6m10-4-2 6" fill="none" stroke="#fffef9" stroke-width="3"/><path d="M142 117Q169 104 181 146L142 149" fill="#162851" /><path d="M137 120Q160 72 171 123M123 124Q151 79 157 124" fill="none" /><path d="M112 126L169 113L199 169L139 185Z" fill="#ffd34e" /><path d="M169 113L199 169L185 166L164 125Z" fill="#ff9445" /><g transform="translate(150 149) scale(1.1666666666666667)"><path d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12Z" fill="#fffef9" stroke-width="2.3"/></g><circle cx="69" cy="90" r="4" fill="#162851" /><circle cx="112" cy="87" r="4" fill="#162851" /><path d="M77 96L87 89L99 95L89 103Z" fill="#ffd34e" /><path d="M57 98h9m45-2h10" fill="none" stroke="#ff6449" stroke-width="4"/><path d="M39 58Q38 18 84 12Q130 1 150 42L42 66Z" fill="#ff6449" /><path d="M64 51Q55 19 82 13Q100 21 105 48M130 42Q126 24 105 14" fill="none" /><path d="M31 56Q92 36 149 37L154 54Q89 55 34 74Z" fill="#ff6449" /><circle cx="81" cy="10" r="13" fill="#fffef9" /><path d="M82 131l14 17 12-18" fill="none" /><path d="M85 145h25v22H85z" fill="#95d6ff" /><path d="M91 153h13M91 159h7" fill="none" stroke-width="2"/></g></svg></div></section>
-<div class="line"><h2>选一天出发</h2><span>选择 IP，直接看摊位分布</span></div>
+<div class="line"><h2>选一天出发</h2><span>选 IP 看地图、列表和画廊</span></div>
 <div class="tickets">
 <a href="./d1/"><div class="stub"><em>DAY 01</em><b>12.29 <small>周二</small></b><svg viewBox="0 0 140 112" aria-hidden="true" fill="none" stroke="#162851" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><g transform="translate(120 19) scale(0.9166666666666666)"><path d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12Z" fill="#ffd34e" stroke-width="2.3"/></g><g transform="translate(15 69) scale(0.6666666666666666)"><path d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12Z" fill="#fffef9" stroke-width="2.3"/></g><g transform="rotate(-14 70 52)"><path d="M45 27Q29 25 23 44L11 81Q6 102 24 102Q33 102 48 80H90Q107 103 117 101Q133 99 127 80L115 43Q111 26 94 27Z" fill="#91bbff" /><path d="M45 20Q28 19 22 38L11 75Q6 96 24 96Q33 96 48 74H90Q107 97 117 95Q133 93 127 74L115 37Q111 19 94 20Z" fill="#fffef9" /><path d="M38 33h10v9h9v10h-9v9h-10v-9h-9V42h9z" fill="#305cef" /><circle cx="88" cy="51" r="6.5" fill="#ff6449" /><circle cx="103" cy="40" r="6.5" fill="#ffd34e" /><path d="M64 60h9 M69 20v-8q0-10 12-10h8" fill="none" /></g></svg></div>
 <div class="ticketbody"><h3>游戏与偶像</h3><p>学园偶像大师 · 蔚蓝档案 · 赛马娘</p>
@@ -242,6 +307,7 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
 <strong><span>10,059 个社团摊位</span><i>→</i></strong></div></a>
 </div>
 <section class="info"><h2>快速入口</h2>
+<div class="tools"><a href="./d1/#gallery">D1 画廊</a><a href="./d2/#gallery">D2 画廊</a><a href="./d3/#gallery">D3 画廊</a></div>
 <div class="tools"><a href="./d1/#map">D1 地图</a><a href="./d2/#map">D2 地图</a><a href="./d3/#map">D3 地图</a><a href="./d1/#company">企业摊号</a><a href="https://int-webcatalog.circle.ms/">官方目录 ↗</a><a href="https://www.comiket.co.jp/info-a/TAFO/C109TAFO/index_sc.html">入场指南 ↗</a></div>
 <p>同人摊每天更换，16:00 结束。企业摊在西 3・4、南 3・4，前两天到 17:00，最后一天到 16:00。请按票面时间和入口入场。</p></section>
 </main><footer class="wrap">C109 非官方中文指南　·　2026.12.28 更新　<a href="https://comiket.co.jp/info-a/TAFO/C109TAFO/C109_InternationalMap.pdf#page=2">主办方分馆表 ↗</a><br>按日、摊号和 a/b 统计社团，部分社团只有题材信息。品书、库存和临时变动以社团公告为准。<a href="./d1/#info">查看资料来源</a></footer>
