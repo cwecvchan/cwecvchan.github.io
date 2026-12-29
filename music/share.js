@@ -125,14 +125,14 @@ async function poster(item) {
 }
 
 function prepare(item) {
-  if (!item.ready && item.cover) {
-    item.ready=poster(item).then(blob=>{
+  if (!item.posterTask && item.cover) {
+    item.posterTask=poster(item).then(blob=>{
       if (item!==active || !blob) return;
       const name=item.title.replace(/[\\/:*?"<>|\u0000-\u001f]/g,' ').trim().slice(0,70);
       item.file=new File([blob],(name || 'music')+'.png',{type:'image/png'});
     }).catch(()=>{ /* The browser may allow display but block canvas export. */ });
   }
-  return item.ready;
+  return item.posterTask;
 }
 
 function canSend(data) {
@@ -162,6 +162,9 @@ export async function openSharePanel(error='') {
   if (!item) return;
   clearPreview();
   $('share-text').hidden=true;
+  $('ordinary-hint').hidden=item.ready;
+  $('prepare-card').href='/music/?add='+item.id;
+  $('system-link').textContent=item.ready ? '分享链接' : '分享普通链接';
   $('copy-caption').textContent='复制歌名和链接';
   $('poster').hidden=$('save-poster').hidden=$('send-options').hidden=true;
   $('poster-info').textContent=item.link.title;
@@ -198,7 +201,7 @@ async function share(image=false) {
   } finally { busy=false; }
 }
 
-send.onclick=()=>share();
+send.onclick=()=>active?.ready ? share() : openSharePanel();
 $('system-link').onclick=()=>share();
 $('system-share').onclick=()=>share(true);
 $('copy-caption').onclick=async()=>{
@@ -216,9 +219,9 @@ $('copy-caption').onclick=async()=>{
   }
 };
 
-export function setShareTrack(track,url) {
+export function setShareTrack(track,url,ready) {
   const title=track.title || 'Spotify 单曲';
   const artist=track.artist || '';
   const text=title+(artist ? ' · '+artist : '');
-  active={title,artist,link:{title:text,text,url},cover:!!track.cover};
+  active={id:track.id,ready,title,artist,link:{title:text,text,url},cover:!!track.cover};
 }

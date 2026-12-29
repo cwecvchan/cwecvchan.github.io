@@ -1,7 +1,8 @@
+import {previewPublication, base, home, hasPreview, previewUrl, readCard, rememberCard} from './previews.js?v=7';
 import {openCard} from './card.js?v=5';
-import {setShareTrack,openSharePanel} from './share.js?v=6';
+import {setShareTrack,openSharePanel} from './share.js?v=7';
 import {setCover, drawRipple} from './ambience.js';
-import {isId, parseTrack, coverUrl, loadTrack, publication, serviceId} from './track-data.js?v=5';
+import {isId, parseTrack, coverUrl, loadTrack, publication, serviceId} from './track-data.js?v=7';
 import {destinations, platforms as services, searches, localHelper, instantUrl, sharedIds, validLinks, identify} from './platforms.js?v=4';
 import {discover, stored} from './lookup.js?v=4';
 
@@ -29,22 +30,15 @@ function link(url, text, cls) {
   a.href = url;
   return a;
 }
-const home = localHelper ? 'https://cwecvchan.github.io/music/' : location.href;
 const shareUrl = id => instantUrl(home,{id});
-// Only the public track ID and validated platform IDs belong in a shared URL.
-const previewOrigin = 'https://music-link-cwe.neon-lily-2872.chatgpt.site';
-function previewUrl(track) {
-  if (track.preview) return new URL('./s/'+track.id+'/',home).href;
-  const page = new URL('/s/'+track.id,previewOrigin);
-  page.search = new URL(instantUrl(home,track)).hash.slice(1);
-  return page.href;
-}
+// The legacy service is still available for Spotify metadata. Shared URLs stay on GitHub Pages.
+const metadataOrigin = 'https://music-link-cwe.neon-lily-2872.chatgpt.site';
 
 async function sharedTrack(id) {
   // Spotify oEmbed omits the artist. Use the same public metadata as the link
   // preview, with the existing lookup as a fallback during a service outage.
   try {
-    const response=await fetch(previewOrigin+'/info/'+id,{
+    const response=await fetch(metadataOrigin+'/info/'+id,{
       credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(4200)
     });
     if (response.ok) {
@@ -61,7 +55,10 @@ async function sharedTrack(id) {
 const songlink = id => 'https://song.link/s/' + id;
 const spotify = id => 'https://open.spotify.com/track/' + id;
 const params = new URLSearchParams(location.search);
-const requested = params.get('t');
+// The published page is also the player. Sharing the browser address keeps its preview.
+let embedded;
+try { embedded=JSON.parse(document.querySelector('meta[name="music-track"]')?.content || 'null'); } catch {}
+const requested = isId(embedded?.id) ? embedded.id : params.get('t');
 const single = isId(requested);
 document.documentElement.classList.add(single ? 'single' : 'home');
 drawRipple($('ripple'));
@@ -147,7 +144,7 @@ function morePlatforms(track) {
 }
 $('about').onclick = () => {
   const p = node('p','hint','分享页只提供平台链接。网页会用 Spotify 歌曲编号、歌名和歌手查询公开目录，推荐语仅在你收录歌曲时随文件提交给 GitHub。');
-  const extra = node('p','hint','网页通过 Jina Reader 查询 Songlink、网易云音乐、QQ 音乐和 Deezer 的公开信息，也会查询 Apple 和 FLO 的歌曲目录。匹配结果在本机缓存七天。临时分享页通过听歌手记的公开预览服务读取 Spotify 曲目信息。只有歌曲和平台编号会出现在分享网址中。二维码在当前设备生成。');
+  const extra = node('p','hint','网页通过 Jina Reader 查询 Songlink、网易云音乐、QQ 音乐和 Deezer 的公开信息，也会查询 Apple 和 FLO 的歌曲目录。匹配结果在本机缓存七天。未发布的歌曲可通过听歌手记的预览服务查询 Spotify 公开资料。单独发布预览会把歌名、艺人、封面地址和平台编号保存到公开的 GitHub 仓库，不含推荐语。二维码在当前设备生成。');
   const published = node('p','hint','收录后，GitHub 会再查询公开曲库，包括 Deezer 和 MusicBrainz。直达链接可能对应同一录音的其他发行版本。标为“搜索”的按钮打开搜索结果。');
   const list=node('p','hint');
   for (const [name,url] of [['Songlink','https://odesli.co/'],['Jina Reader','https://jina.ai/reader/'],['MusicBrainz','https://musicbrainz.org/']]) {
@@ -223,11 +220,11 @@ function showTrack(track) {
     document.querySelector('meta[property="og:'+key+'"]').content = value;
   }
   document.querySelector('meta[name="description"]').content = description;
-  setShareTrack(track,url);
+  setShareTrack(track,url,hasPreview(track));
   platforms(track);
 }
 function currentUrl(track) {
-  return catalog.some(t=>t.id===track.id) ? shareUrl(track.id) : instantUrl(home,track);
+  return track.preview ? shareUrl(track.id) : previewUrl(track);
 }
 function showCard(track) {
   openCard(track,currentUrl(track),catalog.some(t=>t.id===track.id));
@@ -344,7 +341,10 @@ function prepareCommit() {
   $('filename').value = path;
   $('contents').value = content;
 }
-$('publish').addEventListener('input', prepareCommit);
+$('publish').addEventListener('input', () => {
+  prepareCommit();
+  if (draft && !$('publish').hidden) prepareCard();
+});
 $('extra').addEventListener('input',()=>updatePreview(draft,$('generated').classList.contains('busy')));
 $('write').onclick = event => {
   prepareCommit();
@@ -368,9 +368,67 @@ $('result-card').onclick = () => {
   const saved = catalog.some(t=>t.id===draft.id);
   openCard(draft,$('result-card').dataset.url,saved);
 };
+// A preview is a public file, separate from a playlist entry. Only the owner can commit it.
+let cardPoll;
+let cardDraft;
+function prepareCard() {
+  const button=$('publish-card');
+  const ready=hasPreview(draft);
+  const pending=$('generated').classList.contains('busy');
+  $('copy-label').textContent=ready ? '复制链接' : '复制普通链接';
+  $('copy-result').classList.toggle('primary',ready);
+  $('copy-result').classList.toggle('glass',!ready);
+  $('card-publication').hidden=ready || pending;
+  button.hidden=$('publication-help').hidden=true;
+  button.removeAttribute('href');
+  if (ready || pending || !cardDraft) return;
+  const status=$('publication-status');
+  status.textContent=cardPoll ? '正在等 GitHub 发布预览。请在 GitHub 确认提交，然后回到这里。' :
+    '普通链接可以直接收听。要让微信读取歌名和封面，请先发布这首歌的预览。';
+  try {
+    const file=previewPublication({...cardDraft,title:$('song-title').value,artist:$('song-artist').value});
+    button.href=file.url;
+    button.hidden=$('publication-help').hidden=false;
+  } catch (e) { status.textContent=e.message; }
+}
+function stopCardPoll() {
+  if (!cardPoll) return;
+  clearInterval(cardPoll.timer);
+  document.removeEventListener('visibilitychange',cardPoll.check);
+  window.removeEventListener('focus',cardPoll.check);
+  cardPoll=null;
+}
+$('publish-card').onclick = event => {
+  if (!draft || !$('publish-card').hasAttribute('href')) return event.preventDefault();
+  stopCardPoll();
+  const id=draft.id;
+  const watching=cardPoll={until:Date.now()+600000};
+  const check=watching.check=async()=>{
+    if (watching!==cardPoll || document.hidden || watching.busy) return;
+    if (Date.now()>watching.until) {
+      stopCardPoll();
+      $('publication-status').textContent='还没有检测到新页面。请确认 GitHub 已经提交，稍后再粘贴一次歌曲链接。';
+      return;
+    }
+    watching.busy=true;
+    const card=await readCard(id,true);
+    watching.busy=false;
+    if (!card || watching!==cardPoll || draft?.id!==id) return;
+    stopCardPoll();
+    updatePreview(card);
+    $('generated').textContent='《'+card.title+'》的预览已发布，可以复制链接分享了。';
+    notify('GitHub 单曲预览已发布');
+  };
+  document.addEventListener('visibilitychange',check);
+  window.addEventListener('focus',check);
+  watching.timer=setInterval(check,12000);
+  prepareCard();
+};
 let debounce;
 let autoArtist = '';
 function resetDraft() {
+  stopCardPoll();
+  cardDraft=null;
   clearTimeout(debounce);
   request?.abort();
   request = draft = null;
@@ -397,8 +455,9 @@ function updatePreview(track, pending=false, saved=false) {
   $('result-card').disabled = pending;
   const preview={...draft,links};
   $('result-url').value = previewUrl(saved ? track : preview);
-  $('preview').href = saved ? shareUrl(track.id) : instantUrl(home,preview);
-  $('result-card').dataset.url = $('preview').href;
+  $('preview').href = $('result-url').value;
+  $('result-card').dataset.url = saved ? shareUrl(track.id) : $('preview').href;
+  cardDraft=preview;
   const direct=destinations(preview);
   $('found').replaceChildren(...direct.map(d=>{
     const a=link(d.url,'','chip');
@@ -411,11 +470,13 @@ function updatePreview(track, pending=false, saved=false) {
   }
   const name = draft.title ? '《'+draft.title+'》' : '分享链接';
   $('generated').textContent = pending ? '正在匹配其他平台，完成后复制可带上更多链接…' :
+    hasPreview(draft) ? '《'+draft.title+'》已发布，链接带有歌名和封面。' :
     !draft.title ? '请先查看分享页，确认歌曲可以打开。' :
     direct.length===1 ? name+'的链接已生成。暂未匹配到其他平台，收录后会自动补查。' :
-    name+'已匹配 '+direct.length+' 个平台，可直接分享。';
+    name+'已匹配 '+direct.length+' 个平台。';
   $('generated').classList.toggle('busy',pending);
   $('retry-row').hidden = saved || pending;
+  prepareCard();
   if (!saved) prepareCommit();
 }
 async function generate(refresh=false) {
@@ -435,15 +496,25 @@ async function generate(refresh=false) {
   $('duplicate').hidden=!saved;
   $('publish').hidden=!!saved;
   if (saved) return updatePreview(saved,false,true);
-  const artist=refresh ? $('song-artist').value.trim() : '';
   updatePreview(draft,true);
+  const existing=await readCard(id,refresh);
+  if (request!==ctrl) return;
+  if (existing && !refresh) return updatePreview(existing);
+  const artist=refresh ? $('song-artist').value.trim() : '';
   try {
     const result=await discover(id,ctrl.signal,t=>{
       if (request===ctrl) updatePreview(t,true);
     }, refresh,artist!==autoArtist ? artist : '');
+    if (request!==ctrl) return;
+    if (!result.artist || !coverUrl(result.cover)) {
+      const info=await sharedTrack(id).catch(()=>null);
+      if (info) Object.assign(result,info);
+    }
+    if (existing) result.links={...existing.links,...result.links};
     if (request===ctrl) updatePreview(result);
   } catch {
-    if (request===ctrl) updatePreview(draft);
+    const info=await sharedTrack(id).catch(()=>null);
+    if (request===ctrl) updatePreview({...draft,...info});
   }
 }
 $('source').addEventListener('input',()=>{
@@ -455,7 +526,7 @@ $('form').onsubmit=e=>{e.preventDefault(); generate();};
 $('retry').onclick=()=>generate(true);
 
 async function metadataFile(path) {
-  const response=await fetch(path,{cache:'no-cache',credentials:'omit',signal:AbortSignal.timeout(4500)});
+  const response=await fetch(new URL(path,base),{cache:'no-cache',credentials:'omit',signal:AbortSignal.timeout(4500)});
   if (!response.ok) throw Error('missing catalog');
   return response.json();
 }
@@ -501,6 +572,7 @@ function watchForSong(id) {
     $('library').hidden = false;
     renderList();
     if (draft?.id === id) {
+      stopCardPoll();
       $('publish').hidden = true;
       $('duplicate').hidden = false;
       updatePreview(saved,false,true);
@@ -511,10 +583,28 @@ function watchForSong(id) {
 }
 
 async function start() {
-  if (single) $('title').textContent = '正在读取歌曲…';
+  if (single && !embedded) $('title').textContent = '正在读取歌曲…';
   $('all').hidden = !single;
   $('add').hidden = single;
   if (requested !== null && !single) explain('分享链接里的歌曲编号无效，下面显示的是公开歌单。');
+  if (single && embedded?.id===requested) {
+    if (embedded.preview) {
+      catalog=[enriched(embedded)];
+      showTrack(catalog[0]);
+      const matches=await metadataFile('./matches.json').catch(()=>({}));
+      if (matches[requested]) {
+        catalog=[enriched(embedded,matches[requested])];
+        showTrack(catalog[0]);
+      }
+    } else {
+      const card=rememberCard(embedded,requested);
+      if (card) showTrack({...card,links:{...card.links,...sharedIds(location.hash)}});
+    }
+    if (current) {
+      if (params.has('card')) showCard(current);
+      return;
+    }
+  }
   try {
     catalog = await getCatalog(single && !location.hash ? requested : null);
   } catch {
@@ -528,6 +618,12 @@ async function start() {
       return;
     }
     const ids=sharedIds(location.hash);
+    const published=await readCard(requested);
+    if (published) {
+      showTrack({...published,links:{...published.links,...ids}});
+      if (params.has('card')) showCard(current);
+      return;
+    }
     const cached=stored(requested);
     let t={id:requested,links:{...cached?.links,...ids}};
     try {
@@ -562,6 +658,13 @@ async function start() {
     $('title').textContent = '听歌手记';
     $('artist').textContent = '点击“添加歌曲”，用 Spotify 单曲链接分享一首歌。';
   }
-  if (!single && params.has('add')) $('add').click();
+  if (!single && params.has('add')) {
+    $('add').click();
+    const id=params.get('add');
+    if (isId(id)) {
+      $('source').value=spotify(id);
+      generate();
+    }
+  }
 }
 start();

@@ -460,3 +460,10 @@ summary { padding-top: 17px; font-weight: 600; font-size: 15px }
   #share .icon, .spotify-name { display: none }
   #listening .actions .button:not(.round) { padding-inline: 8px }
 }
+
+#card-publication { margin-top: 16px; padding: 14px 16px; background: #ffffff0b; border: 1px solid #ffffff17; border-radius: 18px }
+#publication-status { margin-top: 0; color: var(--soft) }
+#publish-card { margin-top: 12px; font-size: 14px }
+#publication-help { font-size: 13px; margin-top: 10px }
+#ordinary-hint { margin: 0 0 14px }
+#ordinary-hint a { white-space: nowrap }

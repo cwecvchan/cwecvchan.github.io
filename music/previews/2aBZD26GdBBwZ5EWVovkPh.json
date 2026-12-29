@@ -1,0 +1,6 @@
+---
+layout: null
+card: {"id":"2aBZD26GdBBwZ5EWVovkPh","title":"ハウメニ","cover":"https://i.scdn.co/image/ab67616d0000b273e43947eed4c7b8871ac159be","links":{"netease":"3420837538","qq":"0039f52q0omTfJ","apple":"6797368137","deezer":"4193102102","flo":"603660987"},"artist":"RIM"}
+redirect_from: /music/p/2aBZD26GdBBwZ5EWVovkPh/
+---
+{{ page.card | jsonify }}

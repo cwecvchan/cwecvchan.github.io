@@ -104,11 +104,16 @@ export function publication({ id, title, artist = '', note = '', cover, added, a
   if (/^[1-9]\d{0,14}$/.test(netease || '')) record.netease = netease;
   if (auto && Object.keys(auto).length) record.auto = auto;
   if (manual && Object.keys(manual).length) record.links = manual;
-  // 保留单行 JSON，防止备注里的换行、Liquid 标签或 HTML 被当作模板处理。
+  return githubFile(record, 'tracks', 'track', 's');
+}
+
+export function githubFile(record, folder, key, route) {
+  // 保留单行 JSON，防止歌名或备注里的换行、Liquid 标签或 HTML 被当作模板处理。
   const json = JSON.stringify(record).replace(/[<>\u007f-\u009f\u2028\u2029\ufeff]|\{(?=[{%#])/g,
     c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
-  const path = 'music/tracks/' + id + '.json';
-  const content = '---\nlayout: null\ntrack: ' + json + '\nredirect_from: /music/s/' + id + '/\n---\n{{ page.track | jsonify }}\n';
+  const path = 'music/' + folder + '/' + record.id + '.json';
+  const content = '---\nlayout: null\n' + key + ': ' + json + '\nredirect_from: /music/' +
+    route + '/' + record.id + '/\n---\n{{ page.' + key + ' | jsonify }}\n';
   const url = 'https://github.com/cwecvchan/cwecvchan.github.io/new/main?filename=' +
     encodeURIComponent(path) + '&value=' + encodeURIComponent(content);
   return { path, content, url };
