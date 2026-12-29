@@ -1494,7 +1494,7 @@ function ageBadge(x){
 }
 function ageDetail(x){
  const [level,url,reason]=x.ageInfo||['unknown'];
- const src=level==='past'?'https://github.com/amahamiucat526-ops/c109-map/blob/main/site/data/circles.json':url;
+ const src=level==='past'&&!url?'https://github.com/amahamiucat526-ops/c109-map/blob/main/site/data/circles.json':url;
  return '<div class="ageDetail">'+ageBadge(x)+'<span>'+esc(reason||ageHints[level])+
  (level==='general'?' 同摊其他作品的分级须另行确认。':'')+'</span>'+link(src,'分级依据')+'</div>'
 }
