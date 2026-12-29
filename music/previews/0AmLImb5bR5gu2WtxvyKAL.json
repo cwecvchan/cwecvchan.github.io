@@ -1,0 +1,6 @@
+---
+layout: null
+card: {"id":"0AmLImb5bR5gu2WtxvyKAL","title":"numb numb (feat. Hatsune Miku, Kasane Teto)","cover":"https://i.scdn.co/image/ab67616d0000b273aa436646e392452ae68261c0","links":{},"artist":"TAK, Hatsune Miku, Kasane Teto"}
+redirect_from: /music/p/0AmLImb5bR5gu2WtxvyKAL/
+---
+{{ page.card | jsonify }}
