@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f9fc">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="我喜欢的歌，分享给你。选一首歌，用你常用的音乐平台打开。">
+  <meta property="og:title" content="听歌手记 · 分享一首歌">
+  <meta property="og:description" content="打开歌曲，选择你常用的音乐平台。">
+  <meta property="og:type" content="website">
+  <title>听歌手记 · 我的歌单</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4.5 12h15M12 4.5v15"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M10 6.8 13 4a5 5 0 0 1 7 7l-3 2.8M7 10.2 4 13a5 5 0 0 0 7 7l3-2.8M8.5 15.5l7-7"/></symbol>
+    <symbol id="headphones" viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 0 1 18 0v4"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" rx="2.3" width="13" height="13"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="waves" viewBox="0 0 24 24"><path d="M3 10v5m4.5-9v13M12 3v14m4.5-9v13M21 9v5" stroke-width="2.4"/></symbol>
+    <symbol id="spotify" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="12" fill="#1ed760"/>
+      <g stroke="#101510" stroke-linecap="round" fill="none">
+        <path stroke-width="2.15" d="M4.6 8.1c4.7-1.5 10.8-1.2 15 1.3"/>
+        <path stroke-width="1.8" d="M5.6 12c4-1.25 9-.96 12.65 1.3"/>
+        <path stroke-width="1.45" d="M6.3 15.65c3.8-1 7.2-.8 10.65 1.05"/>
+      </g>
+    </symbol>
+    <symbol id="apple" viewBox="0 0 24 24">
+      <rect fill="#fa3456" width="24" height="24" rx="5.6"/>
+      <path d="m9 6.1 9.1-1.85v11.62c0 3.1-5.4 3.6-5.4.65 0-1.55 1.63-2.23 4.1-2.46V8l-6.55 1.33v8.08c0 3.12-5.5 3.69-5.5.63 0-1.62 1.78-2.15 4.25-2.48Z" fill="white"/>
+    </symbol>
+    <symbol id="yt" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#f20d23"/><circle cx="12" cy="12" r="7.4" fill="none" stroke="white"/><path d="M10 8v8l6-4Z" fill="white"/></symbol>
+    <symbol id="more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#e6ecfc"/><g fill="#284ed8"><circle cx="6.5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="17.5" cy="12" r="1.5"/></g></symbol>
+  </svg>
+  <header class="wrap mast">
+    <a class="brand" href="./"><img src="./mark.svg" alt="" width="37" height="37">听歌手记<span>MUSIC JOURNAL</span></a>
+    <button class="button dark" id="add" type="button"><svg class="icon"><use href="#plus"/></svg>添加歌曲</button>
+    <a id="all" class="button white" href="./" hidden><svg class="icon"><use href="#back"/></svg>全部歌曲</a>
+  </header>
+  <main class="wrap">
+    <noscript>请启用 JavaScript 后打开歌单。</noscript>
+    <p id="notice" role="status" hidden></p>
+    <section class="feature" aria-labelledby="title" id="feature">
+      <div id="sleeve" class="sleeve" aria-hidden="true">
+        <div class="record"><div class="label"></div></div>
+        <div class="jacket"><svg class="icon"><use href="#waves"/></svg><img id="art" alt="" hidden></div>
+      </div>
+      <div class="info">
+        <div class="kicker"><svg class="icon"><use href="#waves"/></svg><span id="featured-label">最近分享</span><i></i><span id="number"></span></div>
+        <h1 id="title">正在读取歌单…</h1>
+        <p class="byline" id="artist"></p>
+        <p class="note" id="note" hidden></p>
+        <div id="listening" hidden>
+          <h2 class="choose">选择音乐平台</h2>
+          <div id="services" class="services"></div>
+          <div id="matches"></div>
+          <div class="actions">
+            <button id="share" class="button blue"><svg class="icon"><use href="#link"/></svg>复制分享链接</button>
+            <button id="listen" class="button white"><svg class="icon"><use href="#headphones"/></svg>Spotify 试听</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="library" class="library" aria-labelledby="library-title" hidden>
+      <div class="toolbar">
+        <div><h2 id="library-title">全部歌曲</h2><span id="count"></span></div>
+        <label class="search"><svg class="icon"><use href="#search"/></svg><input type="search" id="search-box" placeholder="搜索歌名、歌手或专辑" aria-label="搜索歌名、歌手或专辑"></label>
+      </div>
+      <ol id="rows"></ol>
+      <p id="nothing" role="status" hidden>没找到这首歌，试试别的关键词。</p>
+      <button class="button white" id="load" hidden>显示更多</button>
+    </section>
+  </main>
+  <footer class="wrap"><span>听歌手记</span><span>跨平台匹配由 <a href="https://odesli.co/" target="_blank" rel="noopener noreferrer">Songlink</a> 提供</span></footer>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <div class="inside">
+      <div class="dialog-bar"><h2 id="editor-title">添加歌曲</h2><button class="icon-button" data-close aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div>
+      <form id="form">
+        <label class="field">Spotify 单曲链接或嵌入代码
+          <textarea id="source" rows="3" placeholder="粘贴 https://open.spotify.com/track/… 或整段 &lt;iframe&gt; 代码" required maxlength="10000" autofocus spellcheck="false"></textarea>
+        </label>
+        <p id="error" role="alert" hidden></p>
+        <button class="button blue wide" id="generate">生成分享链接</button>
+      </form>
+      <div id="result" hidden>
+        <p class="success" id="generated" role="status"></p>
+        <label class="field"><input id="result-url" type="text" readonly aria-label="分享链接"></label>
+        <div class="actions">
+          <button id="copy-result" type="button" class="button blue"><svg class="icon"><use href="#copy"/></svg>复制链接</button>
+          <a id="preview" class="button white" target="_blank" rel="noopener">查看分享页<svg class="icon"><use href="#out"/></svg></a>
+        </div>
+        <p id="duplicate" class="hint" hidden>这首歌已经在公开歌单里，可以直接分享。</p>
+        <details id="publish">
+          <summary>收进公开歌单</summary>
+          <p class="hint">只有仓库维护者能收录歌曲。用 GitHub 确认提交后，歌单和分享页会一起更新。</p>
+          <label class="field">歌名<input id="song-title" maxlength="160" type="text" required placeholder="如果没有自动识别，请填写歌名"></label>
+          <label class="field">歌手（选填）<input id="song-artist" maxlength="100" type="text" placeholder="方便以后搜索"></label>
+          <label class="field">推荐语（选填，公开可见）<textarea id="song-note" rows="2" maxlength="180" placeholder="你喜欢这首歌的哪一点？"></textarea></label>
+          <details class="backup" id="extra">
+            <summary>补充其他平台的单曲链接（选填）</summary>
+            <p class="hint">在这里粘贴你核对过的同一版本，听众就可以直接打开。留空时，页面会提供平台搜索和 Songlink 匹配结果。</p>
+            <label class="field">Apple Music<input type="url" id="song-apple" placeholder="https://music.apple.com/…" maxlength="700"></label>
+            <label class="field">YouTube Music<input type="url" id="song-youtube" placeholder="https://music.youtube.com/watch?v=…" maxlength="700"></label>
+          </details>
+          <a id="write" target="_blank" rel="noopener noreferrer" class="button dark wide">去 GitHub 确认收录<svg class="icon"><use href="#out"/></svg></a>
+          <p class="hint">在 GitHub 点 <b>Commit changes…</b>，选择提交到 <b>main</b>，再点 <b>Commit changes</b>。更新可能需要几分钟。</p>
+          <details class="backup">
+            <summary>如果 GitHub 没有自动填好</summary>
+            <p class="hint">将下面两项分别粘贴到文件名和文件内容栏。</p>
+            <label class="field">文件名<input type="text" id="filename" readonly></label>
+            <label class="field">文件内容<textarea id="contents" rows="4" spellcheck="false" readonly></textarea></label>
+          </details>
+        </details>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="options" aria-labelledby="options-title">
+    <div class="inside">
+      <div class="dialog-bar"><h2 id="options-title">更多平台</h2><button class="icon-button" data-close aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div>
+      <div id="options-body"></div>
+    </div>
+  </dialog>
+  <div id="toast" popover="manual" role="status"></div>
+</body>
+</html>

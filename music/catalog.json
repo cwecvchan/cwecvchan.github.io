@@ -1,0 +1,4 @@
+---
+layout: null
+---
+{{ site.pages | map: 'track' | compact | jsonify }}
