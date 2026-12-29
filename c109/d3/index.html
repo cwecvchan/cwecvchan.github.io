@@ -562,6 +562,52 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
 .buyerMessage{padding:8px 10px;margin:6px 0}
 .buyerMessage b,.buyNote b{display:block;font-size:.875rem;color:#80520b}
 .buyerMemoText,#guestNote{font-size:1rem;line-height:1.5;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;margin:3px 0 0;color:#493005}
+
+/* Public booth IDs and links. No link to a shopping list goes in this control. */
+a.standShare,.externalPhotos .xSource a.standShare{
+ display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;
+ padding:6px 10px;min-height:35px;border-radius:9px;background:#edf3ff;color:#224fbd;
+ font-size:13px;font-weight:700;line-height:1.35;text-decoration:none;white-space:nowrap;
+}
+.standShare svg,#atlas .standShare svg{width:16px;height:16px;flex:none;margin:0}
+.standShare .ssCode{font:600 12px/1.3 ui-monospace,"SFMono-Regular",Consolas,monospace;color:#3c5585;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.standShare .ssCode:not(:empty){margin-right:6px}
+.photoCard .ss-full{width:100%;padding:7px 8px;margin-top:7px;gap:4px;font-size:13px}
+.photoCard .ss-full .ssCode{margin-right:auto;letter-spacing:-.35px;font-size:12px}
+.tripCard .ss-full{margin:5px 0}
+.standShare.ss-compact,.externalPhotos .xSource .ss-compact{padding:0;width:36px;height:36px}
+.ss-compact svg{width:17px;height:17px}
+.ss-compact .ssCode,.ss-compact .ssText{display:none}
+a.standShare:hover,.externalPhotos .xSource a.standShare:hover{background:#dce8ff;color:#153d9f;text-decoration:none}
+a.standShare.copied,.externalPhotos .xSource a.standShare.copied{background:#dff6e9;color:#046346}
+.standShare.copied svg{display:none}
+.ss-compact.copied .ssText{display:block;font-size:11px}
+.standActions{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.standActions>a:not(.standShare){font-size:13px;white-space:nowrap;font-weight:700;text-decoration:none;padding:6px 0}
+.standRow{display:flex;align-items:center;gap:5px;min-width:0}
+.directory .standRow button{min-width:0;flex:1;align-self:stretch;overflow-wrap:anywhere}
+#officialLinks .standRow{flex:1 1 430px}
+#officialLinks .standRow button{min-width:0}
+#officialLinks .standRow button span{overflow-wrap:anywhere}
+.standManual{max-width:min(94vw,420px);border:0;border-radius:16px;background:white;color:var(--ink);padding:20px;overflow-wrap:anywhere}
+.standManual::backdrop{background:#14265380}
+.standManual input{width:100%;font-size:16px;margin-bottom:14px}
+.standManual form{text-align:right}
+@media(max-width:530px){
+ .photoCard .ss-full{font-size:12px;padding:6px;min-height:36px;gap:3px}
+ .photoCard .ss-full .ssCode{font-size:11px;letter-spacing:-.55px}
+ .photoCard .ss-full svg{width:15px;height:15px}
+ .spot button:nth-child(2){min-width:0}
+ .spot{gap:5px}
+ .standShare.ss-detail{padding:6px 8px;gap:4px}
+ .ss-detail .ssCode{font-size:11px;letter-spacing:-.25px}
+}
+@media(max-width:355px){
+ .photoCard .ss-full .ssCode{font-size:10.5px}
+ .photoCard .ss-full{padding-inline:4px}
+ .standActions .ss-detail .ssCode{margin-right:1px}
+}
+@media print{.standShare,.standActions{display:none!important}}
 </style></head>
 <body id="top" class="d3">
 <header><div class="wrap bar"><a href="../" class="word"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#162851" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"><path d="M3 9l11-4 12 4 11-4v26l-11 4-12-4-11 4z" fill="#fffef9" /><path d="M14 5v26l12 4V9Z" fill="#9dcfff" /><path d="M20 26c-2-4-9-9-9-15a9 9 0 0118 0c0 6-7 11-9 15Z" fill="#ff6449" /><circle cx="20" cy="11" r="3" fill="#fffef9" /></svg> C109 <i>D3</i></a><span>12 / 31</span><a href="#bag" id="saveLink">我的收藏</a><button id="download">下载离线版</button><button id="accountOpen" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg><span>登录</span></button></div></header>
@@ -569,7 +615,7 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
 <div class="days" role="navigation" aria-label="切换观展日期"><a href="../d1/"><b>D1</b> 12/29 <span>游戏与偶像</span></a><a href="../d2/"><b>D2</b> 12/30 <span>VTuber 与动画</span></a><a href="../d3/" aria-current="page"><b>D3</b> 12/31 <span>乐队与原创</span></a></div>
 <section id="pick">
 <div class="intro"><svg viewBox="0 0 140 112" aria-hidden="true" fill="none" stroke="#162851" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><g transform="translate(24 24) scale(0.9166666666666666)"><path d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12Z" fill="#ffd34e" stroke-width="2.3"/></g><g transform="translate(121 75) scale(1)"><path d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12Z" fill="#fffef9" stroke-width="2.3"/></g><g transform="rotate(37 70 56)"><path d="M49 48Q30 45 35 70Q15 80 31 99Q50 117 82 100Q105 86 88 70Q98 51 80 47Q67 62 49 48Z" fill="#f796d0" /><path d="M57 54L61 16H74L76 56Q95 64 75 83L54 77Z" fill="#fffef9" /><path d="M58 60L61 13H74L75 60Z" fill="#ffd34e" /><path d="M58 16V2H78V16Z" fill="#fffef9" /><path d="M53 5h4m21 0h4m-29 7h4m21 0h4M60 27h14M60 36h14M59 46h15M55 66h22M52 75h24M52 87h18" fill="none" /><circle cx="43" cy="86" r="3" fill="#fffef9" /></g></svg><small>DAY 03　 /　12.31</small><h1>想逛什么？</h1><p id="theme"></p></div>
-<div class="picksearch"><input type="search" id="ipquery" aria-label="搜索兴趣" placeholder="搜索 IP、别名或题材"><div class="tools" id="shortcuts"><button id="preset">学マス、蔚蓝档案与 VTuber</button><button id="restore">上次所选</button><button id="clear">清空</button></div>
+<div class="picksearch"><input type="search" id="ipquery" aria-label="搜索兴趣" placeholder="搜 IP、题材或摊位分享码"><div class="tools" id="shortcuts"><button id="preset">学マス、蔚蓝档案与 VTuber</button><button id="restore">上次所选</button><button id="clear">清空</button></div>
 </div>
 <div id="interests"></div>
 <div class="pickbar"><div class="wrap"><span id="selection" aria-live="polite"></span><div><button id="skip">不限偏好</button><button class="main" id="start">看摊位 →</button></div></div></div>
@@ -588,7 +634,7 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
 <div class="line"><span id="count" aria-live="polite"></span><button class="text" id="reset">重置筛选</button></div><div id="results" class="grid"></div>
 </section>
 <section id="map" hidden>
-<div class="mapfind"><input type="search" id="find" aria-label="实时搜索摊位" placeholder="搜 IP、摊号、刊名或社团"><button id="mapBag">仅看收藏</button><button id="resetMap" class="text">重置筛选</button></div>
+<div class="mapfind"><input type="search" id="find" aria-label="实时搜索摊位" placeholder="搜 IP、摊号、分享码或社团"><button id="mapBag">仅看收藏</button><button id="resetMap" class="text">重置筛选</button></div>
 <div class="facet" id="memberFacet" hidden><b>成员</b><select id="member" aria-label="按 hololive 成员筛选摊位"><option value="">不限成员</option></select><small>按已收录的成员标签筛选</small></div>
 <div class="facet ageBar"><button class="text" id="ageHelp" aria-label="分级筛选说明">分级 <span>?</span></button><div class="chipline" id="ageFilters" role="group" aria-label="按摊位年龄分级筛选"></div></div>
 <div class="facet resources"><b>资料</b><div class="chipline" id="resources" role="group" aria-label="选择摊位资料，可多选"><button id="withMenu">有品书</button><button id="withPrice">有价格</button><button id="withPost">附原推</button><button id="noMenu">缺品书</button></div></div>
@@ -1168,6 +1214,85 @@ for(const item of items){
  const found=ageByBooth.get(item.booth);
  item.age=found?.age||'unknown';item.ageInfo=found?.ageInfo;
 }
+// Build public destinations only from the catalog. A shared shopping list can contain
+// private notes, a read token and custom booth names, none of which belong in these URLs.
+const numberedBooths=new Map(index.filter(x=>x.id).map(x=>[String(x.id),x]));
+const guideBooths=new Map(items.map(x=>[x.booth,x]));
+const boothBase=urlRoot+'d'+d+'/';
+function boothRef(booth){
+ if(typeof booth!=='string')return null;
+ const x=ageByBooth.get(booth);
+ const no=booth.match(/^(?:[^#]*\s)?#(\d+)$/)?.[1];
+ const guide=guideBooths.get(booth);
+ let hash,seller,code,target,kind;
+ if(x){
+  kind='circle';target=x;seller=x.seller;
+  hash=x.id?'#booth-'+x.id:'#seat-'+encodeURIComponent(x.booth);
+  code=x.id||x.booth.replaceAll(' ','');
+ }else if(no&&Object.hasOwn(companies,no)){
+  kind='company';target=no;booth='#'+no;
+  seller=G.firms[no]?.name||companies[no];hash='#company-'+no;code='C'+no;
+ }else if(guide){
+  kind='guide';target=guide;seller=guide.seller;
+  hash='#guide-'+encodeURIComponent(guide.booth);code=guide.booth.replaceAll(' ','');
+ }else return null;
+ const title='C109 D'+d+' · '+booth+' · '+seller;
+ return {hash,url:boothBase+hash,code:'D'+d+'-'+code,title,booth,kind,target};
+}
+function boothFromHash(hash){
+ const m=/^#(booth|seat|company|guide)-(.+)$/.exec(hash);
+ if(!m)return null;
+ let value;
+ try{value=decodeURIComponent(m[2])}catch{return null}
+ if(m[1]==='booth')return boothRef(numberedBooths.get(value)?.booth);
+ if(m[1]==='company')return /^\d+$/.test(value)?boothRef('#'+value):null;
+ if(m[1]==='seat')return boothRef(ageByBooth.get(value)?.booth);
+ return boothRef(guideBooths.get(value)?.booth);
+}
+const nonNumbered=new Map([...index.filter(x=>!x.id),...items.filter(t=>!ageByBooth.has(t.booth)&&!t.booth.includes('#'))].map(x=>[norm(x.booth),x.booth]));
+function boothByCode(input){
+ const text=input.trim().normalize('NFKC');
+ if(!text.toUpperCase().startsWith('D'+d+'-'))return null;
+ const value=text.slice(3);
+ if(/^\d+$/.test(value))return boothFromHash('#booth-'+value);
+ if(/^c\d+$/i.test(value))return boothRef('#'+value.slice(1));
+ return boothRef(nonNumbered.get(norm(value)))
+}
+const boothGlyph='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>';
+function standLink(booth,style='full'){
+ const ref=boothRef(booth);if(!ref)return '';
+ return '<a class="standShare ss-'+style+'" href="'+esc(ref.url)+'" data-share-booth="'+esc(ref.hash)+'" aria-label="分享摊位 '+esc(ref.title)+'" title="'+esc(ref.code)+' · 只分享公开摊位资料" target="_blank" rel="noopener noreferrer"><span class="ssCode">'+esc(ref.code)+'</span>'+boothGlyph+'<span class="ssText">分享</span></a>'
+}
+function standManual(ref){
+ const modal=document.createElement('dialog');
+ modal.className='standManual';
+ modal.innerHTML='<strong>'+esc(ref.title)+'</strong><p>浏览器未能自动复制。请长按或按 Ctrl+C 复制下方的公开链接。</p><input aria-label="摊位公开链接" readonly><form method="dialog"><button class="main">关闭</button></form>';
+ document.body.append(modal);
+ const input=modal.querySelector('input');input.value=ref.url;
+ modal.addEventListener('close',()=>modal.remove(),{once:true});
+ modal.showModal();input.focus();input.select();input.setSelectionRange(0,input.value.length);
+}
+async function shareStand(el){
+ const ref=boothFromHash(el.dataset.shareBooth);if(!ref)return;
+ const mobile=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
+ if(mobile&&typeof navigator.share==='function'){
+  try{
+   await navigator.share({title:ref.title,text:ref.title,url:ref.url});return
+  }catch(err){if(err?.name==='AbortError')return}
+ }
+ try{await navigator.clipboard.writeText(ref.url)}
+ catch{standManual(ref);return}
+ const label=el.querySelector('.ssText');
+ clearTimeout(el.restoreLabel);label.textContent='已复制';el.classList.add('copied');
+ if(!el.closest('dialog'))toast('已复制 '+ref.booth+' 的公开链接');
+ el.restoreLabel=setTimeout(()=>{label.textContent='分享';el.classList.remove('copied')},2000)
+}
+document.addEventListener('click',event=>{
+ const el=event.target.closest('[data-share-booth]');
+ if(!el||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();shareStand(el)
+});
+
 const num=n=>n.toLocaleString('en-US');
 function topicHits(t){return items.filter(x=>x.tags.includes(t.name))}
 const featured=[null,['学园偶像大师','蔚蓝档案','异环','胜利女神','魔法少女的魔女审判','酒鬼女神的酒诡','终末地','嘟嘟脸恶作剧','鸣潮','绝区零','崩坏：星穹铁道','原神','明日方舟','偶像大师','Love Live!','Fate / 型月','赛马娘','J-POP'],
@@ -1192,7 +1317,11 @@ const displayTopic=t=>t==='胜利女神'?'胜利女神 NIKKE':t;
 const gameAliases=new Map([['nte','异环'],['異環','异环'],['异环','异环'],...['nikke','妮姬','妮基','尼姬','胜利女神','胜利女神妮姬','勝利の女神nikke','胜利女神nikke','ニケ','メガニケ'].map(v=>[v,'胜利女神'])]);
 const gameAlias=t=>d===1?gameAliases.get(t):'';
 function picks(){
- const q=norm($('#ipquery').value);
+ const v=$('#ipquery').value,q=norm(v),ref=boothByCode(v);
+ if(ref){
+  $('#interests').innerHTML='<div class="panel standActions"><a href="'+esc(ref.hash)+'">'+esc(ref.title)+'　查看摊位 →</a>'+standLink(ref.booth,'inline')+'</div>';
+  selectCount();return
+ }
  const matches=list.filter(t=>gameAlias(q)?t.name===gameAlias(q):!q||norm(t.name+' '+t.aliases+' '+t.hall).includes(q)||topicHits(t).some(x=>x.search.includes(q)));
  const groups=[[],[],[],[]];
  for(let t of matches){
@@ -1233,7 +1362,7 @@ $('#personal').onclick=()=>setMode(true);$('#everyone').onclick=()=>setMode(fals
 const kind=$('#kind'),area=$('#area'),query=$('#q');
 area.add(new Option('全部展馆',''));for(let h of ['西1','西2','南1','南2','东1','东2','东3','东7','企业','场外'])if(items.some(x=>x.area===h))area.add(new Option(h==='企业'?'企业摊':h,h));
 function filtered(){
- const terms=words(query.value);
+ const terms=words(boothByCode(query.value)?.booth||query.value);
  return items.filter(x=>matchesAge(x.age)&&relevant(x)&&(!area.value||x.area===area.value)&&(!showFav||chosen(x))&&terms.every(w=>x.search.includes(w)))
  .map(x=>({...x,options:x.options.filter(o=>!kind.value||o.kind===kind.value).sort((a,b)=>rank(a.kind)-rank(b.kind))}))
  .filter(x=>x.options.length).sort((a,b)=>rank(a.options[0].kind)-rank(b.options[0].kind)||Number(!!a.corp)-Number(!!b.corp));
@@ -1247,7 +1376,7 @@ const addBtn=o=>'<button data-add="'+esc(o.key)+'" aria-pressed="'+!!s.bag[o.key
 function card(x){
  const o=x.options[0], many=items[x.i].options.length>1;
  return '<article id="card-'+x.i+'"><div class="meta"><b>'+esc(x.booth)+'</b>'+ageBadge(x)+tag(o.kind)+'<span>'+esc(x.ip)+'</span></div><div class="summary">'+
- '<div><h3>'+esc(many?o.name:x.name)+'</h3><small>'+esc(x.seller)+'</small><p>'+esc(x.note)+'</p></div></div><div class="meta">'+source(x)+(x.pics.length?'<button class="text" data-photo="'+x.i+'">看图 '+x.pics.length+'</button>':'')+(x.original?'<a href="../field.html#item-'+x.original+'">原手册 ↗</a>':'')+'</div><div class="row"><span class="money">'+yen(o.price)+'</span><button aria-label="给精选商品加星标" title="在精选商品中标星" data-fav="'+x.i+'" aria-pressed="'+chosen(x)+'">'+(chosen(x)?'★':'☆')+'</button>'+locate(x)+(many?'<button class="main" data-detail="'+x.i+'">选款 · '+x.options.length+'</button>':addBtn(o))+'</div></article>';
+ '<div><h3>'+esc(many?o.name:x.name)+'</h3><small>'+esc(x.seller)+'</small><p>'+esc(x.note)+'</p></div></div><div class="meta">'+standLink(x.booth,'inline')+source(x)+(x.pics.length?'<button class="text" data-photo="'+x.i+'">看图 '+x.pics.length+'</button>':'')+(x.original?'<a href="../field.html#item-'+x.original+'">原手册 ↗</a>':'')+'</div><div class="row"><span class="money">'+yen(o.price)+'</span><button aria-label="给精选商品加星标" title="在精选商品中标星" data-fav="'+x.i+'" aria-pressed="'+chosen(x)+'">'+(chosen(x)?'★':'☆')+'</button>'+locate(x)+(many?'<button class="main" data-detail="'+x.i+'">选款 · '+x.options.length+'</button>':addBtn(o))+'</div></article>';
 }
 function results(p=0){
  guidePage=Number.isInteger(p)?p:0;
@@ -1260,8 +1389,12 @@ function results(p=0){
 function reset(){ageFilter=subTopic=query.value=area.value=kind.value='';showFav=false;prefUI();results()}
 query.oninput=results;kind.onchange=area.onchange=results;$('#reset').onclick=reset;
 $('#exclusive').onclick=()=>{kind.value=kind.value==='only'?'':'only';results()};
-function show(title,html){
- const m=$('#modal');$('#heading').textContent=title;$('#body').innerHTML=html;
+function show(title,html,booth=''){
+ const m=$('#modal');$('#heading').textContent=title;
+ const ref=boothRef(booth);
+ const landing=ref&&boothFromHash(location.hash)?.url===ref.url;
+ const explore=landing?'<a href="#gallery" data-browse-day>逛 D'+d+' 画廊 →</a>':'';
+ $('#body').innerHTML=(ref?'<div class="standActions">'+standLink(booth,'detail')+explore+'</div>':'')+html;
  if(!m.open)m.showModal();m.scrollTop=0;
 }
 $('#modal').addEventListener('close',()=>{if(!$('#modal').open)$('#body').replaceChildren()});
@@ -1269,11 +1402,11 @@ function close(){if($('#modal').open)$('#modal').close()}
 $('#close').onclick=close;
 function detail(x,limit=''){
  const frames=guideFrames(x);
- show(x.booth+' · '+x.ip,'<h3>'+esc(x.name)+'</h3>'+ageDetail(x)+(frames.length?galleryMarkup():'')+'<p>'+esc(x.note)+'</p><div class="tools">'+source(x)+locate(x)+'</div>'+x.options.filter(o=>!limit||o.kind===limit).map(o=>'<div class="panel">'+tag(o.kind)+' '+esc(o.name)+'<div class="row"><span class="money">'+yen(o.price)+'</span>'+link(o.post,x.broad?'展位公告':'原推')+addBtn(o)+'</div></div>').join(''));
+ show(x.booth+' · '+x.ip,'<h3>'+esc(x.name)+'</h3>'+ageDetail(x)+(frames.length?galleryMarkup():'')+'<p>'+esc(x.note)+'</p><div class="tools">'+source(x)+locate(x)+'</div>'+x.options.filter(o=>!limit||o.kind===limit).map(o=>'<div class="panel">'+tag(o.kind)+' '+esc(o.name)+'<div class="row"><span class="money">'+yen(o.price)+'</span>'+link(o.post,x.broad?'展位公告':'原推')+addBtn(o)+'</div></div>').join(''),x.booth);
  galleryOpen(frames)
 }
 function photo(x){
- show(x.booth+' · '+x.ip,galleryMarkup()+'<b>'+esc(x.name)+'</b><p>'+esc(x.note)+'</p><button class="main" data-detail="'+x.i+'">查看款式与价格</button>');
+ show(x.booth+' · '+x.ip,galleryMarkup()+'<b>'+esc(x.name)+'</b><p>'+esc(x.note)+'</p><button class="main" data-detail="'+x.i+'">查看款式与价格</button>',x.booth);
  galleryOpen(guideFrames(x));
 }
 // Linked hall map and circle directory. One interactive target per numbered table.
@@ -1476,7 +1609,7 @@ function photoCard(x,frames,trip){
  return '<article '+(trip?'id="stop-'+idx+'" class="photoCard tripCard"':'class="photoCard"')+'>'+face+badge+title+
  (hint?'<span class="gameHint">'+esc(hint)+'</span>':'')+
  '<div class="photoTags">'+markers(x)+(tag?'<span>'+esc(tag)+'</span>':'')+(who&&who!==tag?'<span class="castTag">'+esc(who)+'</span>':'')+(trip?'<small class="tripDone">'+(trip.done?'已完成':'')+'</small>':'')+'</div>'+
- '<div class="photoSource">'+link(sourceLink,m.label||sourceName(sourceLink||''))+(price?'<b>'+price+'</b>':'')+'</div>'+(trip?.body||'')+'</article>'
+ '<div class="photoSource">'+link(sourceLink,m.label||sourceName(sourceLink||''))+(price?'<b>'+price+'</b>':'')+'</div>'+standLink(trip?trip.publicBooth:x.booth)+(trip?.body||'')+'</article>'
 }
 function loadPreviews(grid){
  const load=img=>{
@@ -1503,7 +1636,7 @@ function markers(x,includeAge=true){
 function directoryRow(x,across){
  const via=x.note.xPhoto?'X 有图':x.menu?(x.links.some(l=>l.length>1)||x.guides.some(j=>items[j].pics.length)?'品书':'原帖'):x.guides.length?'看商品':x.hasPhoto?'看图':x.note.items?.some(v=>v[1]!=null)?'看价格':x.note.items?.length?'看商品':x.note.notices?.length?'看公告':x.hasPost?'原推':'';
  const desc=x.guides.map(j=>items[j]).find(t=>t.options.some(o=>o.kind===(channel||x.sales[0])));
- return '<div class="spot" id="spot'+x.i+'"><button data-focusrow="'+x.i+'" aria-label="定位 '+esc(x.booth)+'">'+esc(across?x.booth:x.code)+'</button><button data-circle="'+x.i+'"><b>'+esc(x.seller)+'</b><small>'+markers(x)+(priceLabel(x)?'<b class="fromPrice">'+priceLabel(x)+'</b>':'')+esc(gamePick(x)?.[0]||desc?.name||infoTitle(x))+'</small></button><button class="'+(via?'badge'+(x.menu?'':' guide'):'text')+'" data-circle="'+x.i+'" aria-label="'+esc((via||'查看社团')+' '+x.seller)+'">'+(via||'›')+'</button></div>'
+ return '<div class="spot" id="spot'+x.i+'"><button data-focusrow="'+x.i+'" aria-label="定位 '+esc(x.booth)+'">'+esc(across?x.booth:x.code)+'</button><button data-circle="'+x.i+'"><b>'+esc(x.seller)+'</b><small>'+markers(x)+(priceLabel(x)?'<b class="fromPrice">'+priceLabel(x)+'</b>':'')+esc(gamePick(x)?.[0]||desc?.name||infoTitle(x))+'</small></button>'+standLink(x.booth,'compact')+'<button class="'+(via?'badge'+(x.menu?'':' guide'):'text')+'" data-circle="'+x.i+'" aria-label="'+esc((via||'查看社团')+' '+x.seller)+'">'+(via||'›')+'</button></div>'
 }
 // The map and the standalone views use the same cards, ordering and lightbox.
 // Only the map supplies page memory. Switching its panel never recreates the canvas.
@@ -1521,7 +1654,7 @@ function externalPhotos(desk,rows,expanded){
      const [url,label,warning]=x.note.xPhoto;
      const row=document.createElement('div');
      row.className='xSource';
-     row.innerHTML='<button type="button" data-circle="'+x.i+'"><b>'+esc(x.booth)+'</b> '+esc(x.seller)+'<small>'+ageBadge(x)+(warning?' X 内容警告':'')+(priceLabel(x)?' '+priceLabel(x):'')+'</small></button>'+link(url,label);
+     row.innerHTML='<button type="button" data-circle="'+x.i+'"><b>'+esc(x.booth)+'</b> '+esc(x.seller)+'<small>'+ageBadge(x)+(warning?' X 内容警告':'')+(priceLabel(x)?' '+priceLabel(x):'')+'</small></button>'+link(url,label)+standLink(x.booth,'compact');
      panel.append(row);
    }
    start+=slice.length;
@@ -1609,7 +1742,7 @@ function circleDetail(x){
  x.guides.map(j=>{const t=items[j];return '<div class="panel">'+[...new Set(t.options.map(o=>o.kind))].map(tag).join(' ')+' <b>'+esc(t.name)+'</b><div class="tools"><button class="main" data-detail="'+j+'">看价格与款式</button>'+source(t)+'</div></div>'}).join('')+
  moreInfo(x)+
  (!links&&!x.guides.length&&!frames.length&&!x.note.items?.length?'<p class="panel">暂未收录品书，可查官方目录或作者公告。</p>':'')+
- '<p class="related">'+[list[x.g].name,...(x.note.orderPlan?[]:tags)].map(t=>'<span>'+esc(t)+'</span>').join('')+'</p><p class="hint">作品关联可能包含旧作，实际品项和价格请以作者公告为准。'+(x.adult||x.note.noPreview?'本站不展示该摊位的图片预览。':'')+'</p>');
+ '<p class="related">'+[list[x.g].name,...(x.note.orderPlan?[]:tags)].map(t=>'<span>'+esc(t)+'</span>').join('')+'</p><p class="hint">作品关联可能包含旧作，实际品项和价格请以作者公告为准。'+(x.adult||x.note.noPreview?'本站不展示该摊位的图片预览。':'')+'</p>',x.booth);
  galleryOpen(frames);
 }
 function gotoMap(z,i=-1){close();const h='#map-'+z+(i>=0?'-'+i:'');if(location.hash===h)nav();else location.hash=h}
@@ -1676,7 +1809,7 @@ function atlas(z='',i=-1,stand=''){
  $('#memberFacet').hidden=!showMember;
  if(!showMember)member.value='';
  const selectedMember=member.value;
- const terms=words(find.value),groups=Object.fromEntries(halls.map(h=>[h,[]]));
+ const terms=words(boothByCode(find.value)?.booth||find.value),groups=Object.fromEntries(halls.map(h=>[h,[]]));
  const noThumb={},external=[];
  const stats={'':0,only:0,shop:0,check:0,bonus:0,limited:0};
  function includes(sales,count=true){
@@ -1719,7 +1852,7 @@ function atlas(z='',i=-1,stand=''){
  const officialChoices=officialStands.filter(([no,firm])=>!mapBag&&matchesAge('unknown')&&(
    stand===no||gameFocus()===firm.ip||!subTopic&&s.mine&&s.picked.includes(firm.ip)||terms.some(t=>gameAlias(t)===firm.ip)
  ));
- $('#officialLinks').innerHTML=officialChoices.map(([no,f])=>'<button data-no="'+no+'"><b>南4 #'+no+'</b><span>'+esc(f.label)+'</span><strong>官方品书 ›</strong></button>').join('');
+ $('#officialLinks').innerHTML=officialChoices.map(([no,f])=>'<div class="standRow"><button data-no="'+no+'"><b>南4 #'+no+'</b><span>'+esc(f.label)+'</span><strong>官方品书 ›</strong></button>'+standLink('#'+no,'compact')+'</div>').join('');
  if(h==='wc'||h==='sc'){
    const target=officialStands.find(([no])=>stand===no);
    drawCompany(h,rows,target?{booth:'南4 #'+stand}:guide);
@@ -1889,7 +2022,7 @@ function drawCompany(h,rows,guide){
  const west=h==='wc',div=west?134:185;
  $('#atlas').innerHTML='<p class="hint">企业区示意图仅标部分展位，点编号查看详情。 '+link(corpSite+'C109_Kigyou_Booth_Pamphlet.pdf#page='+(west?10:12),'官方展位图')+'</p><svg class="firm" viewBox="0 0 540 '+(west?341:385)+'"><path d="M5 '+div+'h530" stroke="#97acae" stroke-dasharray="4 3"/><g font-size="16" font-weight="700" fill="#15385a"><text x="10" y="19">'+(west?'西':'南')+' 4</text><text x="10" y="'+(div+17)+'">'+(west?'西':'南')+' 3</text></g>'+G.plans[west?0:1].map(([no,a,b,w])=>{
  const active=rows.some(x=>x.booth.endsWith('#'+no))||guide?.booth.endsWith('#'+no)||!!document.querySelector('#officialLinks [data-no="'+no+'"]');
- return '<g data-no="'+no+'" style="cursor:pointer"><title>'+esc(companies[no])+'</title><rect x="'+a+'" y="'+b+'" width="'+w+'" height="28" rx="4" fill="'+(active?(guide?.booth.endsWith('#'+no)?'#db4020':'#305ae9'):'#dbe4ee')+'"/><text x="'+(a+w/2)+'" y="'+(b+20)+'" text-anchor="middle" fill="'+(active?'white':'#486275')+'">'+no+'</text></g>'}).join('')+'</svg><div class="directory">'+rows.map(x=>'<button data-detail="'+x.i+'"><b>'+esc(x.booth)+'</b>'+esc(x.name)+'</button>').join('')+'</div>';
+ return '<g data-no="'+no+'" style="cursor:pointer"><title>'+esc(companies[no])+'</title><rect x="'+a+'" y="'+b+'" width="'+w+'" height="28" rx="4" fill="'+(active?(guide?.booth.endsWith('#'+no)?'#db4020':'#305ae9'):'#dbe4ee')+'"/><text x="'+(a+w/2)+'" y="'+(b+20)+'" text-anchor="middle" fill="'+(active?'white':'#486275')+'">'+no+'</text></g>'}).join('')+'</svg><div class="directory">'+rows.map(x=>'<div class="standRow"><button data-detail="'+x.i+'"><b>'+esc(x.booth)+'</b>'+esc(x.name)+'</button>'+standLink(x.booth,'compact')+'</div>').join('')+'</div>';
 }
 
 const officialStands=Object.entries(G.firms).filter(([,f])=>f.frames?.length);
@@ -1898,10 +2031,10 @@ for(const [no,firm] of officialStands)firm.items.forEach(([name,price,,kind],i)=
  choices.set(key,{x:{booth:firm.hall+' #'+no,h:firm.hall,seller:firm.name,url:firm.links[0],firm:no},o:{key,name,price,kind,post:firm.links[0]}})
 });
 function company(){
- const q=norm($('#cq').value);
+ const q=norm(boothByCode($('#cq').value)?.booth||$('#cq').value);
  const matches=Object.entries(companies).filter(([no,name])=>gameAlias(q)&&G.firms[no]?.ip===gameAlias(q)||norm(no+name+(G.firms[no]?.name||'')+(G.firms[no]?.items.map(t=>t[0]).join('|')||'')).includes(q)||items.some(x=>x.booth.endsWith('#'+no)&&x.search.includes(q)));
  $('#companyTip').innerHTML='收录 '+Object.keys(companies).length+' 个企业及关联展位。点击编号查找位置。未列入简图的摊位请对照 '+link(corpSite,'主办方企业图册')+'。';
- $('#companyList').innerHTML='<div class="directory">'+matches.map(([no,name])=>'<button data-no="'+no+'"><b>#'+no+'</b>'+esc(name)+'</button>').join('')+'</div>'+(matches.length?'':'未找到匹配展位。');
+ $('#companyList').innerHTML='<div class="directory">'+matches.map(([no,name])=>'<div class="standRow"><button data-no="'+no+'"><b>#'+no+'</b>'+esc(name)+'</button>'+standLink('#'+no,'compact')+'</div>').join('')+'</div>'+(matches.length?'':'未找到匹配展位。');
 }
 $('#cq').oninput=company;
 function companyDetail(no){
@@ -1911,7 +2044,7 @@ function companyDetail(no){
   const products=firm.items.map(([name,price,detail,kind],i)=>'<div class="priceRow"><span>'+(kind==='only'?tag(kind)+' ':'')+esc(name)+(detail?'<br><small>'+esc(detail)+'</small>':'')+'</span><b>'+yen(price)+'</b>'+addBtn(choices.get('stand-'+no+'-'+i).o)+'</div>').join('');
   show(firm.hall+' #'+no+' · '+firm.name,'<div class="panel stock"><p>'+esc(firm.summary)+'</p></div>'+galleryMarkup()+
     '<div class="tools"><button data-firmmap="'+no+'">地图定位</button>'+link(firm.links[1],'官网')+link(firm.links[2],'通贩及特典说明')+link(corpSite+'C109_Kigyou_Booth_Pamphlet.pdf#page=12','官方展位图')+'</div>'+
-    '<div class="panel stock"><h3>商品与会场价</h3><small>限购与余量请以现场公告为准</small>'+products+'</div>');
+    '<div class="panel stock"><h3>商品与会场价</h3><small>限购与余量请以现场公告为准</small>'+products+'</div>','#'+no);
   galleryOpen(firm.frames.map(f=>({...f,alt:firm.name+' · '+f.title})));
   return
  }
@@ -1919,7 +2052,7 @@ function companyDetail(no){
  const pdf=n<0?corpSite:corpSite+'C109_Kigyou_Booth_Pamphlet.pdf#page='+(n?12:10);
  show('#'+no+' '+companies[no],'<div class="tools">'+link(pdf,'官方展位图')+'<button data-custom="'+no+'">收藏摊位</button></div>'+
  x.map(t=>'<div class="panel"><strong>'+esc(t.booth+' · '+t.name)+'</strong><div class="tools">'+locate(t)+'<button data-detail="'+t.i+'">查看商品</button></div></div>').join('')+
- (firm?'<div class="panel stock"><h3>'+esc(firm.name)+'</h3><div class="tools">'+firm.links.map((u,i)=>link(u,u.includes('x.com/')?'原推':'展商资料 '+(i+1))).join('')+'</div>'+(firm.items.length?'<small>参考价格 · 以展商现场公告为准</small>':'')+firm.items.map(([n,p])=>'<div class="priceRow"><span>'+esc(n)+'</span><b>'+esc(p)+'</b></div>').join('')+'</div>':x.length?'':'<p>这个展位只收录了编号。请在官方图册查展位位置和出展内容。</p>'));
+ (firm?'<div class="panel stock"><h3>'+esc(firm.name)+'</h3><div class="tools">'+firm.links.map((u,i)=>link(u,u.includes('x.com/')?'原推':'展商资料 '+(i+1))).join('')+'</div>'+(firm.items.length?'<small>参考价格 · 以展商现场公告为准</small>':'')+firm.items.map(([n,p])=>'<div class="priceRow"><span>'+esc(n)+'</span><b>'+esc(p)+'</b></div>').join('')+'</div>':x.length?'':'<p>这个展位只收录了编号。请在官方图册查展位位置和出展内容。</p>'),'#'+no);
 }
 
 function add(k){
@@ -2083,7 +2216,8 @@ function tripCard(t,i){
  const mini=t.area?'<button class="miniPlan" data-spot="'+i+'" aria-label="在清单地图定位 '+esc(t.code)+'"><canvas width="500" height="326" aria-hidden="true"></canvas><span>地图定位</span></button>':'<div class="unmapped">暂无坐标'+(t.no?link(corpSite,'企业展位图'):' · 请核对摊号')+'</div>';
  const action=t.r&&!isPublic()?'data-focusrow="'+t.r.i+'"':t.area?'data-spot="'+i+'"':'disabled';
  const location='<button '+action+' aria-label="地图定位 '+esc(t.code)+'">'+esc(t.code)+'</button>';
- const url=t.r?.id?urlRoot+'d'+d+'/#booth-'+t.r.id:t.firm?.frames?urlRoot+'d'+d+'/#company-'+t.no:'';
+ const publicBooth=t.r?.booth||(t.no?'#'+t.no:t.code);
+ const url=boothRef(publicBooth)?.url;
  const title=t.firm?.frames&&!isPublic()?'<button class="photoName" data-no="'+t.no+'">'+esc(t.seller)+' · 官方品书</button>':url?'<a class="photoName" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(t.seller)+'</a>':'<b class="photoName">'+esc(t.seller)+'</b>';
  const price=!boothMode()&&article.from>0?yen(article.from)+' 起':'';
  let body=mini;
@@ -2098,7 +2232,7 @@ function tripCard(t,i){
   const k='stop-'+t.id;
   body='<button class="sendBuy" data-transfer="'+esc(k)+'" aria-pressed="'+!!s.buy[k]+'">'+(s.buy[k]?'✓ 已加入代买':'＋ 加入代买')+'</button>'+mini+t.rows.map(row=>purchaseRow(row,s)).join('');
  }
- return photoCard({...article,sales:t.sales},t.frames,{num:i,done:t.done,location,title,price,body,fallback})
+ return photoCard({...article,sales:t.sales},t.frames,{num:i,done:t.done,location,title,price,body,fallback,publicBooth})
 }
 function priorityBar(st){
  const el=$(isPublic()?'#shareSort':'#bagSort');
@@ -2348,7 +2482,7 @@ document.addEventListener('click',e=>{
  const a=b.dataset;
  if(a.frames!=null){
   const t=stateTrip().stops[+a.frames];
-  show('D'+d+' · '+t.code+'　'+t.seller,galleryMarkup());galleryOpen(t.frames)
+  show('D'+d+' · '+t.code+'　'+t.seller,galleryMarkup(),t.r?.booth||(t.no?'#'+t.no:t.code));galleryOpen(t.frames)
  }
  if(a.spot!=null)focusStop(+a.spot);
  if(a.jump!=null)jumpStop(+a.jump)
@@ -2493,7 +2627,15 @@ function nav(top=true){
  close();stopPictures();disposeCanvas();
  let [page,z,id]=location.hash.slice(1).split('-');
  if(page==='buy')page='bag';
- const boothLink=page==='booth'&&/^\d+$/.test(z)&&index.find(x=>x.id&&String(x.id)===z);
+ const dest=boothFromHash(location.hash);
+ const boothLink=dest?.kind==='circle'&&dest.target;
+ if(!dest&&/^(?:booth|seat|guide|company)-/.test(location.hash.slice(1)))toast('没有找到这个摊位，请核对日期和摊号。');
+ if(dest?.kind==='guide'){
+  page='list';z=id=undefined;ageFilter='';showFav=false;subTopic='';
+  if(savedMine===null)savedMine=s.mine;s.mine=false;
+  query.value=dest.booth;kind.value=area.value='';
+ }
+ if(dest?.kind==='company'){page='company';$('#cq').value=dest.target}
  if(boothLink){
   if(!matchesAge(boothLink.age))ageFilter='';
   resetMap();if(savedMine===null)savedMine=s.mine;s.mine=false;subTopic='';
@@ -2530,7 +2672,8 @@ function nav(top=true){
   }
   if(current==='map')atlas(z,id===undefined?-1:Number(id),/^firm\d+$/.test(id)?id.slice(4):'');
   if(boothLink)circleDetail(boothLink);
-  if(current==='company'){company();if(G.firms[z]?.frames)companyDetail(z)}
+  if(dest?.kind==='guide')detail(dest.target);
+  if(current==='company'){company();if(dest?.kind==='company')companyDetail(dest.target)}
   if(current==='bag')bag();
   if(current==='shared')enterShared(shareMatch[1]);
   if(current==='info')info();
@@ -2538,6 +2681,9 @@ function nav(top=true){
  if(top&&!(current==='map'&&z==='sc'&&/^firm\d+$/.test(id)))startBrowse();
 }
 document.addEventListener('click',e=>{
+ if(e.target.closest('[data-browse-day]')){
+  resetMap();ageFilter=subTopic='';if(savedMine===null)savedMine=s.mine;s.mine=false;
+ }
  const b=e.target.closest('button,[data-detail],[data-no]');if(!b)return;const a=b.dataset;
  if('topic'in a){let n=list[+a.topic].name;if(choice.has(n))choice.delete(n);else choice.add(n);press(b,choice.has(n));selectCount()}
  if('guidepage'in a){results(+a.guidepage);$('#count').scrollIntoView({block:'center'})}
