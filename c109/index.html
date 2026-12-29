@@ -367,9 +367,10 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
 #guestCheck small{font-size:.84rem;display:block;color:var(--muted)}
 #accountSubmit{width:100%;min-height:46px;font-size:1rem;margin:3px 0 0}
 #memberView strong{display:block;font-size:1.15rem;overflow-wrap:anywhere}
-.dayTotals{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:18px}
-.dayTotals a{background:#edf3ff;border-radius:12px;color:var(--blue);padding:12px 4px;text-align:center;text-decoration:none;font-size:.9rem}
-.dayTotals b{display:block;font-size:1rem}
+.dayTotals{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));margin-bottom:12px}
+.dayTotals a{background:#edf3ff;border-radius:12px;color:var(--blue);padding:11px 3px;text-align:center;text-decoration:none;font-size:.9rem}
+.dayTotals a[data-scope=buy]{background:#e6f6f3;color:#146558}
+.dayTotals b{font-size:1rem;margin-right:4px}
 .accountActions button{flex:1;min-height:42px}
 #authError:not(:empty){color:#aa271e;margin-bottom:0}#authError:empty{display:none}
 .cloudFine{margin:12px 0 0}
@@ -438,35 +439,38 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
 <div class="accountHead"><h2 id="accountTitle">我的账号</h2><button id="accountClose" type="button" aria-label="关闭账号窗口">关闭</button></div>
 <div id="authView">
   <div class="accountTabs"><button id="tabLogin" type="button" aria-pressed="true">登录</button><button id="tabRegister" type="button" aria-pressed="false">注册</button></div>
-  <p class="cloudIntro">换台设备也能接着逛。登录后自动同步三天的清单、备注、收藏和兴趣。</p>
+  <p class="cloudIntro">登录后可跨设备同步三天的收藏、代买清单和兴趣。收藏和私人备注仅自己可见。</p>
   <form id="accountForm" method="dialog">
     <label>用户名<input id="accountName" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false" minlength="2" maxlength="24" placeholder="中文、字母、数字、- 或 _"></label>
     <label>密码<span class="passRow"><input type="password" required id="accountPassword" autocomplete="current-password" minlength="6" maxlength="128" placeholder="至少 6 个字符"><button id="revealPass" type="button" aria-pressed="false">显示</button></span></label>
     <p id="passAdvice" hidden>用一个好记、只在这里用的密码，不要和邮箱或其他网站共用。请记好密码，暂不支持找回。</p>
-    <label id="guestCheck" hidden><input type="checkbox" id="importGuest"><span>合并本机三天的清单和偏好<small>保留游客副本，退出后仍可查看。</small></span></label>
+    <label id="guestCheck" hidden><input type="checkbox" id="importGuest" autocomplete="off"><span>合并本机三天的收藏和代买清单<small>如果某天已开启分享，拿到链接的人也能看到这次导入的当天代买摊位和代买备注。兴趣偏好会一并合并，本机保留游客副本。</small></span></label>
     <button class="main" id="accountSubmit" type="submit">登录</button>
   </form>
-  <button id="leaveExpired" type="button" hidden>退出账号，使用本机游客清单</button>
-  <p class="cloudFine">无需邮箱。清单会保存在云端，请勿填写敏感信息。在公共设备上用完请退出。</p>
+  <button id="leaveExpired" type="button" hidden>退出账号，切回游客模式</button>
+  <p class="cloudFine">注册无需邮箱。数据保存在云端，请勿填写敏感信息。在公共设备上用完请退出。</p>
 </div>
 <div id="memberView" hidden>
   <strong id="accountUser"></strong>
   <p id="accountStatus" role="status"></p>
-  <div class="dayTotals" aria-label="查看各日清单"></div>
+  <div class="dayTotals" aria-label="按日期查看收藏和代买清单"></div>
+  <p class="cloudIntro">原清单已转为私人收藏，旧分享链接已失效。请从收藏中选出代买摊位，再到代买清单生成新链接。</p>
   <div class="accountActions"><button id="syncNow" class="main">立即同步</button><button id="accountLogout">退出登录</button></div>
-  <button id="addGuest" hidden>合并本机游客清单</button>
-  <p class="cloudFine">账号和游客清单分开保存。退出后回到本机游客清单。公共设备用完请退出。</p>
+  <button id="addGuest" hidden>合并游客的收藏和代买清单</button>
+  <p class="cloudFine">退出后回到本机游客模式。在公共设备上用完请退出。</p>
 </div>
 <p id="authError" role="alert"></p>
 </dialog>
-<aside id="signupTip" aria-label="保存清单提示" hidden>
-<div><strong>已加入本机清单</strong><span>想换设备继续逛？注册时勾选合并本机清单。</span></div>
+<aside id="signupTip" aria-label="收藏同步提示" hidden>
+<div><strong>已收藏到本机</strong><span>想换设备继续逛？注册时勾选合并本机的收藏和代买清单。</span></div>
 <div class="tipActions"><button id="tipDismiss">暂不用</button><button id="tipRegister" class="main">去注册</button></div>
 </aside>
 
 <script>const ListData=(()=>{
   'use strict';
-  const empty=()=>({bag:{},fav:[],extra:[],picked:[],mine:false,order:'west',note:''});
+  // Older clients used bag, order and note for the entire private collection.
+  // Only explicitly selected booths go into buy. Product details stay in bag.
+  const empty=()=>({bag:{},buy:{},fav:[],extra:[],picked:[],mine:false,order:'west',buyOrder:'west',note:'',buyNote:''});
   const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
   const field=(v,k)=>record(v)?Object.getOwnPropertyDescriptor(v,k)?.value:undefined;
   const text=v=>typeof v==='string'?v:'';
@@ -485,33 +489,53 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
     return {key,x:{booth,h,seller},o:{name,key,price,kind:'check'}};
   }
 
+  function cleanRows(rows,extra){
+    const out={};
+    if(!record(rows))return out;
+    for(const key of Object.keys(rows)){
+      const entry=field(rows,key);
+      if(!validKey(key)||!record(entry))continue;
+      if(key.startsWith('mine-')&&!extra.has(key))continue;
+      const count=field(entry,'q')??field(entry,'qty');
+      const q=Number.isFinite(count)?Math.min(99,Math.max(1,Math.floor(count))):1;
+      out[key]={q,done:field(entry,'done')===true,comment:text(field(entry,'comment'))};
+    }
+    return out;
+  }
+  function cleanStops(rows){
+    const out={};
+    if(!record(rows))return out;
+    for(const key of Object.keys(rows)){
+      if(!key.startsWith('stop-'))continue;
+      const id=key.slice(5),entry=field(rows,key);
+      if(!record(entry)||!id||id.length>80||id!==id.trim()||/[\x00-\x1f\x7f]/.test(id))continue;
+      out[key]={seller:text(field(entry,'seller')).trim(),done:field(entry,'done')===true};
+    }
+    return out;
+  }
+  const customKeys=s=>Object.keys(s.bag).filter(k=>k.startsWith('mine-'));
   function clean(raw){
-    const out=empty(),bag=field(raw,'bag'),extra=new Map();
+    const out=empty(),extra=new Map();
     for(const row of array(field(raw,'extra'))){
       const item=custom(row);
       if(item&&!extra.has(item.key))extra.set(item.key,item);
     }
-    if(record(bag))for(const key of Object.keys(bag)){
-      const entry=field(bag,key);
-      if(!validKey(key)||!record(entry))continue;
-      if(key.startsWith('mine-')){
-        if(!extra.has(key))continue;
-        out.extra.push(extra.get(key));
-      }
-      const count=field(entry,'q')??field(entry,'qty');
-      const q=Number.isFinite(count)?Math.min(99,Math.max(1,Math.floor(count))):1;
-      out.bag[key]={q,done:field(entry,'done')===true,comment:text(field(entry,'comment'))};
-    }
+    out.bag=cleanRows(field(raw,'bag'),extra);
+    out.buy=cleanStops(field(raw,'buy'));
+    out.extra=customKeys(out).map(k=>extra.get(k));
     out.fav=unique(array(field(raw,'fav')).filter(validKey));
     out.picked=unique(array(field(raw,'picked')).filter(validKey).map(t=>t==='トリッカル'?'嘟嘟脸恶作剧':t));
     out.mine=out.picked.length>0&&field(raw,'mine')===true;
-    const order=field(raw,'order');
-    if(order==='east'||order==='manual')out.order=order;
-    out.note=text(field(raw,'note'));
+    for(const key of ['order','buyOrder']){
+      const order=field(raw,key);
+      if(order==='east'||order==='manual')out[key]=order;
+    }
+    for(const key of ['note','buyNote'])out[key]=text(field(raw,key));
     return out;
   }
 
-  const hasData=s=>!!(Object.keys(s.bag).length||s.fav.length||s.picked.length||s.note.trim()||s.order!=='west');
+  const hasData=s=>!!(Object.keys(s.bag).length||Object.keys(s.buy||{}).length||s.fav.length||s.picked.length||
+    s.note.trim()||s.buyNote?.trim()||s.order!=='west'||(s.buyOrder&&s.buyOrder!=='west'));
   const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   const scalar=(base,local,remote)=>local===base?remote:local;
   function memo(base,local,remote){
@@ -533,28 +557,32 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
   function merge(base,local,remote){
     const [b,l,r]=[base,local,remote].map(clean),out=empty();
     const [bx,lx,rx]=[b,l,r].map(s=>new Map(s.extra.map(t=>[t.key,t])));
-    // Preserve the order used by the shopping list's manual sort.
-    const keys=union(...[b,l,r].map(s=>Object.keys(s.bag)));
-    for(const k of keys){
+    for(const k of union(...[b,l,r].map(s=>Object.keys(s.bag)))){
       const old=b.bag[k],left=l.bag[k],right=r.bag[k];
       if(old&&!left)continue;
       if(old&&!right&&same(old,left)&&same(bx.get(k),lx.get(k)))continue;
-      let value=left||right;
-      if(left&&right){
-        value={
-          q:scalar(old?.q??1,left.q,right.q),
-          done:scalar(old?.done??false,left.done,right.done),
-          comment:memo(old?.comment??'',left.comment,right.comment)
-        };
-      }
-      out.bag[k]=value;
-      const item=right&&same(bx.get(k),lx.get(k))?rx.get(k):lx.get(k);
-      if(item)out.extra.push(item);
+      out.bag[k]=left&&right?{
+        q:scalar(old?.q??1,left.q,right.q),
+        done:scalar(old?.done??false,left.done,right.done),
+        comment:memo(old?.comment??'',left.comment,right.comment)
+      }:left||right;
+    }
+    for(const k of customKeys(out)){
+      const useRemote=r.bag[k]&&(!l.bag[k]||same(bx.get(k),lx.get(k)));
+      out.extra.push(useRemote?rx.get(k):lx.get(k));
+    }
+    // A removal on either device wins over an offline edit to a shared booth.
+    for(const k of mergeSet(...[b,l,r].map(s=>Object.keys(s.buy)))){
+      const old=b.buy[k],left=l.buy[k],right=r.buy[k];
+      out.buy[k]=left&&right?{
+        seller:scalar(old?.seller??'',left.seller,right.seller),
+        done:scalar(old?.done??false,left.done,right.done)
+      }:left||right;
     }
     for(const k of ['fav','picked'])out[k]=mergeSet(b[k],l[k],r[k]);
     out.mine=scalar(b.mine,l.mine,r.mine)&&out.picked.length>0;
-    out.order=scalar(b.order,l.order,r.order);
-    out.note=memo(b.note,l.note,r.note);
+    for(const k of ['order','buyOrder'])out[k]=scalar(b[k],l[k],r[k]);
+    for(const k of ['note','buyNote'])out[k]=memo(b[k],l[k],r[k]);
     return out;
   }
   return {clean,merge,hasData,empty};
@@ -565,12 +593,18 @@ const Cloud=(()=>{
  const $=sel=>document.querySelector(sel), main=$('#accountOpen'),panel=$('#accountDialog'),tip=$('#signupTip');
  const enabled=location.protocol==='https:'||(['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&location.protocol==='http:');
  const api='https://c109-list-sync.neon-lily-2872.chatgpt.site/api/lists';
- const sessKey='c109:session:v1',cacheKey=id=>'c109:member:v1:'+id;
+ const sessKey='c109:session:v1',cacheKey=id=>'c109:member:v2:'+id,oldCacheKey=id=>'c109:member:v1:'+id;
  const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
  function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
  const days=[1,2,3],each=f=>Object.fromEntries(days.map(i=>[i,f(i)])),clean=v=>each(i=>ListData.clean(v?.[i]));
  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
- const guest=()=>each(i=>ListData.clean(read('c109-v2-day'+i)));
+ // Old pages can still write their original keys. Never infer a buyer selection from them.
+ const legacyDay=value=>ListData.clean({...value,buy:{},buyOrder:'west',buyNote:''});
+ function guestDay(day){
+   const saved=read('c109-v3-day'+day);
+   return saved==null?legacyDay(read('c109-v2-day'+day)):ListData.clean(saved);
+ }
+ const guest=()=>each(guestDay);
  const pending=c=>!same(c.local,c.base);
  const valid=s=>s&&typeof s.id==='string'&&typeof s.user==='string'&&/^[0-9a-f]{64}$/.test(s.token);
  let session=enabled&&read(sessKey);if(!valid(session))session=null;
@@ -578,7 +612,12 @@ const Cloud=(()=>{
  const self=()=>session&&read(sessKey)?.token===session.token;
  function load(id){
   const c=read(cacheKey(id));
-  return {rev:c?.rev??-1,base:clean(c?.base),local:clean(c?.local),time:c?.time||0};
+  if(c)return {rev:c.rev??-1,base:clean(c.base),local:clean(c.local),time:c.time||0};
+  // Preserve offline changes, but read the server's buyer list before any write.
+  const old=read(oldCacheKey(id));
+  const snapshot={rev:-1,base:each(i=>legacyDay(old?.base?.[i])),local:each(i=>legacyDay(old?.local?.[i])),time:0};
+  if(old)put(cacheKey(id),snapshot);
+  return snapshot;
  }
  let cache=session?load(session.id):null;
  function current(){
@@ -600,26 +639,27 @@ const Cloud=(()=>{
   main.setAttribute('aria-label',session?'我的账号，'+text:'登录或注册');
   $('#accountStatus').textContent=text;$('#accountStatus').dataset.state=code;
   if($('#cloudSummary')){
-   $('#cloudSummary span').textContent=session?session.user+' · '+text:'游客清单只存本机。';
+   $('#cloudSummary span').textContent=session?session.user+' · '+text:'游客的收藏和代买清单只保存在本机。';
    $('#cloudSummary button').textContent=session?'账号管理':'登录 / 注册';
   }
   if(session&&cache){
    $('#accountUser').textContent=session.user;
-   for(const a of $('.dayTotals').children){
+   for(const a of $('.dayTotals').querySelectorAll('a')){
     const list=cache.local[a.dataset.day];
-    a.querySelector('span').textContent=Object.values(list.bag).reduce((n,x)=>n+x.q,0)+' 件'
+    a.textContent=a.dataset.scope==='buy'?'代买 '+Object.keys(list.buy).length+' 摊':'收藏 '+Object.keys(list.bag).length+' 项';
+    a.setAttribute('aria-label','D'+a.dataset.day+' '+a.textContent);
    }
   }
  }
  function showDay(force=false){
   if(!page)return;
-  const doc=session?cache.local[page]:guest()[page];
+  const doc=session?cache.local[page]:guestDay(page);
   if(!force&&same(last,doc))return;
   last=ListData.clean(doc);render(ListData.clean(last),force);
  }
  function persist(value){
   cache=value;
-  if(!put(cacheKey(session.id),value)){state('error','本机空间不足，请先复制清单。');return false}
+  if(!put(cacheKey(session.id),value)){state('error','本机空间不足，请先备份收藏和代买清单。');return false}
   return true;
  }
  function status(){
@@ -719,8 +759,9 @@ const Cloud=(()=>{
    const member=session&&session.expires>Date.now();
    $('#accountForm').reset();
    $('#accountName').value=session?.user||'';
-   $('#accountTitle').textContent=member?'我的三日清单':session?'请重新登录':'登录与注册';
+   $('#accountTitle').textContent=member?'我的收藏与代买清单':session?'请重新登录':'登录与注册';
    const g=guest();
+   $('#importGuest').checked=false;
    $('#guestCheck').hidden=!days.some(i=>ListData.hasData(g[i]));
    $('#addGuest').hidden=$('#guestCheck').hidden||!member;
    $('#guestCheck').hidden=$('#guestCheck').hidden||!!session;
@@ -732,7 +773,7 @@ const Cloud=(()=>{
  async function login(e){
    e.preventDefault();if(signing)return;
    const user=$('#accountName').value.normalize('NFKC').trim().toLowerCase(),password=$('#accountPassword').value;
-   const warn=$('#authError'),button=$('#accountSubmit'),action=register?'register':'login',take=$('#importGuest').checked;
+   const warn=$('#authError'),button=$('#accountSubmit'),action=register?'register':'login',take=!$('#guestCheck').hidden&&$('#importGuest').checked;
    if(!/^[\p{L}\p{N}_-]{2,24}$/u.test(user)){warn.textContent='用户名请用 2 至 24 个中文、字母、数字、短横线或下划线。';return}
    if(password.trim().length<6){warn.textContent='密码请至少填写 6 个字符。';return}
    if(!navigator.onLine){warn.textContent='当前离线，联网后再试。';return}
@@ -754,7 +795,7 @@ const Cloud=(()=>{
     cache=next;session=auth;
     panel.close();showDay(true);status();
     if(pending(cache))await sync();
-   }catch(e){warn.textContent=messages[e.message]||'暂时连不上清单服务，请稍后再试。本机清单仍然保留。'}
+   }catch(e){warn.textContent=messages[e.message]||'暂时连不上同步服务，请稍后再试。本机数据已保留。'}
    finally{signing=false;controls.forEach(x=>x.disabled=false);button.textContent=register?'注册并登录':'登录'}
  }
  async function logout(){
@@ -767,7 +808,10 @@ const Cloud=(()=>{
     const dirty=pending(current());
     if(dirty&&!confirm('还有未同步的修改。退出后会在这台设备保留副本，下次登录同一账号时再同步。仍要退出吗？'))return;
     clearTimeout(timer);localStorage.removeItem(sessKey);
-    if(!dirty)localStorage.removeItem(cacheKey(who.id));
+    if(!dirty){
+     localStorage.removeItem(cacheKey(who.id));
+     localStorage.removeItem(oldCacheKey(who.id));
+    }
     session=null;cache=null;tip.hidden=true;panel.close();showDay(true);status();
     request('logout',{token:who.token}).catch(()=>{});
    }finally{$('#accountLogout').disabled=false}
@@ -780,7 +824,12 @@ const Cloud=(()=>{
  function init(day=0,apply=()=>{}){
    page=day;render=apply;
    if(!enabled){main.hidden=true;if($('#cloudSummary'))$('#cloudSummary').hidden=true;return}
-   $('.dayTotals').innerHTML=days.map(i=>'<a data-day="'+i+'" href="'+(day?'../':'./')+'d'+i+'/#bag"><b>D'+i+'</b><span></span></a>').join('');
+   const totals=$('.dayTotals');
+   totals.innerHTML=days.map(i=>{
+    const path=(day?'../':'./')+'d'+i+'/#';
+    return '<b>D'+i+'</b>'+['bag','buy'].map(scope=>'<a data-day="'+i+'" data-scope="'+scope+'" href="'+path+scope+'"></a>').join('');
+   }).join('');
+   totals.onclick=e=>{if(e.target.closest('a'))panel.close()};
    main.hidden=false;main.onclick=()=>open();
    if($('#cloudSummary'))$('#cloudSummary button').onclick=()=>open();
    $('#accountClose').onclick=()=>panel.close();
@@ -793,7 +842,7 @@ const Cloud=(()=>{
    $('#syncNow').onclick=async()=>{const b=$('#syncNow');b.disabled=true;try{await sync()}finally{b.disabled=false}};
    $('#addGuest').onclick=async()=>{
      if(!self())return;
-     if(!confirm('把本机游客的三日清单、备注、收藏和偏好合并到当前账号？同一商品不会重复添加，游客副本会保留。'))return;
+     if(!confirm('要把游客三天的收藏、代买清单和偏好合并到当前账号吗？如果某天已开启分享，拿到链接的人也能看到这次导入的当天代买摊位和代买备注。收藏仍然私密，本机保留游客副本。'))return;
      const c=current(),g=guest();
      c.local=each(i=>ListData.merge(null,g[i],c.local[i]));
      if(persist(c)){showDay();status();$('#addGuest').hidden=true;await sync()}
@@ -815,11 +864,11 @@ const Cloud=(()=>{
    const who=session;
    if(!who||!self()||who.expires<=Date.now())throw Error('expired');
    if(action==='share'&&(!await sync()||session!==who||!self()||pending(current())))throw Error('unsynced');
-   const r=await request(action,{token:who.token,day});
+   const r=await request(action,{token:who.token,day,scope:'buy'});
    if(who!==session||!self())throw Error('expired');
    return r.access;
  }
- return {init,save,guestTip,share,view:(day,access,stamp)=>request('viewShare',{day,access,stamp}),active:()=>!!session,day:d=>{if(!session)return null;last=ListData.clean(cache.local[d]);return ListData.clean(last)}};
+ return {init,save,guestDay,guestTip,share,view:(day,access,stamp)=>request('viewShare',{day,access,stamp,scope:'buy'}),active:()=>!!session,day:d=>{if(!session)return null;last=ListData.clean(cache.local[d]);return ListData.clean(last)}};
 })();
 
 Cloud.init();</script></body></html>

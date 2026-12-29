@@ -366,9 +366,10 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
 #guestCheck small{font-size:.84rem;display:block;color:var(--muted)}
 #accountSubmit{width:100%;min-height:46px;font-size:1rem;margin:3px 0 0}
 #memberView strong{display:block;font-size:1.15rem;overflow-wrap:anywhere}
-.dayTotals{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:18px}
-.dayTotals a{background:#edf3ff;border-radius:12px;color:var(--blue);padding:12px 4px;text-align:center;text-decoration:none;font-size:.9rem}
-.dayTotals b{display:block;font-size:1rem}
+.dayTotals{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));margin-bottom:12px}
+.dayTotals a{background:#edf3ff;border-radius:12px;color:var(--blue);padding:11px 3px;text-align:center;text-decoration:none;font-size:.9rem}
+.dayTotals a[data-scope=buy]{background:#e6f6f3;color:#146558}
+.dayTotals b{font-size:1rem;margin-right:4px}
 .accountActions button{flex:1;min-height:42px}
 #authError:not(:empty){color:#aa271e;margin-bottom:0}#authError:empty{display:none}
 .cloudFine{margin:12px 0 0}
@@ -480,9 +481,45 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
  .tripCard .thumb .imgType{max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .tripCard .thumb .imgCount{bottom:auto;top:5px}
 }
+
+/* Private favorites and the separately shared stop list. */
+.listTabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:#e2ebff;border-radius:16px;gap:4px;margin:8px 0 10px}
+.listTabs a{display:flex;gap:8px;align-items:center;justify-content:center;text-decoration:none;color:#3c507e;font-size:1.05rem;min-height:46px;border-radius:12px;font-weight:750}
+.listTabs a[aria-current]{background:var(--blue);color:#fff;box-shadow:0 2px 6px #193c7926}
+.listTabs b{display:inline-block;padding:2px 7px;border-radius:9px;font-size:.85em;background:#fff;color:#1741ba;font-variant-numeric:tabular-nums}
+.listHelp,.visitActions,.visitActions label{display:flex;align-items:center;gap:10px}
+.listHelp p{margin:0;color:#44567b;font-size:.92rem;line-height:1.55;flex:1}
+.listHelp{margin-bottom:10px}.listHelp button{flex-shrink:0;padding:10px 14px}
+#chooseMore{font-weight:700;text-decoration:none;padding:6px}
+.tripCard.photoCard button.sendBuy{font-weight:700;color:#1848c6;background:#e8efff;width:100%;min-height:42px;border-radius:10px;border:1px solid #bfceff;padding:7px 3px;margin:4px 0 6px;font-size:.95rem}
+.tripCard.photoCard button.sendBuy[aria-pressed=true]{background:#dcf6ed;color:#08614b;border-color:#bfe7dd}
+.tripCard .visitActions{border-top:1px solid var(--line);justify-content:space-between;gap:4px;padding-top:6px;font-size:.91rem;flex-wrap:wrap}
+.visitActions label{gap:6px;cursor:pointer;margin:0;font-weight:650;min-height:36px}
+.visitActions input{width:19px;height:19px;accent-color:#1353ce;margin:0}
+.tripCard .visitActions button{color:#9a4233;padding:6px 2px;font-size:.9rem;border:none;background:none;min-height:36px}
+.tripCards>.tripEmpty,.tripCards>.panel{grid-column:1/-1}
+.tripMetrics+.tripBar{margin-top:11px}#noteLabel{font-weight:700}
+.dock{gap:clamp(10px,3vw,50px)}.dock a{white-space:nowrap}
+@media(max-width:800px){
+ .dock{justify-content:space-evenly;gap:0;padding-inline:2px}
+ .dock a{font-size:13px;padding:10px 1.35vw}
+ .dock i{padding:2px 4px;font-size:11px}
+ .listTabs a{font-size:1rem;min-height:42px}
+ .listHelp p{font-size:.87rem}.listHelp button{padding:9px 10px;font-size:.92rem}
+ .tripCard.photoCard button.sendBuy{font-size:.88rem}
+ .tripCard .visitActions,.tripCard .visitActions button{font-size:.82rem}
+}
+@media(max-width:380px){
+ .dock a{font-size:12.5px;padding-inline:1.05vw}
+ .dock i{padding:1px 3px}
+ .visitActions label{gap:4px}
+}
+
+.tripCard .lineItem .visitActions{padding:0 0 5px;border:0}.tripCard .lineItem .visitActions label{display:flex;align-items:center;font-weight:650;font-size:.85rem}.tripCard .lineItem .visitActions input{margin:0;width:17px;height:17px}
+@media(max-width:380px){.tripCard .lineItem .visitActions label,.tripCard .lineItem .visitActions button{font-size:.79rem}}
 </style></head>
 <body id="top" class="d2">
-<header><div class="wrap bar"><a href="../" class="word"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#162851" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"><path d="M3 9l11-4 12 4 11-4v26l-11 4-12-4-11 4z" fill="#fffef9" /><path d="M14 5v26l12 4V9Z" fill="#9dcfff" /><path d="M20 26c-2-4-9-9-9-15a9 9 0 0118 0c0 6-7 11-9 15Z" fill="#ff6449" /><circle cx="20" cy="11" r="3" fill="#fffef9" /></svg> C109 <i>D2</i></a><span>12 / 30</span><a href="#bag" id="saveLink">我的清单</a><button id="download">下载离线版</button><button id="accountOpen" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg><span>登录</span></button></div></header>
+<header><div class="wrap bar"><a href="../" class="word"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#162851" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"><path d="M3 9l11-4 12 4 11-4v26l-11 4-12-4-11 4z" fill="#fffef9" /><path d="M14 5v26l12 4V9Z" fill="#9dcfff" /><path d="M20 26c-2-4-9-9-9-15a9 9 0 0118 0c0 6-7 11-9 15Z" fill="#ff6449" /><circle cx="20" cy="11" r="3" fill="#fffef9" /></svg> C109 <i>D2</i></a><span>12 / 30</span><a href="#bag" id="saveLink">我的收藏</a><button id="download">下载离线版</button><button id="accountOpen" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg><span>登录</span></button></div></header>
 <main class="wrap">
 <div class="days" role="navigation" aria-label="切换观展日期"><a href="../d1/"><b>D1</b> 12/29 <span>游戏与偶像</span></a><a href="../d2/" aria-current="page"><b>D2</b> 12/30 <span>VTuber 与动画</span></a><a href="../d3/"><b>D3</b> 12/31 <span>乐队与原创</span></a></div>
 <section id="pick">
@@ -506,7 +543,7 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
 <div class="line"><span id="count" aria-live="polite"></span><button class="text" id="reset">重置筛选</button></div><div id="results" class="grid"></div>
 </section>
 <section id="map" hidden>
-<div class="mapfind"><input type="search" id="find" aria-label="实时搜索摊位" placeholder="搜 IP、摊号、刊名或社团"><button id="mapBag">仅看清单</button><button id="resetMap" class="text">重置筛选</button></div>
+<div class="mapfind"><input type="search" id="find" aria-label="实时搜索摊位" placeholder="搜 IP、摊号、刊名或社团"><button id="mapBag">仅看收藏</button><button id="resetMap" class="text">重置筛选</button></div>
 <div class="facet" id="memberFacet" hidden><b>成员</b><select id="member" aria-label="按 hololive 成员筛选摊位"><option value="">不限成员</option></select><small>按已收录的成员标签筛选</small></div>
 <div class="facet resources"><b>资料</b><div class="chipline" id="resources" role="group" aria-label="选择摊位资料，可多选"><button id="withMenu">有品书</button><button id="withPrice">有价格</button><button id="withPost">附原推</button><button id="noMenu">缺品书</button></div></div>
 <div class="facet sales"><b>销售</b><div class="chipline" id="channels" role="group" aria-label="按商品销售方式筛选">
@@ -539,13 +576,16 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
 </template>
 <section id="company" hidden><h2>企业摊号索引</h2><p id="companyTip"></p><input id="cq" type="search" placeholder="输入企业名称、作品或编号" aria-label="搜索企业"><div id="companyList"></div></section>
 <section id="shared" hidden></section>
-<section id="bag" hidden><div class="tripTitle"><h2>我的清单</h2><button class="main" id="manageLink">分享给代买</button></div><div id="cloudSummary"><span>游客清单仅保存在当前浏览器。</span><button type="button">登录 / 注册</button></div><div id="summary"></div>
-<div class="tools tripActions"><select id="order" aria-label="清单排序"><option value="west">西南出发</option><option value="east">东馆出发</option><option value="manual">按加入顺序</option></select><button id="custom">＋ 补充摊位</button><button id="saved">收藏的摊位</button></div>
-<div id="bagSort" class="priorityBar"></div><div class="tripGrid"><div id="tripMap"></div><div id="purchases" class="tripCards"></div></div><label>缺货备选或给同行者的备注<textarea id="note" rows="2"></textarea></label>
-<details><summary>查看转发文本</summary><textarea rows="8" id="out" aria-label="清单预览" readonly></textarea></details><div class="tools"><button class="main" id="copy">复制清单</button><button id="txt">保存 TXT</button></div><p id="storage"></p>
+<section id="bag" hidden>
+<nav class="listTabs" aria-label="收藏与代买"><a href="#bag">我的收藏 <b id="favCount">0</b></a><a href="#buy">代买清单 <b id="buyCount">0</b></a></nav>
+<div class="listHelp"><p id="bagHelp"></p><button class="main" id="manageLink" hidden>分享给代买</button></div>
+<div id="cloudSummary"><span>游客数据只保存在当前浏览器。</span><button type="button">登录 / 注册</button></div><div id="summary"></div>
+<div class="tools tripActions"><select id="order" aria-label="清单排序"><option value="west">西南出发</option><option value="east">东馆出发</option><option value="manual">按加入顺序</option></select><button id="custom">＋ 补充摊位</button><button id="saved">已标星的精选</button><a id="chooseMore" href="#bag" hidden>＋ 从收藏挑选</a></div>
+<div id="bagSort" class="priorityBar"></div><div class="tripGrid"><div id="tripMap"></div><div id="purchases" class="tripCards"></div></div><label><span id="noteLabel">收藏备注（仅自己可见）</span><textarea id="note" rows="2"></textarea></label>
+<details id="exportPreview"><summary>查看代买清单文本</summary><textarea rows="8" id="out" aria-label="清单预览" readonly></textarea></details><div class="tools"><button class="main" id="copy">复制代买清单</button><button id="txt">保存 TXT</button></div><p id="storage"></p>
 </section>
 <section id="info" hidden><h2>当日分区与入场</h2><div id="explain"></div></section>
-<nav class="dock" aria-label="功能导航"><a href="#map">逛摊</a><a href="#list">精选商品</a><a href="#company">企业</a><a href="#bag">清单 <i id="num">0</i></a><a href="#info">须知</a></nav>
+<nav class="dock" aria-label="功能导航"><a href="#map">逛摊</a><a href="#list">精选商品</a><a href="#company">企业</a><a href="#bag">收藏 <i id="num">0</i></a><a href="#buy">代买 <i id="buyNum">0</i></a><a href="#info">须知</a></nav>
 </div>
 <noscript>请启用 JavaScript 使用选摊功能，或直接查看<a href="https://comiket.co.jp/info-a/TAFO/C109TAFO/C109_InternationalMap.pdf#page=2">官方分馆表</a>。</noscript>
 <footer>非官方中文指南　/　2026.12.28 更新<br>列表和地图不预加载品书。画廊滚动到附近时才加载预览图。下载离线版含本地配图，外链图片仍需联网。配图版权归原作者和主办方所有。<div class="tools" id="sources"></div></footer>
@@ -555,29 +595,30 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
 <div class="accountHead"><h2 id="accountTitle">我的账号</h2><button id="accountClose" type="button" aria-label="关闭账号窗口">关闭</button></div>
 <div id="authView">
   <div class="accountTabs"><button id="tabLogin" type="button" aria-pressed="true">登录</button><button id="tabRegister" type="button" aria-pressed="false">注册</button></div>
-  <p class="cloudIntro">换台设备也能接着逛。登录后自动同步三天的清单、备注、收藏和兴趣。</p>
+  <p class="cloudIntro">登录后可跨设备同步三天的收藏、代买清单和兴趣。收藏和私人备注仅自己可见。</p>
   <form id="accountForm" method="dialog">
     <label>用户名<input id="accountName" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false" minlength="2" maxlength="24" placeholder="中文、字母、数字、- 或 _"></label>
     <label>密码<span class="passRow"><input type="password" required id="accountPassword" autocomplete="current-password" minlength="6" maxlength="128" placeholder="至少 6 个字符"><button id="revealPass" type="button" aria-pressed="false">显示</button></span></label>
     <p id="passAdvice" hidden>用一个好记、只在这里用的密码，不要和邮箱或其他网站共用。请记好密码，暂不支持找回。</p>
-    <label id="guestCheck" hidden><input type="checkbox" id="importGuest"><span>合并本机三天的清单和偏好<small>保留游客副本，退出后仍可查看。</small></span></label>
+    <label id="guestCheck" hidden><input type="checkbox" id="importGuest" autocomplete="off"><span>合并本机三天的收藏和代买清单<small>如果某天已开启分享，拿到链接的人也能看到这次导入的当天代买摊位和代买备注。兴趣偏好会一并合并，本机保留游客副本。</small></span></label>
     <button class="main" id="accountSubmit" type="submit">登录</button>
   </form>
-  <button id="leaveExpired" type="button" hidden>退出账号，使用本机游客清单</button>
-  <p class="cloudFine">无需邮箱。清单会保存在云端，请勿填写敏感信息。在公共设备上用完请退出。</p>
+  <button id="leaveExpired" type="button" hidden>退出账号，切回游客模式</button>
+  <p class="cloudFine">注册无需邮箱。数据保存在云端，请勿填写敏感信息。在公共设备上用完请退出。</p>
 </div>
 <div id="memberView" hidden>
   <strong id="accountUser"></strong>
   <p id="accountStatus" role="status"></p>
-  <div class="dayTotals" aria-label="查看各日清单"></div>
+  <div class="dayTotals" aria-label="按日期查看收藏和代买清单"></div>
+  <p class="cloudIntro">原清单已转为私人收藏，旧分享链接已失效。请从收藏中选出代买摊位，再到代买清单生成新链接。</p>
   <div class="accountActions"><button id="syncNow" class="main">立即同步</button><button id="accountLogout">退出登录</button></div>
-  <button id="addGuest" hidden>合并本机游客清单</button>
-  <p class="cloudFine">账号和游客清单分开保存。退出后回到本机游客清单。公共设备用完请退出。</p>
+  <button id="addGuest" hidden>合并游客的收藏和代买清单</button>
+  <p class="cloudFine">退出后回到本机游客模式。在公共设备上用完请退出。</p>
 </div>
 <p id="authError" role="alert"></p>
 </dialog>
-<aside id="signupTip" aria-label="保存清单提示" hidden>
-<div><strong>已加入本机清单</strong><span>想换设备继续逛？注册时勾选合并本机清单。</span></div>
+<aside id="signupTip" aria-label="收藏同步提示" hidden>
+<div><strong>已收藏到本机</strong><span>想换设备继续逛？注册时勾选合并本机的收藏和代买清单。</span></div>
 <div class="tipActions"><button id="tipDismiss">暂不用</button><button id="tipRegister" class="main">去注册</button></div>
 </aside>
 
@@ -585,7 +626,9 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
 <script id="media" type="application/json">{}</script>
 <script>const ListData=(()=>{
   'use strict';
-  const empty=()=>({bag:{},fav:[],extra:[],picked:[],mine:false,order:'west',note:''});
+  // Older clients used bag, order and note for the entire private collection.
+  // Only explicitly selected booths go into buy. Product details stay in bag.
+  const empty=()=>({bag:{},buy:{},fav:[],extra:[],picked:[],mine:false,order:'west',buyOrder:'west',note:'',buyNote:''});
   const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
   const field=(v,k)=>record(v)?Object.getOwnPropertyDescriptor(v,k)?.value:undefined;
   const text=v=>typeof v==='string'?v:'';
@@ -604,33 +647,53 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
     return {key,x:{booth,h,seller},o:{name,key,price,kind:'check'}};
   }
 
+  function cleanRows(rows,extra){
+    const out={};
+    if(!record(rows))return out;
+    for(const key of Object.keys(rows)){
+      const entry=field(rows,key);
+      if(!validKey(key)||!record(entry))continue;
+      if(key.startsWith('mine-')&&!extra.has(key))continue;
+      const count=field(entry,'q')??field(entry,'qty');
+      const q=Number.isFinite(count)?Math.min(99,Math.max(1,Math.floor(count))):1;
+      out[key]={q,done:field(entry,'done')===true,comment:text(field(entry,'comment'))};
+    }
+    return out;
+  }
+  function cleanStops(rows){
+    const out={};
+    if(!record(rows))return out;
+    for(const key of Object.keys(rows)){
+      if(!key.startsWith('stop-'))continue;
+      const id=key.slice(5),entry=field(rows,key);
+      if(!record(entry)||!id||id.length>80||id!==id.trim()||/[\x00-\x1f\x7f]/.test(id))continue;
+      out[key]={seller:text(field(entry,'seller')).trim(),done:field(entry,'done')===true};
+    }
+    return out;
+  }
+  const customKeys=s=>Object.keys(s.bag).filter(k=>k.startsWith('mine-'));
   function clean(raw){
-    const out=empty(),bag=field(raw,'bag'),extra=new Map();
+    const out=empty(),extra=new Map();
     for(const row of array(field(raw,'extra'))){
       const item=custom(row);
       if(item&&!extra.has(item.key))extra.set(item.key,item);
     }
-    if(record(bag))for(const key of Object.keys(bag)){
-      const entry=field(bag,key);
-      if(!validKey(key)||!record(entry))continue;
-      if(key.startsWith('mine-')){
-        if(!extra.has(key))continue;
-        out.extra.push(extra.get(key));
-      }
-      const count=field(entry,'q')??field(entry,'qty');
-      const q=Number.isFinite(count)?Math.min(99,Math.max(1,Math.floor(count))):1;
-      out.bag[key]={q,done:field(entry,'done')===true,comment:text(field(entry,'comment'))};
-    }
+    out.bag=cleanRows(field(raw,'bag'),extra);
+    out.buy=cleanStops(field(raw,'buy'));
+    out.extra=customKeys(out).map(k=>extra.get(k));
     out.fav=unique(array(field(raw,'fav')).filter(validKey));
     out.picked=unique(array(field(raw,'picked')).filter(validKey).map(t=>t==='トリッカル'?'嘟嘟脸恶作剧':t));
     out.mine=out.picked.length>0&&field(raw,'mine')===true;
-    const order=field(raw,'order');
-    if(order==='east'||order==='manual')out.order=order;
-    out.note=text(field(raw,'note'));
+    for(const key of ['order','buyOrder']){
+      const order=field(raw,key);
+      if(order==='east'||order==='manual')out[key]=order;
+    }
+    for(const key of ['note','buyNote'])out[key]=text(field(raw,key));
     return out;
   }
 
-  const hasData=s=>!!(Object.keys(s.bag).length||s.fav.length||s.picked.length||s.note.trim()||s.order!=='west');
+  const hasData=s=>!!(Object.keys(s.bag).length||Object.keys(s.buy||{}).length||s.fav.length||s.picked.length||
+    s.note.trim()||s.buyNote?.trim()||s.order!=='west'||(s.buyOrder&&s.buyOrder!=='west'));
   const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   const scalar=(base,local,remote)=>local===base?remote:local;
   function memo(base,local,remote){
@@ -652,28 +715,32 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
   function merge(base,local,remote){
     const [b,l,r]=[base,local,remote].map(clean),out=empty();
     const [bx,lx,rx]=[b,l,r].map(s=>new Map(s.extra.map(t=>[t.key,t])));
-    // Preserve the order used by the shopping list's manual sort.
-    const keys=union(...[b,l,r].map(s=>Object.keys(s.bag)));
-    for(const k of keys){
+    for(const k of union(...[b,l,r].map(s=>Object.keys(s.bag)))){
       const old=b.bag[k],left=l.bag[k],right=r.bag[k];
       if(old&&!left)continue;
       if(old&&!right&&same(old,left)&&same(bx.get(k),lx.get(k)))continue;
-      let value=left||right;
-      if(left&&right){
-        value={
-          q:scalar(old?.q??1,left.q,right.q),
-          done:scalar(old?.done??false,left.done,right.done),
-          comment:memo(old?.comment??'',left.comment,right.comment)
-        };
-      }
-      out.bag[k]=value;
-      const item=right&&same(bx.get(k),lx.get(k))?rx.get(k):lx.get(k);
-      if(item)out.extra.push(item);
+      out.bag[k]=left&&right?{
+        q:scalar(old?.q??1,left.q,right.q),
+        done:scalar(old?.done??false,left.done,right.done),
+        comment:memo(old?.comment??'',left.comment,right.comment)
+      }:left||right;
+    }
+    for(const k of customKeys(out)){
+      const useRemote=r.bag[k]&&(!l.bag[k]||same(bx.get(k),lx.get(k)));
+      out.extra.push(useRemote?rx.get(k):lx.get(k));
+    }
+    // A removal on either device wins over an offline edit to a shared booth.
+    for(const k of mergeSet(...[b,l,r].map(s=>Object.keys(s.buy)))){
+      const old=b.buy[k],left=l.buy[k],right=r.buy[k];
+      out.buy[k]=left&&right?{
+        seller:scalar(old?.seller??'',left.seller,right.seller),
+        done:scalar(old?.done??false,left.done,right.done)
+      }:left||right;
     }
     for(const k of ['fav','picked'])out[k]=mergeSet(b[k],l[k],r[k]);
     out.mine=scalar(b.mine,l.mine,r.mine)&&out.picked.length>0;
-    out.order=scalar(b.order,l.order,r.order);
-    out.note=memo(b.note,l.note,r.note);
+    for(const k of ['order','buyOrder'])out[k]=scalar(b[k],l[k],r[k]);
+    for(const k of ['note','buyNote'])out[k]=memo(b[k],l[k],r[k]);
     return out;
   }
   return {clean,merge,hasData,empty};
@@ -684,12 +751,18 @@ const Cloud=(()=>{
  const $=sel=>document.querySelector(sel), main=$('#accountOpen'),panel=$('#accountDialog'),tip=$('#signupTip');
  const enabled=location.protocol==='https:'||(['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&location.protocol==='http:');
  const api='https://c109-list-sync.neon-lily-2872.chatgpt.site/api/lists';
- const sessKey='c109:session:v1',cacheKey=id=>'c109:member:v1:'+id;
+ const sessKey='c109:session:v1',cacheKey=id=>'c109:member:v2:'+id,oldCacheKey=id=>'c109:member:v1:'+id;
  const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
  function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
  const days=[1,2,3],each=f=>Object.fromEntries(days.map(i=>[i,f(i)])),clean=v=>each(i=>ListData.clean(v?.[i]));
  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
- const guest=()=>each(i=>ListData.clean(read('c109-v2-day'+i)));
+ // Old pages can still write their original keys. Never infer a buyer selection from them.
+ const legacyDay=value=>ListData.clean({...value,buy:{},buyOrder:'west',buyNote:''});
+ function guestDay(day){
+   const saved=read('c109-v3-day'+day);
+   return saved==null?legacyDay(read('c109-v2-day'+day)):ListData.clean(saved);
+ }
+ const guest=()=>each(guestDay);
  const pending=c=>!same(c.local,c.base);
  const valid=s=>s&&typeof s.id==='string'&&typeof s.user==='string'&&/^[0-9a-f]{64}$/.test(s.token);
  let session=enabled&&read(sessKey);if(!valid(session))session=null;
@@ -697,7 +770,12 @@ const Cloud=(()=>{
  const self=()=>session&&read(sessKey)?.token===session.token;
  function load(id){
   const c=read(cacheKey(id));
-  return {rev:c?.rev??-1,base:clean(c?.base),local:clean(c?.local),time:c?.time||0};
+  if(c)return {rev:c.rev??-1,base:clean(c.base),local:clean(c.local),time:c.time||0};
+  // Preserve offline changes, but read the server's buyer list before any write.
+  const old=read(oldCacheKey(id));
+  const snapshot={rev:-1,base:each(i=>legacyDay(old?.base?.[i])),local:each(i=>legacyDay(old?.local?.[i])),time:0};
+  if(old)put(cacheKey(id),snapshot);
+  return snapshot;
  }
  let cache=session?load(session.id):null;
  function current(){
@@ -719,26 +797,27 @@ const Cloud=(()=>{
   main.setAttribute('aria-label',session?'我的账号，'+text:'登录或注册');
   $('#accountStatus').textContent=text;$('#accountStatus').dataset.state=code;
   if($('#cloudSummary')){
-   $('#cloudSummary span').textContent=session?session.user+' · '+text:'游客清单只存本机。';
+   $('#cloudSummary span').textContent=session?session.user+' · '+text:'游客的收藏和代买清单只保存在本机。';
    $('#cloudSummary button').textContent=session?'账号管理':'登录 / 注册';
   }
   if(session&&cache){
    $('#accountUser').textContent=session.user;
-   for(const a of $('.dayTotals').children){
+   for(const a of $('.dayTotals').querySelectorAll('a')){
     const list=cache.local[a.dataset.day];
-    a.querySelector('span').textContent=Object.values(list.bag).reduce((n,x)=>n+x.q,0)+' 件'
+    a.textContent=a.dataset.scope==='buy'?'代买 '+Object.keys(list.buy).length+' 摊':'收藏 '+Object.keys(list.bag).length+' 项';
+    a.setAttribute('aria-label','D'+a.dataset.day+' '+a.textContent);
    }
   }
  }
  function showDay(force=false){
   if(!page)return;
-  const doc=session?cache.local[page]:guest()[page];
+  const doc=session?cache.local[page]:guestDay(page);
   if(!force&&same(last,doc))return;
   last=ListData.clean(doc);render(ListData.clean(last),force);
  }
  function persist(value){
   cache=value;
-  if(!put(cacheKey(session.id),value)){state('error','本机空间不足，请先复制清单。');return false}
+  if(!put(cacheKey(session.id),value)){state('error','本机空间不足，请先备份收藏和代买清单。');return false}
   return true;
  }
  function status(){
@@ -838,8 +917,9 @@ const Cloud=(()=>{
    const member=session&&session.expires>Date.now();
    $('#accountForm').reset();
    $('#accountName').value=session?.user||'';
-   $('#accountTitle').textContent=member?'我的三日清单':session?'请重新登录':'登录与注册';
+   $('#accountTitle').textContent=member?'我的收藏与代买清单':session?'请重新登录':'登录与注册';
    const g=guest();
+   $('#importGuest').checked=false;
    $('#guestCheck').hidden=!days.some(i=>ListData.hasData(g[i]));
    $('#addGuest').hidden=$('#guestCheck').hidden||!member;
    $('#guestCheck').hidden=$('#guestCheck').hidden||!!session;
@@ -851,7 +931,7 @@ const Cloud=(()=>{
  async function login(e){
    e.preventDefault();if(signing)return;
    const user=$('#accountName').value.normalize('NFKC').trim().toLowerCase(),password=$('#accountPassword').value;
-   const warn=$('#authError'),button=$('#accountSubmit'),action=register?'register':'login',take=$('#importGuest').checked;
+   const warn=$('#authError'),button=$('#accountSubmit'),action=register?'register':'login',take=!$('#guestCheck').hidden&&$('#importGuest').checked;
    if(!/^[\p{L}\p{N}_-]{2,24}$/u.test(user)){warn.textContent='用户名请用 2 至 24 个中文、字母、数字、短横线或下划线。';return}
    if(password.trim().length<6){warn.textContent='密码请至少填写 6 个字符。';return}
    if(!navigator.onLine){warn.textContent='当前离线，联网后再试。';return}
@@ -873,7 +953,7 @@ const Cloud=(()=>{
     cache=next;session=auth;
     panel.close();showDay(true);status();
     if(pending(cache))await sync();
-   }catch(e){warn.textContent=messages[e.message]||'暂时连不上清单服务，请稍后再试。本机清单仍然保留。'}
+   }catch(e){warn.textContent=messages[e.message]||'暂时连不上同步服务，请稍后再试。本机数据已保留。'}
    finally{signing=false;controls.forEach(x=>x.disabled=false);button.textContent=register?'注册并登录':'登录'}
  }
  async function logout(){
@@ -886,7 +966,10 @@ const Cloud=(()=>{
     const dirty=pending(current());
     if(dirty&&!confirm('还有未同步的修改。退出后会在这台设备保留副本，下次登录同一账号时再同步。仍要退出吗？'))return;
     clearTimeout(timer);localStorage.removeItem(sessKey);
-    if(!dirty)localStorage.removeItem(cacheKey(who.id));
+    if(!dirty){
+     localStorage.removeItem(cacheKey(who.id));
+     localStorage.removeItem(oldCacheKey(who.id));
+    }
     session=null;cache=null;tip.hidden=true;panel.close();showDay(true);status();
     request('logout',{token:who.token}).catch(()=>{});
    }finally{$('#accountLogout').disabled=false}
@@ -899,7 +982,12 @@ const Cloud=(()=>{
  function init(day=0,apply=()=>{}){
    page=day;render=apply;
    if(!enabled){main.hidden=true;if($('#cloudSummary'))$('#cloudSummary').hidden=true;return}
-   $('.dayTotals').innerHTML=days.map(i=>'<a data-day="'+i+'" href="'+(day?'../':'./')+'d'+i+'/#bag"><b>D'+i+'</b><span></span></a>').join('');
+   const totals=$('.dayTotals');
+   totals.innerHTML=days.map(i=>{
+    const path=(day?'../':'./')+'d'+i+'/#';
+    return '<b>D'+i+'</b>'+['bag','buy'].map(scope=>'<a data-day="'+i+'" data-scope="'+scope+'" href="'+path+scope+'"></a>').join('');
+   }).join('');
+   totals.onclick=e=>{if(e.target.closest('a'))panel.close()};
    main.hidden=false;main.onclick=()=>open();
    if($('#cloudSummary'))$('#cloudSummary button').onclick=()=>open();
    $('#accountClose').onclick=()=>panel.close();
@@ -912,7 +1000,7 @@ const Cloud=(()=>{
    $('#syncNow').onclick=async()=>{const b=$('#syncNow');b.disabled=true;try{await sync()}finally{b.disabled=false}};
    $('#addGuest').onclick=async()=>{
      if(!self())return;
-     if(!confirm('把本机游客的三日清单、备注、收藏和偏好合并到当前账号？同一商品不会重复添加，游客副本会保留。'))return;
+     if(!confirm('要把游客三天的收藏、代买清单和偏好合并到当前账号吗？如果某天已开启分享，拿到链接的人也能看到这次导入的当天代买摊位和代买备注。收藏仍然私密，本机保留游客副本。'))return;
      const c=current(),g=guest();
      c.local=each(i=>ListData.merge(null,g[i],c.local[i]));
      if(persist(c)){showDay();status();$('#addGuest').hidden=true;await sync()}
@@ -934,11 +1022,11 @@ const Cloud=(()=>{
    const who=session;
    if(!who||!self()||who.expires<=Date.now())throw Error('expired');
    if(action==='share'&&(!await sync()||session!==who||!self()||pending(current())))throw Error('unsynced');
-   const r=await request(action,{token:who.token,day});
+   const r=await request(action,{token:who.token,day,scope:'buy'});
    if(who!==session||!self())throw Error('expired');
    return r.access;
  }
- return {init,save,guestTip,share,view:(day,access,stamp)=>request('viewShare',{day,access,stamp}),active:()=>!!session,day:d=>{if(!session)return null;last=ListData.clean(cache.local[d]);return ListData.clean(last)}};
+ return {init,save,guestDay,guestTip,share,view:(day,access,stamp)=>request('viewShare',{day,access,stamp,scope:'buy'}),active:()=>!!session,day:d=>{if(!session)return null;last=ListData.clean(cache.local[d]);return ListData.clean(last)}};
 })();
 
 'use strict';
@@ -955,11 +1043,11 @@ const labels={only:'仅场贩',bonus:'特典与活动',limited:'限量或限购'
 const tag=k=>'<span class="tag '+k+'">'+labels[k]+'</span>', press=(b,v)=>b.setAttribute('aria-pressed',String(!!v));
 const web='https://int-webcatalog.circle.ms/', official='https://www.comiket.co.jp/info-a/C109/', atlasPdf=official+'C109Map_all_B4.pdf',
  corpSite='https://www2.comiket.co.jp/info-a/C109/C109kigyou/', general='https://www.comiket.co.jp/info-a/TAFO/C109TAFO/', genre=official+'C109CtlgNotes.pdf#page='+(d===3?39:38);
-const key='c109-v2-day'+d,legacyKey='cm109-guide-2026-ws.4';
+const key='c109-v3-day'+d,legacyKey='cm109-guide-2026-ws.4';
 let persistent=true;
 function get(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch{persistent=false;return {}}}
 function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{persistent=false}}
-const s=Cloud.day(d)||ListData.clean(get(key));
+const s=Cloud.day(d)||Cloud.guestDay(d);
 if(s.picked.includes('トリッカル'))s.picked=[...new Set(s.picked.map(n=>n==='トリッカル'?'嘟嘟脸恶作剧':n))];
 let savedMine=null,subTopic='',guidePage=0;
 let choice=new Set(s.picked), current='',activeZone='',focus=-1,showFav=false;
@@ -983,8 +1071,15 @@ syncLegacy(true);
 function update(){
  const next=savedMine===null?s:{...s,mine:savedMine};
  if(!Cloud.save(d,next)){put(key,next);syncLegacy(false)}
- $('#num').textContent=Object.values(s.bag).reduce((v,b)=>v+b.q,0);
-$('#storage').textContent=Cloud.active()?'清单、备注、收藏和兴趣会随账号同步。只有主动生成的代买链接会公开当天清单和备注。':persistent?'清单和偏好只保存在当前浏览器。给朋友转发清单请用复制或 TXT，网址与离线文件不含个人记录。':'浏览器未能保存，请在关闭前复制清单。'}
+ const saved=new Set(),custom=new Map(s.extra.map(x=>[x.key,x]));
+ for(const key of Object.keys(s.bag)){
+  const row=choices.get(key)||custom.get(key);
+  if(row)saved.add(locateStop(row.x).id)
+ }
+ $('#favCount').textContent=$('#num').textContent=saved.size;
+ $('#buyCount').textContent=$('#buyNum').textContent=Object.keys(s.buy).length;
+ $('#storage').textContent=Cloud.active()?'收藏和代买清单随账号同步。分享链接只显示当天的代买摊位、完成状态和代买备注。':persistent?'游客数据只保存在当前浏览器。登录后可同步到其他设备。':'浏览器未能保存，请在关闭前导出 TXT。'
+}
 function toast(t){const el=$('#toast');clearTimeout(window.timer);el.textContent=t;window.timer=setTimeout(()=>el.textContent='',2600)}
 function zone(h){return h.startsWith('西')?Number(h[1])>2?'wc':'west':h.startsWith('南')?Number(h[1])>2?'sc':'south':h.startsWith('东')?h[1]==='7'?'seven':'east':'start'}
 const zonenames={start:'总览',west:'西 1·2',south:'南 1·2',east:'东 1–3',seven:'东 7',wc:'西 3·4',sc:'南 3·4'};
@@ -1092,17 +1187,17 @@ function source(x){
  return link(x.post,x.broad?'展位公告':'原推')+extra;
 }
 const locate=x=>'<button data-locate="'+x.i+'">地图</button>';
-const addBtn=o=>'<button data-add="'+esc(o.key)+'" aria-pressed="'+!!s.bag[o.key]+'">'+(s.bag[o.key]?'已加入 ✓':'＋ 清单')+'</button>';
+const addBtn=o=>'<button data-add="'+esc(o.key)+'" aria-pressed="'+!!s.bag[o.key]+'">'+(s.bag[o.key]?'已收藏 ✓':'＋ 收藏')+'</button>';
 function card(x){
  const o=x.options[0], many=items[x.i].options.length>1;
  return '<article id="card-'+x.i+'"><div class="meta"><b>'+esc(x.booth)+'</b>'+tag(o.kind)+'<span>'+esc(x.ip)+'</span></div><div class="summary">'+
- '<div><h3>'+esc(many?o.name:x.name)+'</h3><small>'+esc(x.seller)+'</small><p>'+esc(x.note)+'</p></div></div><div class="meta">'+source(x)+(x.pics.length?'<button class="text" data-photo="'+x.i+'">看图 '+x.pics.length+'</button>':'')+(x.original?'<a href="../field.html#item-'+x.original+'">原手册 ↗</a>':'')+'</div><div class="row"><span class="money">'+yen(o.price)+'</span><button aria-label="收藏摊位" data-fav="'+x.i+'" aria-pressed="'+chosen(x)+'">'+(chosen(x)?'★':'☆')+'</button>'+locate(x)+(many?'<button class="main" data-detail="'+x.i+'">选款 · '+x.options.length+'</button>':addBtn(o))+'</div></article>';
+ '<div><h3>'+esc(many?o.name:x.name)+'</h3><small>'+esc(x.seller)+'</small><p>'+esc(x.note)+'</p></div></div><div class="meta">'+source(x)+(x.pics.length?'<button class="text" data-photo="'+x.i+'">看图 '+x.pics.length+'</button>':'')+(x.original?'<a href="../field.html#item-'+x.original+'">原手册 ↗</a>':'')+'</div><div class="row"><span class="money">'+yen(o.price)+'</span><button aria-label="给精选商品加星标" title="在精选商品中标星" data-fav="'+x.i+'" aria-pressed="'+chosen(x)+'">'+(chosen(x)?'★':'☆')+'</button>'+locate(x)+(many?'<button class="main" data-detail="'+x.i+'">选款 · '+x.options.length+'</button>':addBtn(o))+'</div></article>';
 }
 function results(p=0){
  guidePage=Number.isInteger(p)?p:0;
  const hits=filtered(),n=hits.reduce((a,x)=>a+x.options.length,0);
  press($('#exclusive'),kind.value==='only');$('#exclusive').textContent=kind.value==='only'?'取消场限':'仅场贩';
- $('#count').textContent=(showFav?'收藏 · ':'')+new Set(hits.map(x=>x.booth)).size+' 个摊位 · '+n+' 个选项';
+ $('#count').textContent=(showFav?'已标星 · ':'')+new Set(hits.map(x=>x.booth)).size+' 个摊位 · '+n+' 个选项';
  $('#results').innerHTML=hits.slice(guidePage*8,guidePage*8+8).map(card).join('')+pager(hits.length,8,guidePage,'guidepage')||'<div class="panel"><h3>当前筛选下没有精选商品</h3><p>精选商品只列有具体商品资料的摊位。地图可查更多社团和品书。</p><div class="tools"><a href="#map">看摊位地图</a><a href="#info">查分区</a>'+link(web,'官方目录')+'<button data-custom>补充摊位</button></div></div>';
 }
 function reset(){subTopic=query.value=area.value=kind.value='';showFav=false;prefUI();results()}
@@ -1149,7 +1244,7 @@ const canPreview=x=>x.hasPhoto&&!x.note.absent&&!x.note.noPreview;
 function resetMap(){mapBag=menuOnly=withPrice=withPost=missing=compact=tiles=false;chosenHall=channel='';member.value='';find.value='';activeRow=null}
 function visit(x){
  add(x.key);
- all('[data-visit]').filter(b=>Number(b.dataset.visit)===x.i).forEach(b=>{press(b,s.bag[x.key]);b.textContent=b.classList.contains('saveSmall')?(s.bag[x.key]?'✓':'＋'):(s.bag[x.key]?'已加到清单 ✓':'＋ 记下摊位')});
+ all('[data-visit]').filter(b=>Number(b.dataset.visit)===x.i).forEach(b=>{press(b,s.bag[x.key]);b.textContent=b.classList.contains('saveSmall')?(s.bag[x.key]?'✓':'＋'):(s.bag[x.key]?'已收藏 ✓':'＋ 收藏摊位')});
  if(mapBag)atlas(chosenHall)
 }
 // Keep the current picture as the only image element in the dialog.
@@ -1272,7 +1367,7 @@ function photoCard(x,frames,trip){
  const face=src?'<button class="thumb'+(trip?' tripPhoto decoded':'')+'" '+(trip?'data-frames="'+idx+'"':'data-circle="'+x.i+'"')+' aria-label="查看'+esc(x.booth+' '+x.seller+' '+imgTitle)+'"><img alt="'+esc(x.seller+' · '+imgTitle)+'" referrerpolicy="no-referrer" decoding="async" '+(trip?'loading="lazy" src':'data-thumb')+'="'+esc(src)+'"><span class="fail" hidden>图片加载失败<br>点开查看来源</span>'+
  '<span class="imgType">'+esc(imgTitle)+'</span>'+(frames.length>1?'<span class="imgCount">1 / '+frames.length+'</span>':'')+'</button>':trip.fallback;
  const badge=trip?'<div class="stamp tripCode">'+trip.location+'<span class="sequence">'+(idx+1)+'</span></div>':
- '<div class="stamp"><button data-focusrow="'+x.i+'" aria-label="地图定位 '+esc(x.booth)+'">'+esc(x.booth)+'</button><button class="saveSmall" data-visit="'+x.i+'" aria-label="清单 '+esc(x.seller)+'" aria-pressed="'+!!s.bag[x.key]+'">'+(s.bag[x.key]?'✓':'＋')+'</button></div>';
+ '<div class="stamp"><button data-focusrow="'+x.i+'" aria-label="地图定位 '+esc(x.booth)+'">'+esc(x.booth)+'</button><button class="saveSmall" data-visit="'+x.i+'" aria-label="收藏 '+esc(x.seller)+'" aria-pressed="'+!!s.bag[x.key]+'">'+(s.bag[x.key]?'✓':'＋')+'</button></div>';
  const title=trip?trip.title:'<button class="photoName" data-circle="'+x.i+'">'+esc(x.seller)+'</button>';
  const sourceLink=m.url||x.links?.[0]?.[0]||x.note.notices?.[0]||x.note.topicSources?.[0];
  const price=trip?trip.price:priceLabel(x);
@@ -1375,7 +1470,7 @@ function circleDetail(x){
  (x.note.orderPlan?'<p class="related">'+tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</p>':'')+
  (frames.length?galleryMarkup():'')+(gamePick(x)?'<p class="panel gameInfo"><b>'+esc(pickTopic(x))+'</b><br>'+esc(gamePick(x)[0])+' '+priceLabel(x)+'</p>':'')+salesNote(x)+
  (x.note.talents?.length?'<p class="hint">相关成员　'+esc(x.note.talents.join(' · '))+'　'+link('https://holonavi.synx.one/c109/','HoloNavi')+'</p>':'')+
- '<div class="tools profileTools"><button data-visit="'+x.i+'" aria-pressed="'+!!s.bag[x.key]+'">'+(s.bag[x.key]?'已加到清单 ✓':'＋ 记下摊位')+'</button><button data-focusrow="'+x.i+'">地图定位</button>'+(x.id?link(catalogURL(x),'官方目录'):'')+(x.handle?link('https://x.com/'+x.handle,'作者 X'):'')+creatorLinks(x)+'</div>'+
+ '<div class="tools profileTools"><button data-visit="'+x.i+'" aria-pressed="'+!!s.bag[x.key]+'">'+(s.bag[x.key]?'已收藏 ✓':'＋ 收藏摊位')+'</button><button data-focusrow="'+x.i+'">地图定位</button>'+(x.id?link(catalogURL(x),'官方目录'):'')+(x.handle?link('https://x.com/'+x.handle,'作者 X'):'')+creatorLinks(x)+'</div>'+
  (links?'<div class="tools sourceLinks">'+links+'</div>':'')+
  x.guides.map(j=>{const t=items[j];return '<div class="panel">'+[...new Set(t.options.map(o=>o.kind))].map(tag).join(' ')+' <b>'+esc(t.name)+'</b><div class="tools"><button class="main" data-detail="'+j+'">看价格与款式</button>'+source(t)+'</div></div>'}).join('')+
  moreInfo(x)+
@@ -1675,18 +1770,22 @@ function companyDetail(no){
  }
  const n=G.plans.findIndex(rows=>rows.some(r=>r[0]===no));
  const pdf=n<0?corpSite:corpSite+'C109_Kigyou_Booth_Pamphlet.pdf#page='+(n?12:10);
- show('#'+no+' '+companies[no],'<div class="tools">'+link(pdf,'官方展位图')+'<button data-custom="'+no+'">记到清单</button></div>'+
+ show('#'+no+' '+companies[no],'<div class="tools">'+link(pdf,'官方展位图')+'<button data-custom="'+no+'">收藏摊位</button></div>'+
  x.map(t=>'<div class="panel"><strong>'+esc(t.booth+' · '+t.name)+'</strong><div class="tools">'+locate(t)+'<button data-detail="'+t.i+'">查看商品</button></div></div>').join('')+
  (firm?'<div class="panel stock"><h3>'+esc(firm.name)+'</h3><div class="tools">'+firm.links.map((u,i)=>link(u,u.includes('x.com/')?'原推':'展商资料 '+(i+1))).join('')+'</div>'+(firm.items.length?'<small>参考价格 · 以展商现场公告为准</small>':'')+firm.items.map(([n,p])=>'<div class="priceRow"><span>'+esc(n)+'</span><b>'+esc(p)+'</b></div>').join('')+'</div>':x.length?'':'<p>这个展位只收录了编号。请在官方图册查展位位置和出展内容。</p>'));
 }
 
 function add(k){
- if(s.bag[k]){delete s.bag[k];s.extra=s.extra.filter(x=>x.key!==k)}
+ if(s.bag[k]){
+  const row=choices.get(k)||s.extra.find(x=>x.key===k);
+  if(row&&s.buy['stop-'+locateStop(row.x).id])toast('已取消收藏，该摊位仍在代买清单中');
+  delete s.bag[k];s.extra=s.extra.filter(x=>x.key!==k)
+ }
  else s.bag[k]={q:1,done:false,comment:''};
  update();
  if(s.bag[k]&&persistent)Cloud.guestTip();
  else if(!Object.keys(s.bag).length)$('#signupTip').hidden=true;
- all('[data-add]').filter(b=>b.dataset.add===k).forEach(b=>{press(b,!!s.bag[k]);b.textContent=s.bag[k]?'已加入 ✓':'＋ 清单'});
+ all('[data-add]').filter(b=>b.dataset.add===k).forEach(b=>{press(b,!!s.bag[k]);b.textContent=s.bag[k]?'已收藏 ✓':'＋ 收藏'});
  if(current==='bag')bag();
 }
 // Group choices from the directory, guide, corporate tables and custom entries at the same stop.
@@ -1705,7 +1804,22 @@ function locateStop(x){
  if(r)return {code:r.booth,id:r.booth,h:r.h,r,area:zone(r.h),x:r.x,y:r.y};
  return {code:x.booth,id:x.booth,h:x.h}
 }
+// Resolve public catalog information from the booth code alone. Never look up a buyer's
+// route by private choices. Custom booths have no merchandise metadata.
+function buyerStops(data){
+ return Object.entries(data.buy).map(([key,b])=>{
+  const id=key.slice(5);
+  const p=locateStop({booth:id,h:norm(id).match(/^[东西南]\d/)?.[0]||'企业'});
+  const seller=p.r?.seller||p.firm?.name||b.seller||'自填摊位';
+  const guides=p.r?[]:items.filter(x=>locateStop(x).id===p.id);
+  const frames=p.r?(canPreview(p.r)?circleFrames(p.r):[]):p.firm?.frames?.map(f=>({...f,alt:seller}))||guides.flatMap(x=>guideFrames(x));
+  const sales=p.r?.sales||saleTypes([...(p.firm?.items||[]).map(v=>v[3]),...guides.flatMap(x=>x.options.map(o=>o.kind))]);
+  return {...p,key,seller,done:b.done,frames,sales,rows:[],absent:!!p.r?.note.absent,rarity:scarcityRank(sales)}
+ })
+}
+const scarcityRank=sales=>Math.min(...sales.map(k=>['only','limited','bonus','check','shop'].indexOf(k)));
 function itinerary(data){
+ if(boothMode())return buyerStops(data);
  const custom=new Map(data.extra.map(i=>[i.key,i])),groups=new Map();
  for(const k of Object.keys(data.bag)){
   const row=choices.get(k)||custom.get(k);
@@ -1725,8 +1839,7 @@ function itinerary(data){
   g.absent=!!g.r?.note.absent;
   const chosen=g.rows.filter(r=>r.o.key!==g.r?.key).map(r=>r.o.kind).filter(Boolean);
   g.sales=saleTypes([...(g.r?.sales||[]),...chosen.filter(k=>k!=='check')]);
-  const scarcity=['only','limited','bonus','check','shop'];
-  g.rarity=Math.min(...g.sales.map(k=>scarcity.indexOf(k)));
+  g.rarity=scarcityRank(g.sales);
  }
  return stops
 }
@@ -1734,13 +1847,16 @@ function newTrip(){return {stops:[],priority:'distance',area:'',origin:null,plan
 let personal=newTrip(),guestTrip=newTrip(),sharedList=null,activeShare='',lastStamp='',shareTimer,checking=null,shareSeq=0;
 const isPublic=()=>current==='shared';
 const stateTrip=()=>isPublic()?guestTrip:personal;
-const tripData=()=>isPublic()?sharedList:s;
-function resetTrip(){personal=newTrip();$('#tripMap').replaceChildren();if($('#shareSettings'))close()}
+const buying=()=>current==='bag'&&location.hash==='#buy';
+const boothMode=()=>buying()||isPublic();
+const tripData=()=>isPublic()?sharedList:buying()?{buy:s.buy,note:s.buyNote,order:s.buyOrder}:s;
+let wasBuying=false,shareEnabled=null,statusRequest=0;
+function resetTrip(){personal=newTrip();shareEnabled=null;statusRequest++;$('#tripMap').replaceChildren();if($('#shareSettings'))close()}
 const tripMap=()=>$(isPublic()?'#guestMap':'#tripMap'),tripCards=()=>$(isPublic()?'#guestCards':'#purchases');
 function sortTrip(stops,order,state){
  const halls=order==='east'?['东1','东2','东3','东7','西1','西2','南1','南2','西3','西4','南3','南4']:['西2','西1','南1','南2','西3','西4','南3','南4','东1','东2','东3','东7'];
  const pos=h=>halls.includes(h)?halls.indexOf(h):99;
- if(order!=='manual')stops.sort((a,b)=>pos(a.h)-pos(b.h)||Math.min(...a.rows.map(i=>rank(i.o.kind)))-Math.min(...b.rows.map(i=>rank(i.o.kind)))||a.code.localeCompare(b.code,'ja'));
+ if(order!=='manual')stops.sort((a,b)=>pos(a.h)-pos(b.h)||(boothMode()?0:Math.min(...a.rows.map(i=>rank(i.o.kind)))-Math.min(...b.rows.map(i=>rank(i.o.kind))))||a.code.localeCompare(b.code,'ja'));
  const tier=t=>state.priority==='rare'?t.rarity:0;
  const byPriority=(a,b)=>Number(a.absent||a.done)-Number(b.absent||b.done)||tier(a)-tier(b);
  if(!state.plan||!state.origin)return state.priority==='rare'?stops.sort(byPriority):stops;
@@ -1769,46 +1885,62 @@ function sortTrip(stops,order,state){
  }
  return sorted.concat(stops.filter(t=>t.absent||t.done))
 }
-function entries(){return personal.stops.flatMap(t=>t.rows)}
+const plainVisit=(o,b)=>o.name==='到摊查看'&&o.price==null&&b.q===1;
 function summary(data,stops,el){
- let n=0,sum=0,unpriced=0,finished=0;
- const lines=['C109 · D'+d+'  12 月 '+(28+d)+' 日'];
+ if(boothMode()){
+  const done=stops.filter(t=>t.done).length,n=stops.length;
+  el.innerHTML='<div class="tripMetrics"><b>'+n+' 个摊位</b><span>已完成 '+done+' / '+n+'</span></div><div class="tripBar"><i style="width:'+(n?100*done/n:0)+'%"></i></div>';
+  const lines=stops.map((t,i)=>(i+1)+'. '+t.code+'　'+t.seller+(t.done?'（已完成）':t.absent?'（已公告缺席）':''));
+  return ['C109 · D'+d+' 代买清单　'+n+' 个摊位',...lines,'',data.note].join('\n').trim()
+ }
+ let n=0,sum=0,unpriced=0;
+ const lines=['C109 · D'+d+' 我的收藏（私人备份）  12 月 '+(28+d)+' 日'];
  for(const [i,t] of stops.entries()){
   lines.push('',(i+1)+'. '+t.code+' '+t.seller+(t.absent?'（已公告缺席）':'　'+t.sales.filter(k=>k!=='check'||t.sales.length===1).map(k=>shortSale[k]).join('、')));
   for(const {x,o} of t.rows){
    const b=data.bag[o.key];
+   if(plainVisit(o,b)){
+    lines.push((b.done?'已逛':'待逛')+(b.comment?' · '+b.comment:''));continue
+   }
    n+=b.q;if(o.price==null)unpriced+=b.q;else sum+=b.q*o.price;
-   if(b.done)finished+=b.q;
    lines.push((b.done?'☑ ':'□ ')+o.name+' ×'+b.q+' · '+yen(o.price)+(b.comment?' · '+b.comment:''));
    if(o.post||x.url)lines.push(o.post||x.url);
   }
  }
- const text=n+' 件 · 已知合计 '+(sum?yen(sum):'¥0');
+ const text=n?n+' 件商品'+(sum?' · 已知合计 '+yen(sum):''):'';
+ const completed=stops.filter(t=>t.done).length;
  const unknown=Object.keys(data.bag).length-stops.reduce((n,t)=>n+t.rows.length,0);
- el.innerHTML='<div class="tripMetrics"><b>'+stops.length+' 摊</b><span>'+text+'</span></div><div class="tripStatus">已完成 '+finished+' 件'+(unpriced?' · '+unpriced+' 件待问价':'')+(unknown?' · '+unknown+' 项未能匹配，请联系清单主人核对':'')+'</div><div class="tripBar"><i style="width:'+(n?finished/n*100:0)+'%"></i></div>';
+ el.innerHTML='<div class="tripMetrics"><b>'+stops.length+' 个摊位</b><span>已逛 '+completed+' / '+stops.length+'</span></div>'+((n||unknown)?'<div class="tripStatus">'+[text,unpriced?unpriced+' 件待问价':'',unknown?unknown+' 项未能匹配，请核对收藏':''].filter(Boolean).join(' · ')+'</div>':'')+'<div class="tripBar"><i style="width:'+(stops.length?completed/stops.length*100:0)+'%"></i></div>';
  return [...lines,'',text+(unpriced?' · '+unpriced+' 件待问价':''),data.note].join('\n').trim()
 }
 function total(){
- $('#out').value=summary(s,personal.stops,$('#summary'));update();
+ $('#out').value=summary(tripData(),personal.stops,$('#summary'));update();
 }
 const routeSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h8a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h8"/></svg>';
-function purchaseRow({x,o},data,readOnly){
+function purchaseRow({x,o},data){
  const b=data.bag[o.key],k=esc(o.key),amount=yen(o.price);
+ if(plainVisit(o,b))return '<div class="lineItem"><div class="visitActions"><label><input type="checkbox" data-done="'+k+'" '+(b.done?'checked':'')+'>已逛</label><button data-remove="'+k+'" aria-label="取消收藏 '+esc(x.booth)+'">取消收藏</button></div><input type="search" aria-label="私人备注" placeholder="私人备注" data-comment="'+k+'" value="'+esc(b.comment)+'"></div>';
  const flag=o.kind&&o.kind!=='check'&&o.name!=='到摊查看'?'<span class="sale '+o.kind+'">'+shortSale[o.kind]+'</span> ':'';
  const source=link(o.post||x.url,'来源');
- if(readOnly)return '<div class="lineItem"><strong class="'+(b.done?'done':'')+'">'+(b.done?'已完成 · ':'')+flag+esc(o.name)+' × '+b.q+'</strong><div class="qtyLine"><b>'+amount+'</b>'+source+'</div>'+(b.comment?'<p class="buyNote">'+esc(b.comment)+'</p>':'')+'</div>';
  return '<div class="lineItem"><label class="'+(b.done?'done':'')+'"><input type="checkbox" data-done="'+k+'" '+(b.done?'checked':'')+'> '+flag+esc(o.name)+'</label><div class="qtyLine"><b>'+amount+'</b><span>×</span><input type="number" inputmode="numeric" aria-label="数量" min="1" max="99" data-qty="'+k+'" value="'+b.q+'">'+source+'<button class="dropItem" data-remove="'+k+'">移除</button></div><input type="search" aria-label="款式和备选" placeholder="备注款式或备选" data-comment="'+k+'" value="'+esc(b.comment)+'"></div>';
 }
 function tripCard(t,i){
- const article=t.r||{note:{},mention:[],tags:t.firm?.ip?[t.firm.ip]:t.rows[0].x.tags||[],booth:t.code,seller:t.seller,links:[]};
+ const article=t.r||{note:{},mention:[],tags:t.firm?.ip?[t.firm.ip]:t.rows[0]?.x.tags||[],booth:t.code,seller:t.seller,links:[]};
  const fallback='<div class="thumb noFrames"><strong>'+esc(t.code)+'</strong><span>'+(t.absent?'已公告缺席':'暂无预览图')+'</span></div>';
  const mini=t.area?'<button class="miniPlan" data-spot="'+i+'" aria-label="在清单地图定位 '+esc(t.code)+'"><canvas width="500" height="326" aria-hidden="true"></canvas><span>地图定位</span></button>':'<div class="unmapped">暂无坐标'+(t.no?link(corpSite,'企业展位图'):' · 请核对摊号')+'</div>';
  const action=t.r&&!isPublic()?'data-focusrow="'+t.r.i+'"':t.area?'data-spot="'+i+'"':'disabled';
  const location='<button '+action+' aria-label="地图定位 '+esc(t.code)+'">'+esc(t.code)+'</button>';
  const url=t.r?.id?urlRoot+'d'+d+'/#booth-'+t.r.id:t.firm?.frames?urlRoot+'d'+d+'/#company-'+t.no:'';
  const title=t.firm?.frames&&!isPublic()?'<button class="photoName" data-no="'+t.no+'">'+esc(t.seller)+' · 官方品书</button>':url?'<a class="photoName" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(t.seller)+'</a>':'<b class="photoName">'+esc(t.seller)+'</b>';
- const price=article.from>0?yen(article.from)+' 起':'';
- const body=mini+t.rows.map(row=>purchaseRow(row,tripData(),isPublic())).join('');
+ const price=!boothMode()&&article.from>0?yen(article.from)+' 起':'';
+ let body=mini;
+ if(buying()){
+  const k=esc(t.key);
+  body+='<div class="visitActions"><label><input type="checkbox" data-done="'+k+'" '+(t.done?'checked':'')+'>已完成</label><button data-remove="'+k+'" aria-label="从代买清单移除 '+esc(t.code)+'">移除</button></div>';
+ }else if(!isPublic()){
+  const k='stop-'+t.id;
+  body='<button class="sendBuy" data-transfer="'+esc(k)+'" aria-pressed="'+!!s.buy[k]+'">'+(s.buy[k]?'✓ 已加入代买':'＋ 加入代买')+'</button>'+mini+t.rows.map(row=>purchaseRow(row,s)).join('');
+ }
  return photoCard({...article,sales:t.sales},t.frames,{num:i,done:t.done,location,title,price,body,fallback})
 }
 function priorityBar(st){
@@ -1835,18 +1967,60 @@ function renderTrip(){
   $('#guestNote').hidden=!data.note;$('#guestNote').textContent=data.note;
  }else total();
  const cards=tripCards();
- cards.innerHTML=state.stops.map(tripCard).join('')||(isPublic()?'<p class="panel">对方当天的清单目前为空。</p>':'<div class="tripEmpty"><h3>清单还是空的</h3><p>在画廊点「＋」记下摊位，也可以在品书下单独选商品。</p><a href="#gallery">逛画廊</a>　<a href="#map">从地图找摊位</a></div>');
+ const empty=isPublic()?'<p class="panel">对方当天还没有选代买摊位。</p>':buying()?'<div class="tripEmpty"><h3>还没选代买摊位</h3><p>在「我的收藏」里点「加入代买」，选好后再分享。</p><a href="#bag">从收藏挑选 →</a></div>':'<div class="tripEmpty"><h3>还没有收藏</h3><p>在画廊点「＋」收藏摊位，再从这里挑选需要代买的摊位。</p><a href="#gallery">逛画廊</a>　<a href="#map">从地图找摊位</a></div>';
+ cards.innerHTML=state.stops.map(tripCard).join('')||empty;
  cards.querySelectorAll('img').forEach(img=>{img.onerror=()=>{img.hidden=true;img.nextElementSibling.hidden=false}});
  drawRoutePanel();
  watchMinis();
 }
+function sendToBuyer(key,button){
+ if(current!=='bag'||buying())return;
+ const t=personal.stops.find(x=>'stop-'+x.id===key);
+ if(!t)return;
+ if(s.buy[key]){location.hash='buy';return}
+ s.buy[key]={seller:t.seller,done:false};
+ update();press(button,true);button.textContent='✓ 已加入代买';
+ toast(t.code+' 已加入代买清单')
+}
+function removeVisit(key){
+ if(!buying()||!s.buy[key])return;
+ delete s.buy[key];bag();toast('已从代买清单移除，收藏不变')
+}
+function shareCaption(){
+ if(!buying())return;
+ const has=!!Object.keys(s.buy).length;
+ $('#manageLink').hidden=offline||location.protocol==='file:'||(!has&&(!Cloud.active()||shareEnabled===false));
+ $('#manageLink').textContent=shareEnabled?'管理分享':has?'分享给代买':'查看分享状态';
+ $('#bagHelp').textContent=shareEnabled?'分享中 · 增减摊位、勾选完成或修改代买备注后，原链接会同步更新。':'只分享选中的摊位、完成状态和代买备注。旧版链接已停用。';
+}
 function bag(){
- $('#order').value=s.order;$('#note').value=s.note;$('#manageLink').hidden=offline||location.protocol==='file:';
+ const mode=buying();
+ if(mode!==wasBuying){shareEnabled=null;statusRequest++;personal=newTrip();wasBuying=mode;$('#exportPreview').open=false}
+ const data=tripData();
+ $('#order').value=data.order;$('#note').value=data.note;
+ $('#noteLabel').textContent=mode?'给代买的备注（分享时可见）':'收藏备注（仅自己可见）';
+ $('#note').placeholder=mode?'可选，例如优先去西馆':'可选，记录自己想看的内容';
+ for(const a of all('.listTabs a')){
+  if(a.hash===(mode?'#buy':'#bag'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
+ }
+ $('#chooseMore').hidden=$('#copy').hidden=$('#exportPreview').hidden=!mode;
+ $('#custom').hidden=mode;$('#saved').hidden=mode||!s.fav.length;
+ $('#txt').textContent=mode?'保存代买 TXT':'备份私人收藏 TXT';
+ if(mode){
+  shareCaption();
+  if(Cloud.active()&&!offline&&location.protocol!=='file:'&&(shareEnabled===null||!Object.keys(s.buy).length)){
+   const seq=++statusRequest;
+   Cloud.share('shareStatus',d).then(access=>{if(seq===statusRequest){shareEnabled=!!access;shareCaption()}}).catch(()=>{})
+  }
+ }else{
+  $('#manageLink').hidden=true;
+  $('#bagHelp').textContent='旧清单已保留在这里。点「加入代买」选中整个摊位，商品明细和收藏备注仅自己可见。'
+ }
  renderTrip()
 }
-$('#order').onchange=e=>{s.order=e.target.value;personal={...newTrip(),priority:personal.priority};bag()};
+$('#order').onchange=e=>{s[buying()?'buyOrder':'order']=e.target.value;personal={...newTrip(),priority:personal.priority};bag()};
 function markStop(el){
- let i=Number(el.closest('article').id.slice(5)),t=personal.stops[i];t.done=t.rows.every(r=>s.bag[r.o.key].done);
+ let i=Number(el.closest('article').id.slice(5)),t=personal.stops[i];t.done=buying()?s.buy[t.key].done:t.rows.every(r=>s.bag[r.o.key].done);
  el.closest('article').querySelector('.tripDone').textContent=t.done?'已完成':'';
  drawRoutePanel()
 }
@@ -2021,18 +2195,21 @@ document.addEventListener('click',e=>{
 });
 // The secret link stays in the fragment. Never replace the viewer's own bag with a shared list.
 $('#manageLink').onclick=async()=>{
+ if(!buying())return;
  if(!Cloud.active()){
-   show('分享给代买','<div class="shareIntro"><h2>登录后生成同步链接</h2><p>注册或登录时，勾选「合并本机三天的清单和偏好」可带上这份游客清单。也可直接复制清单文字。</p><button class="main" id="loginShare">登录 / 注册</button></div>');
+   show('分享给代买','<div class="shareIntro"><h2>登录后生成同步链接</h2><p>注册或登录时，勾选「合并本机三天的收藏和代买清单」可保留本机选择。也可以直接复制代买清单文字。</p><button class="main" id="loginShare">登录 / 注册</button></div>');
    $('#loginShare').onclick=()=>{close();$('#accountOpen').click()};return
  }
- show('D'+d+' · 分享给代买','<div class="shareIntro" id="shareSettings"><h2>分享当天清单</h2><p>拿到链接的人都能查看当天的摊位、商品、数量、完成状态和备注。你在账号中添加或移除商品后，同一链接会自动更新。</p><p>对方可以自己选起点、排顺序，不能修改你的清单。备注里请勿填写私人信息。</p><div class="shareResult" aria-live="polite"></div></div>');
+ show('D'+d+' · 分享给代买','<div class="shareIntro" id="shareSettings"><h2>分享当天的代买清单</h2><p>拿到链接的人都能查看选中的摊位、完成状态和代买备注。收藏的商品和私人备注不会分享。</p><p>同一链接会随你的修改更新。对方可以选起点、排顺序，不能修改你的清单。</p><div class="shareResult" aria-live="polite"></div></div>');
  const root=$('#shareSettings .shareResult');
  async function requestLink(action){
   root.textContent=action==='share'?'正在同步清单…':'正在读取分享状态…';
   try{
    const access=await Cloud.share(action,d);
    if(!root.isConnected)return;
+   statusRequest++;shareEnabled=!!access;shareCaption();
    if(!access){
+    if(!Object.keys(s.buy).length){root.textContent='当前没有分享。请先从收藏中挑选代买摊位。';return}
     root.innerHTML=(action==='unshare'?'<p>原链接已停用。</p>':'')+'<button class="main" id="createShare">生成只读链接</button>';
     $('#createShare').onclick=()=>requestLink('share');return
    }
@@ -2091,16 +2268,16 @@ window.addEventListener('pageshow',e=>{if(e.persisted)refreshShared()});
 $('#purchases').oninput=e=>{
  const a=e.target.dataset,v=e.target.value;
  if(a.qty)s.bag[a.qty].q=Math.max(1,Math.min(99,Math.floor(+v||1)));
- if(a.done){s.bag[a.done].done=e.target.checked;e.target.parentElement.classList.toggle('done',e.target.checked)}
- if(a.comment)s.bag[a.comment].comment=v;total();if(a.done)markStop(e.target)
+ if(a.done){(buying()?s.buy:s.bag)[a.done].done=e.target.checked;e.target.parentElement.classList.toggle('done',e.target.checked)}
+ if(a.comment)s.bag[a.comment].comment=v;if(a.done)markStop(e.target);total()
 };
 $('#purchases').onchange=e=>{if(e.target.dataset.qty)e.target.value=s.bag[e.target.dataset.qty].q};
-$('#note').oninput=e=>{s.note=e.target.value;total()};
+$('#note').oninput=e=>{s[buying()?'buyNote':'note']=e.target.value;total()};
 $('#saved').onclick=()=>{subTopic='';s.mine=false;query.value=kind.value=area.value='';showFav=true;location.hash='list'};
 function custom(no=''){
- show('补充当天的摊位','<form><label>摊号<input required id="address" maxlength="48" placeholder="例如 西2 け20ab" value="'+(no?'企业 #'+esc(no):'')+'"></label><label>社团或展商<input id="shop" maxlength="60" value="'+esc(companies[no])+'"></label><label>想买的商品<input id="product" required maxlength="100"></label><label>单价（日元，可留空）<input id="price" type="number" min="0" max="99999999"></label><button type="submit" class="main">加入清单</button></form>');
+ show('补充当天的摊位','<form><label>摊号<input required id="address" maxlength="48" placeholder="例如 西2 け20ab" value="'+(no?'企业 #'+esc(no):'')+'"></label><label>社团或展商<input id="shop" maxlength="60" value="'+esc(companies[no])+'"></label><label>商品名（选填，仅自己可见）<input id="product" maxlength="100"></label><label>单价（日元，可留空）<input id="price" type="number" min="0" max="99999999"></label><button type="submit" class="main">加入收藏</button></form>');
  $('#body form').onsubmit=e=>{
-  e.preventDefault();let booth=$('#address').value.trim(),name=$('#product').value.trim(),v=$('#price').value;if(!name||!booth)return;
+  e.preventDefault();let booth=$('#address').value.trim(),name=$('#product').value.trim()||'到摊查看',v=$('#price').value;if(!booth)return;
   const k='mine-'+Date.now(),h=norm(booth).match(/^[东西南]\d/)?.[0]||'其他';
   s.extra.push({key:k,x:{booth,h,seller:$('#shop').value.trim()},o:{name,key:k,price:v===''?null:Number(v),kind:'check'}});
   add(k);close();location.hash='bag'
@@ -2110,8 +2287,8 @@ $('#custom').onclick=()=>custom();
 function saveFile(blob,file){
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
 }
-$('#txt').onclick=()=>saveFile(new Blob(['\uFEFF'+$('#out').value],{type:'text/plain;charset=utf-8'}),'C109-D'+d+'-list.txt');
-$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#out').value);toast('清单已复制')}catch{$('#out').parentElement.open=true;$('#out').select();toast('已选中文字，可长按复制')}};
+$('#txt').onclick=()=>saveFile(new Blob(['\uFEFF'+$('#out').value],{type:'text/plain;charset=utf-8'}),'C109-D'+d+(buying()?'-buy.txt':'-favorites.txt'));
+$('#copy').onclick=async()=>{if(!buying())return;try{await navigator.clipboard.writeText($('#out').value);toast('清单已复制')}catch{$('#out').parentElement.open=true;$('#out').select();toast('已选中文字，可长按复制')}};
 
 function info(){
  const end=d===3?'16:00':'17:00';
@@ -2150,6 +2327,7 @@ function prefUI(){
 function nav(top=true){
  close();stopPictures();disposeCanvas();
  let [page,z,id]=location.hash.slice(1).split('-');
+ if(page==='buy')page='bag';
  const boothLink=page==='booth'&&/^\d+$/.test(z)&&index.find(x=>x.id&&String(x.id)===z);
  if(boothLink){
   resetMap();if(savedMine===null)savedMine=s.mine;s.mine=false;subTopic='';
@@ -2166,10 +2344,11 @@ function nav(top=true){
  const shareMatch=location.hash.match(/^#share-([0-9a-f]{64})$/);
  if(!shareMatch)leaveShared();
  current=shareMatch?'shared':['gallery','directory'].includes(page)?'map':['list','map','company','bag','info'].includes(page)?page:'pick';
+ all('.days a').forEach(a=>a.hash=current==='bag'?(buying()?'#buy':'#bag'):'');
  $('#viewSwitch').hidden=current!=='map';
  if(current==='map'){tiles=page==='gallery';compact=tiles||page==='directory';chosenHall=halls.find(k=>hallCode(k)===z)||(['sc','wc','start'].includes(z)?z:'')}
  $('#pick').hidden=current!=='pick';$('#views').hidden=current==='pick';
- all('#views>section').forEach(e=>e.hidden=e.id!==current);all('.dock a').forEach(a=>a.classList.toggle('on',a.hash==='#'+current));
+ all('#views>section').forEach(e=>e.hidden=e.id!==current);all('.dock a').forEach(a=>a.classList.toggle('on',a.hash===(buying()?'#buy':'#'+current)));
  if(current==='pick'){choice=new Set(s.picked);$('#ipquery').value='';picks()}
  else {
   prefUI();
@@ -2197,7 +2376,8 @@ document.addEventListener('click',e=>{
  if('photo'in a)photo(items[+a.photo]);
  if('fav'in a){const id=favID(items[+a.fav]);s.fav=s.fav.includes(id)?s.fav.filter(t=>t!==id):[...s.fav,id];update();results(guidePage)}
  if('add'in a)add(a.add);
- if('remove'in a)add(a.remove);
+ if('transfer'in a)sendToBuyer(a.transfer,b);
+ if('remove'in a){if(buying())removeVisit(a.remove);else add(a.remove)}
  if('custom'in a)custom(a.custom);
  if('no'in a)companyDetail(a.no);
  if('firmmap'in a&&G.firms[a.firmmap]?.frames){close();const target='#map-sc-firm'+a.firmmap;if(location.hash===target)nav();else location.hash=target}
@@ -2213,7 +2393,7 @@ document.addEventListener('click',e=>{
  if('focusrow'in a)focusRow(+a.focusrow);
 });
 window.addEventListener('hashchange',()=>nav());
-window.addEventListener('pageshow',e=>{if(e.persisted&&!Cloud.active()){Object.assign(s,ListData.clean(get(key)));syncLegacy(true);update();nav(false)}});
+window.addEventListener('pageshow',e=>{if(e.persisted&&!Cloud.active()){Object.assign(s,Cloud.guestDay(d));syncLegacy(true);update();nav(false)}});
 const download=$('#download');
 if(offline){
  download.textContent='打开在线版';download.onclick=()=>location.href=urlRoot+'d'+d+'/';
