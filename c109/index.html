@@ -811,7 +811,15 @@ const Cloud=(()=>{
    setInterval(()=>{if(self()&&!document.hidden&&navigator.onLine&&!pending(current())&&Date.now()-cache.time>90000)sync()},45000);
    status();if(session)sync();
  }
- return {init,save,guestTip,active:()=>!!session,day:d=>{if(!session)return null;last=ListData.clean(cache.local[d]);return ListData.clean(last)}};
+ async function share(action,day){
+   const who=session;
+   if(!who||!self()||who.expires<=Date.now())throw Error('expired');
+   if(action==='share'&&(!await sync()||session!==who||!self()||pending(current())))throw Error('unsynced');
+   const r=await request(action,{token:who.token,day});
+   if(who!==session||!self())throw Error('expired');
+   return r.access;
+ }
+ return {init,save,guestTip,share,view:(day,access,stamp)=>request('viewShare',{day,access,stamp}),active:()=>!!session,day:d=>{if(!session)return null;last=ListData.clean(cache.local[d]);return ListData.clean(last)}};
 })();
 
 Cloud.init();</script></body></html>

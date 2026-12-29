@@ -386,6 +386,100 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
 #leaveExpired{width:100%;margin-top:10px}
 #cloudSummary span{overflow-wrap:anywhere}
 #accountDialog button:not(:disabled){cursor:pointer}
+.tripTitle,.tripMapTitle,.tripSeller,.tripCode,.tripMetrics,.qtyLine,.shareInfo,.tripAddress,.routeBtns{display:flex;align-items:center;gap:10px}
+.tripTitle,.tripSeller,.tripMetrics,.shareInfo{justify-content:space-between}
+.tripTitle{margin:12px 0}.tripTitle h2{margin:0;letter-spacing:-.04em;font-size:clamp(1.45rem,4vw,2rem)}
+.tripTitle>span{background:#d9efe9;color:#105148;padding:6px 12px;border-radius:24px;font-size:.9rem;font-weight:750}
+#summary,#guestSummary{margin:14px 0 10px;background:var(--ink);color:#fff;border-radius:18px;padding:18px 22px;box-shadow:none}
+.tripMetrics{flex-wrap:wrap;font-size:1rem;font-weight:650}.tripMetrics b{font-size:1.55rem;color:white;line-height:1.15}.tripStatus{margin:5px 0 10px;font-size:.9rem;color:#d6e3ff}
+.tripBar{background:#42547c;overflow:hidden;height:5px;border-radius:4px}.tripBar i{display:block;height:100%;background:#68e5c2}
+.tripActions{margin:12px 0 18px;display:flex;gap:6px;flex-wrap:wrap}
+.tripActions #order,.tripMapTitle select{width:auto;max-width:100%;margin:0;font-size:.9rem;min-width:0;background:white;line-height:1.4;padding:9px 12px;border:1px solid #ced9ef;border-radius:11px;color:var(--ink)}
+.tripGrid{display:grid;grid-template-columns:minmax(300px, .87fr) minmax(0,1.14fr);gap:18px;align-items:start;margin:16px 0 24px}
+.tripGrid:has(>[hidden]){display:block}
+#tripMap,#guestMap{min-width:0;position:sticky;top:78px;scroll-margin-top:95px}
+.tripMapBox,.tripCard,.tripEmpty{background:white;border:1px solid #d1ddef;border-radius:18px;overflow:hidden;box-shadow:0 4px 14px #193c7910}
+.tripMapBox{padding:14px}.tripEmpty{text-align:center;padding:32px 12px}.tripEmpty a{font-weight:700}
+.tripMapTitle svg{width:23px;color:var(--blue);flex-shrink:0}.tripMapTitle select{margin-left:auto;max-width:62%}.tripMapTitle b{white-space:nowrap}
+.tripCanvas{margin:10px 0 0;background:#f2f7ff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tripCanvas canvas{display:block;width:100%;height:clamp(218px,34vh,370px);touch-action:none;cursor:crosshair}
+.tripCanvas>div{display:flex;background:#fff;border-top:1px solid #d9e2f5}.tripCanvas button{flex:1;min-height:37px;padding:4px;border:none;border-radius:0;background:transparent;font-size:1rem}.tripCanvas button+button{border-left:1px solid var(--line)}
+.waypoints{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:9px 0}.waypoints button{font-size:.89rem;white-space:nowrap;padding:6px 10px;min-height:34px;border-radius:10px}.waypoints span{color:var(--muted);font-size:.87rem}
+.tripOrigin{font-weight:700;font-size:.94rem;margin:4px 0 8px;overflow-wrap:anywhere}
+.tripAddress{gap:6px;margin:0 0 8px}.tripAddress input{width:0;flex:1;min-width:0;font-size:1rem;padding:9px}.tripAddress button,.routeBtns button{font-size:.93rem;padding:8px 10px;min-height:42px}.routeBtns button{flex:1}
+.tripHint,.shareInfo{font-size:.9rem;color:var(--muted);line-height:1.55}.tripHint{margin:9px 0 0}.tripHint button{padding:0;min-height:auto;color:var(--blue)}
+.tripCards{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}.tripCard{scroll-margin-top:90px;align-self:start}
+.tripCode{background:#e5eeff;padding:12px 16px;color:#152753;overflow-wrap:anywhere}.tripCode span{display:grid;place-items:center;min-width:30px;height:30px;background:#194cc7;border-radius:50%;color:white;font-size:.94rem;font-weight:800;padding:0 4px}
+.tripCode strong{font-size:1.48rem;line-height:1.35;letter-spacing:.02em}.tripCode small{font-size:.88rem;color:#176354;white-space:nowrap;margin-left:auto}
+.tripSeller{padding:12px 16px;line-height:1.35;overflow-wrap:anywhere}.tripSeller b{font-size:1.04rem}.tripSeller a,.tripSeller button{font-size:.9rem;white-space:nowrap}
+.tripPics{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px 12px}
+.tripPics>button,.noFrames{min-width:0;position:relative;padding:0;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line);background:#f1f5fd;border-radius:12px;height:clamp(154px,19vw,247px)}
+.tripPics .tripPhoto{background:#e8edf7}
+.tripPics img,.tripPics canvas{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain}
+.tripPics span{position:absolute;max-width:calc(100% - 12px);text-overflow:ellipsis;overflow:hidden;white-space:nowrap;left:6px;bottom:6px;font-size:.8rem;font-weight:600;color:#fff;background:#10254be8;padding:4px 8px;border-radius:7px}
+.noFrames{text-align:center;align-content:center;gap:6px;color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}.noFrames strong{font-size:1rem}
+.lineItem{border-top:1px solid #dce5f4;padding:12px 16px;overflow-wrap:anywhere}.lineItem label,.lineItem strong{display:block;font-size:1rem;line-height:1.45;margin:0;font-weight:700}.lineItem .done{text-decoration:line-through;color:var(--muted)}
+.lineItem input[type=checkbox]{width:20px;height:20px;vertical-align:middle;margin:0 6px 2px 0}.lineItem [data-comment]{font-size:1rem;min-width:0;width:100%;padding:8px 10px}
+.qtyLine{margin:9px 0;gap:8px;flex-wrap:wrap}.qtyLine b{font-size:1.02rem;color:var(--blue)}.qtyLine a,.qtyLine button{font-size:.9rem}.qtyLine .dropItem{margin-left:auto;color:#9a4233;background:#fff;border:0;padding:6px}.qtyLine input[data-qty]{font-size:1rem;padding:6px;width:64px;text-align:center}
+.buyNote{padding:10px 12px;background:#fff4d3;border-radius:10px;color:#654309;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
+.shareIntro{padding:4px 0 16px}.shareIntro p{line-height:1.65}.shareResult{display:grid;gap:12px}.shareResult input{width:100%;font-size:1rem}
+#endShare{color:#9d3525;margin-left:auto}.readingTrip .dock,.readingTrip .days,.readingTrip #accountOpen,.readingTrip #download,.readingTrip #signupTip{display:none!important}
+.flashStop{animation:flashStop 2s ease-out}@keyframes flashStop{0%,25%{box-shadow:0 0 0 3px #3369f0}}
+@media(min-width:1150px){.tripGrid{grid-template-columns:minmax(335px, .63fr) minmax(0,1.37fr)}.tripCards{grid-template-columns:repeat(2,minmax(0,1fr))}.tripPics>button,.noFrames{height:175px}}
+@media(max-width:800px){.tripGrid{grid-template-columns:1fr;gap:14px}#tripMap,#guestMap{position:static}.tripCanvas canvas{height:clamp(192px,54vw,310px)}.tripPics>button,.noFrames{height:clamp(148px,43vw,238px)}.tripTitle h2{font-size:1.43rem}.tripMapBox{padding:12px}#summary,#guestSummary{padding:15px}.tripActions button,.tripActions #order{padding:8px;font-size:.875rem}.tripActions{gap:4px}.tripMapTitle{gap:6px}.tripMapTitle select{max-width:60%;padding:8px 5px}.tripPics{padding:0 11px 11px}.tripCode,.tripSeller,.lineItem{padding:10px 12px}.tripCode strong{font-size:1.35rem}}
+
+.tripSeller{flex-wrap:wrap;gap:8px}.tripSeller b{flex:1;min-width:105px}.tripSeller [data-focusrow]{padding:5px 8px;min-height:35px}.tripSeller a{font-weight:650}
+
+.tripFold{display:flex;align-items:center;gap:9px;width:100%;border:1px solid #b9ccf2;border-radius:14px;background:#fff;padding:14px 12px;text-align:left;color:var(--ink);box-shadow:var(--shadow)}
+.tripFold svg{width:23px;min-width:23px;color:var(--blue)}.tripFold b{font-size:1rem}.tripFold span{margin-left:auto;font-size:.875rem;color:var(--blue);white-space:nowrap}
+.tripMapTitle .foldMap{background:none;padding:0;min-height:35px;white-space:nowrap;border:none;font-size:.95rem;color:var(--blue)}
+.tripGrid .tripAddress input::placeholder{font-size:.9rem}
+@media(max-width:355px){.tripMapTitle svg{display:none}.tripActions #order,.tripActions button{font-size:.82rem;padding:6px}.tripFold b{font-size:.9rem}}
+
+/* The gallery and the shopping list share the image, caption and sale labels. */
+.priorityBar{display:flex;align-items:center;gap:10px;margin:12px 0;flex-wrap:wrap}
+.priorityBar [role=group]{display:flex;gap:4px;background:#e0eaff;border-radius:14px;padding:4px}
+.priorityBar button{font-size:.96rem;min-height:40px;padding:8px 18px;border:none;border-radius:10px;background:none;color:var(--ink);font-weight:700}
+.priorityBar button[aria-pressed=true]{background:var(--blue);color:white;box-shadow:0 2px 4px #13367828}
+.priorityBar p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.5}
+.tripCards{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px}
+.photoCard.tripCard{min-width:0;padding:0 12px 12px}
+.tripCard .thumb{width:calc(100% + 24px);margin:0 -12px 6px}
+.tripCard .thumb.noFrames{display:flex;flex-direction:column;justify-content:center;gap:8px;aspect-ratio:3/4;height:auto;border-radius:0;align-items:center;background:repeating-linear-gradient(135deg,#f1f5fe,#f1f5fe 12px,#eaf1fd 12px,#eaf1fd 24px)}
+.tripCard .tripCode{padding:0;gap:5px;background:none;min-height:33px}
+.tripCard .stamp button:first-child{font-size:1.12rem;line-height:1.2;overflow-wrap:anywhere}
+.tripCard .tripCode .sequence{font-size:.9rem;flex-shrink:0;min-width:25px;height:25px;border-radius:50px}
+.tripCard .photoName{display:block;text-decoration:none;overflow-wrap:anywhere;font-size:1rem;color:var(--ink);font-weight:750;line-height:1.4;padding:4px 0;white-space:normal}
+.tripCard .photoTags{margin:3px 0 4px;gap:4px}
+.tripCard .photoTags span,.tripCard .photoTags span:not(.sale),.tripCard .lineItem .sale{font-size:.82rem;line-height:1.45;padding:2px 5px}
+.tripCard .photoSource{padding:6px 0 4px;gap:4px;flex-wrap:wrap;font-size:.85rem}.tripCard .photoSource:empty{display:none}
+.tripCard .tripDone{color:#00684e;font-weight:750;font-size:.83rem}.tripCard .tripDone:empty{display:none}
+.tripCard .miniPlan{position:relative;width:100%;border:1px solid var(--line);background:var(--paper);height:clamp(100px,11vw,146px);overflow:hidden;border-radius:10px;margin:5px 0 10px}
+.miniPlan canvas{position:absolute;inset:0;width:100%;height:100%}
+.miniPlan span{position:absolute;left:5px;bottom:5px;background:#132753de;color:white;padding:3px 6px;font-size:.78rem;border-radius:6px;font-weight:650}
+.tripCard .unmapped{margin:6px 0 10px;font-size:.87rem;color:var(--muted)}
+.tripCard .lineItem{padding:10px 0 2px;line-height:1.4}
+.tripCard .lineItem label,.tripCard .lineItem strong{font-size:.95rem;line-height:1.45}
+.tripCard .lineItem [data-comment]{width:100%;min-width:0;font-size:1rem;height:40px}
+.tripCard .lineItem .qtyLine{gap:6px;margin:7px 0}.tripCard .qtyLine b{font-size:.94rem}.tripCard .qtyLine input[data-qty]{width:50px;min-width:0}
+.tripCard .qtyLine .dropItem{color:#9a4233;min-height:32px;padding:3px 0 3px 5px;text-align:right;margin-left:auto}
+@media(min-width:801px) and (max-width:1040px){.tripGrid{grid-template-columns:minmax(286px,.75fr) minmax(0,1.25fr)}}
+@media(max-width:800px){
+ .priorityBar{gap:6px}.priorityBar [role=group]{width:100%}.priorityBar button{flex:1;padding:7px}
+ .priorityBar p{font-size:.85rem}.tripCards{gap:9px}
+ .photoCard.tripCard{padding:0 8px 10px}.tripCard .thumb{width:calc(100% + 16px);margin:0 -8px 5px}
+ .tripCard .stamp button:first-child{font-size:1rem}
+ .tripCard .photoName{font-size:.93rem}.tripCard .photoTags span,.tripCard .photoTags span:not(.sale),.tripCard .lineItem .sale{font-size:.76rem}
+ .tripCard .tripCode .sequence{font-size:.8rem;min-width:22px;height:22px}
+ .tripCard .lineItem label,.tripCard .lineItem strong{font-size:.89rem}
+ .tripCard .qtyLine{font-size:.88rem}.tripCard .photoSource{font-size:.8rem}
+ .tripCard .lineItem .qtyLine{gap:5px}
+ .tripCard .qtyLine input[data-qty]{width:42px;padding:5px 2px;text-align:center}
+ .tripCard .lineItem [data-comment]::placeholder{font-size:.8rem}
+ .tripCard .qtyLine a,.tripCard .qtyLine button{font-size:.85rem}
+ .tripCard .thumb .imgType{max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .tripCard .thumb .imgCount{bottom:auto;top:5px}
+}
 </style></head>
 <body id="top" class="d3">
 <header><div class="wrap bar"><a href="../" class="word"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#162851" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"><path d="M3 9l11-4 12 4 11-4v26l-11 4-12-4-11 4z" fill="#fffef9" /><path d="M14 5v26l12 4V9Z" fill="#9dcfff" /><path d="M20 26c-2-4-9-9-9-15a9 9 0 0118 0c0 6-7 11-9 15Z" fill="#ff6449" /><circle cx="20" cy="11" r="3" fill="#fffef9" /></svg> C109 <i>D3</i></a><span>12 / 31</span><a href="#bag" id="saveLink">我的清单</a><button id="download">下载离线版</button><button id="accountOpen" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg><span>登录</span></button></div></header>
@@ -444,10 +538,10 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
   </div>
 </template>
 <section id="company" hidden><h2>企业摊号索引</h2><p id="companyTip"></p><input id="cq" type="search" placeholder="输入企业名称、作品或编号" aria-label="搜索企业"><div id="companyList"></div></section>
-<section id="bag" hidden><h2>清单与逛展顺序</h2><div id="cloudSummary"><span>游客清单仅保存在当前浏览器。</span><button type="button">登录 / 注册</button></div><div id="summary"></div>
-<div class="tools"><select id="order" aria-label="起点"><option value="west">西南出发</option><option value="east">东馆出发</option><option value="manual">按加入顺序</option></select><button id="custom">＋ 补充摊位</button><button id="saved">收藏的摊位</button></div>
-<p class="hint">按馆区归组，馆内优先列出仅场贩。请按票面选择起点，实际动线听从现场引导。</p>
-<div id="purchases"></div><label>缺货备选或给同行者的备注<textarea id="note" rows="2"></textarea></label>
+<section id="shared" hidden></section>
+<section id="bag" hidden><div class="tripTitle"><h2>我的清单</h2><button class="main" id="manageLink">分享给代买</button></div><div id="cloudSummary"><span>游客清单仅保存在当前浏览器。</span><button type="button">登录 / 注册</button></div><div id="summary"></div>
+<div class="tools tripActions"><select id="order" aria-label="清单排序"><option value="west">西南出发</option><option value="east">东馆出发</option><option value="manual">按加入顺序</option></select><button id="custom">＋ 补充摊位</button><button id="saved">收藏的摊位</button></div>
+<div id="bagSort" class="priorityBar"></div><div class="tripGrid"><div id="tripMap"></div><div id="purchases" class="tripCards"></div></div><label>缺货备选或给同行者的备注<textarea id="note" rows="2"></textarea></label>
 <details><summary>查看转发文本</summary><textarea rows="8" id="out" aria-label="清单预览" readonly></textarea></details><div class="tools"><button class="main" id="copy">复制清单</button><button id="txt">保存 TXT</button></div><p id="storage"></p>
 </section>
 <section id="info" hidden><h2>当日分区与入场</h2><div id="explain"></div></section>
@@ -836,7 +930,15 @@ const Cloud=(()=>{
    setInterval(()=>{if(self()&&!document.hidden&&navigator.onLine&&!pending(current())&&Date.now()-cache.time>90000)sync()},45000);
    status();if(session)sync();
  }
- return {init,save,guestTip,active:()=>!!session,day:d=>{if(!session)return null;last=ListData.clean(cache.local[d]);return ListData.clean(last)}};
+ async function share(action,day){
+   const who=session;
+   if(!who||!self()||who.expires<=Date.now())throw Error('expired');
+   if(action==='share'&&(!await sync()||session!==who||!self()||pending(current())))throw Error('unsynced');
+   const r=await request(action,{token:who.token,day});
+   if(who!==session||!self())throw Error('expired');
+   return r.access;
+ }
+ return {init,save,guestTip,share,view:(day,access,stamp)=>request('viewShare',{day,access,stamp}),active:()=>!!session,day:d=>{if(!session)return null;last=ListData.clean(cache.local[d]);return ListData.clean(last)}};
 })();
 
 'use strict';
@@ -882,7 +984,7 @@ function update(){
  const next=savedMine===null?s:{...s,mine:savedMine};
  if(!Cloud.save(d,next)){put(key,next);syncLegacy(false)}
  $('#num').textContent=Object.values(s.bag).reduce((v,b)=>v+b.q,0);
-$('#storage').textContent=Cloud.active()?'清单、备注、收藏和兴趣会随账号同步。分享网址和下载离线版都不会带上个人记录。':persistent?'清单和偏好只保存在当前浏览器。给朋友转发清单请用复制或 TXT，网址与离线文件不含个人记录。':'浏览器未能保存，请在关闭前复制清单。'}
+$('#storage').textContent=Cloud.active()?'清单、备注、收藏和兴趣会随账号同步。只有主动生成的代买链接会公开当天清单和备注。':persistent?'清单和偏好只保存在当前浏览器。给朋友转发清单请用复制或 TXT，网址与离线文件不含个人记录。':'浏览器未能保存，请在关闭前复制清单。'}
 function toast(t){const el=$('#toast');clearTimeout(window.timer);el.textContent=t;window.timer=setTimeout(()=>el.textContent='',2600)}
 function zone(h){return h.startsWith('西')?Number(h[1])>2?'wc':'west':h.startsWith('南')?Number(h[1])>2?'sc':'south':h.startsWith('东')?h[1]==='7'?'seven':'east':'start'}
 const zonenames={start:'总览',west:'西 1·2',south:'南 1·2',east:'东 1–3',seven:'东 7',wc:'西 3·4',sc:'南 3·4'};
@@ -1116,7 +1218,7 @@ function circleFrames(x){
  const menus=x.links.flatMap(([url,...pics])=>pics.map(src=>({url,src,alt:x.seller,title:x.note.imageLabels?.[src]})));
  const local=x.guides.flatMap(j=>guideFrames(items[j]));
  if(x.note.ad)for(const [url,...pics] of [x.note.ad,...x.note.otherAds||[]]){for(const src of pics)menus.push({url,src,title:x.note.imageLabels?.[src]||'商品公告',alt:x.seller})}
- for(const [name,,url,src] of x.note.web||[])menus.push({url,src,alt:name,title:'网店商品图',label:'BOOTH'});
+ for(const [name,,url,src] of x.note.web||[])if(src)menus.push({url,src,alt:name,title:'网店商品图',label:'BOOTH'});
  const primary=offline?local:menus,extra=offline?menus:local;
  const ordered=[...primary,...extra.filter(m=>!primary.some(v=>v.url===m.url))];
  const focus=gameFocus();
@@ -1156,24 +1258,28 @@ function moreInfo(x){
  (shops?'<div class="panel stock"><h3>网店商品</h3><small>网店价格和库存可能与会场不同。</small>'+shops+'</div>':'')+
  (hints.length||books.length?'<div class="panel stock"><h3>社团目录线索</h3><small>可能含旧刊，不能据此确认当天有售。</small>'+(hints.length?'<p>预计品类 · '+esc(hints.join('、'))+'</p>':'')+books.map(n=>'<p>'+esc(n)+'</p>').join('')+'</div>':'')
 }
-function cardPreview(x){
- const frames=circleFrames(x),m=frames[0];
-
- const genre=list[x.g].name;
+function cardPreview(x){return photoCard(x,circleFrames(x))}
+function photoCard(x,frames,trip){
+ const m=frames[0]||{},idx=trip?.num,privateGallery=trip&&isPublic();
+ const genre=list[x.g]?.name;
  const subject=x.tags.find(t=>t!==genre&&!['偶像大师','VTuber','其他 V','个人势'].includes(t))||x.tags[0];
- const music=(gameFocus()==='J-POP')&&x.tags.find(t=>['ヨルシカ','サカナクション','Mrs. GREEN APPLE','Eve','LiSA','JAM Project','水樹奈々','田村ゆかり','堀江由衣','栗林みな実','THE ALFEE','平沢進','筋肉少女帯','モーニング娘。'].includes(t));
- const tag=member.value||music||x.tags.find(t=>t===subTopic&&t!==genre)||x.tags.find(t=>s.mine&&s.picked.includes(t)&&t!==genre)||subject;
- const who=x.mention.find(c=>c===subTopic)||x.mention[0]||x.note.people?.[0];
- const hint=gamePick(x)?.[0]||(!gameFocus()&&x.note.boothNote?x.note.items?.[0]?.[0]:'');
+ const music=!privateGallery&&gameFocus()==='J-POP'&&x.tags.find(t=>['ヨルシカ','サカナクション','Mrs. GREEN APPLE','Eve','LiSA','JAM Project','水樹奈々','田村ゆかり','堀江由衣','栗林みな実','THE ALFEE','平沢進','筋肉少女帯','モーニング娘。'].includes(t));
+ const tag=(!trip&&member.value)||music||(!privateGallery&&(x.tags.find(t=>t===subTopic&&t!==genre)||x.tags.find(t=>s.mine&&s.picked.includes(t)&&t!==genre)))||subject;
+ const who=(!privateGallery&&x.mention.find(c=>c===subTopic))||x.mention[0]||x.note.people?.[0];
+ const hint=trip?'':gamePick(x)?.[0]||(!gameFocus()&&x.note.boothNote?x.note.items?.[0]?.[0]:'');
  const imgTitle=m.title||(m.local?'精选商品':'品书');
- const src=m.src.startsWith('https://pbs.twimg.com/media/')?m.src.split('?')[0]+'?name=small':m.src;
- return '<article class="photoCard"><button class="thumb" data-circle="'+x.i+'" aria-label="查看'+esc(x.booth+' '+x.seller+' '+imgTitle)+'"><img alt="'+esc(x.seller+' · '+imgTitle)+'" referrerpolicy="no-referrer" decoding="async" data-thumb="'+esc(src)+'"><span class="fail" hidden>图片加载失败<br>点开查看来源</span>'+
- '<span class="imgType">'+esc(imgTitle)+'</span>'+(frames.length>1?'<span class="imgCount">1 / '+frames.length+'</span>':'')+'</button>'+
- '<div class="stamp"><button data-focusrow="'+x.i+'" aria-label="地图定位 '+esc(x.booth)+'">'+esc(x.booth)+'</button><button class="saveSmall" data-visit="'+x.i+'" aria-label="清单 '+esc(x.seller)+'" aria-pressed="'+!!s.bag[x.key]+'">'+(s.bag[x.key]?'✓':'＋')+'</button></div>'+
- '<button class="photoName" data-circle="'+x.i+'">'+esc(x.seller)+'</button>'+
+ const src=m.src?.startsWith('https://pbs.twimg.com/media/')?m.src.split('?')[0]+'?name=small':m.src;
+ const face=src?'<button class="thumb'+(trip?' tripPhoto decoded':'')+'" '+(trip?'data-frames="'+idx+'"':'data-circle="'+x.i+'"')+' aria-label="查看'+esc(x.booth+' '+x.seller+' '+imgTitle)+'"><img alt="'+esc(x.seller+' · '+imgTitle)+'" referrerpolicy="no-referrer" decoding="async" '+(trip?'loading="lazy" src':'data-thumb')+'="'+esc(src)+'"><span class="fail" hidden>图片加载失败<br>点开查看来源</span>'+
+ '<span class="imgType">'+esc(imgTitle)+'</span>'+(frames.length>1?'<span class="imgCount">1 / '+frames.length+'</span>':'')+'</button>':trip.fallback;
+ const badge=trip?'<div class="stamp tripCode">'+trip.location+'<span class="sequence">'+(idx+1)+'</span></div>':
+ '<div class="stamp"><button data-focusrow="'+x.i+'" aria-label="地图定位 '+esc(x.booth)+'">'+esc(x.booth)+'</button><button class="saveSmall" data-visit="'+x.i+'" aria-label="清单 '+esc(x.seller)+'" aria-pressed="'+!!s.bag[x.key]+'">'+(s.bag[x.key]?'✓':'＋')+'</button></div>';
+ const title=trip?trip.title:'<button class="photoName" data-circle="'+x.i+'">'+esc(x.seller)+'</button>';
+ const sourceLink=m.url||x.links?.[0]?.[0]||x.note.notices?.[0]||x.note.topicSources?.[0];
+ const price=trip?trip.price:priceLabel(x);
+ return '<article '+(trip?'id="stop-'+idx+'" class="photoCard tripCard"':'class="photoCard"')+'>'+face+badge+title+
  (hint?'<span class="gameHint">'+esc(hint)+'</span>':'')+
- '<div class="photoTags">'+markers(x)+'<span>'+esc(tag)+'</span>'+(who&&who!==tag?'<span class="castTag">'+esc(who)+'</span>':'')+'</div>'+
- '<div class="photoSource">'+link(m.url,m.label||sourceName(m.url||''))+(priceLabel(x)?'<b>'+priceLabel(x)+'</b>':'')+'</div></article>'
+ '<div class="photoTags">'+markers(x)+(tag?'<span>'+esc(tag)+'</span>':'')+(who&&who!==tag?'<span class="castTag">'+esc(who)+'</span>':'')+(trip?'<small class="tripDone">'+(trip.done?'已完成':'')+'</small>':'')+'</div>'+
+ '<div class="photoSource">'+link(sourceLink,m.label||sourceName(sourceLink||''))+(price?'<b>'+price+'</b>':'')+'</div>'+(trip?.body||'')+'</article>'
 }
 function loadPreviews(grid){
  const load=img=>{
@@ -1251,7 +1357,7 @@ function renderBooths(rows,photos,pages){
  }
 }
 function salesNote(x){
- if(x.note.absent)return '<div class="saleInfo">'+markers(x)+link(x.note.absent,'缺席公告')+' '+link(x.note.replacement,'查看 D2 摊位')+'</div>';
+ if(x.note.absent)return '<div class="saleInfo">'+markers(x)+link(x.note.absent,'缺席公告')+' '+link(x.note.replacement,x.note.replacement?.includes('/d3/')?'查看 D3 摊位':'查看 D2 摊位')+'</div>';
  const plan=x.note.orderPlan,shown=relatedPeople(x);
  return '<div class="saleInfo">'+markers(x)+(plan?'':'<small>同一摊位的不同商品可能有不同的销售方式。</small>')+'</div>'+
  (plan?'<div class="panel orderPlan"><p>'+esc(plan.info)+'</p><div class="tools">'+link(plan.post,'通贩预告')+link(plan.reprint,'再版说明')+link(plan.bookPage,'作者作品页')+'</div></div>':'')+
@@ -1583,39 +1689,410 @@ function add(k){
  all('[data-add]').filter(b=>b.dataset.add===k).forEach(b=>{press(b,!!s.bag[k]);b.textContent=s.bag[k]?'已加入 ✓':'＋ 清单'});
  if(current==='bag')bag();
 }
-function entries(){
- const order=s.order==='west'?['西2','西1','南1','南2','西3','西4','南3','南4','东1','东2','东3','东7']:['东1','东2','东3','东7','西1','西2','南1','南2','西3','西4','南3','南4'];
- const rows=Object.keys(s.bag).map(k=>choices.get(k)||s.extra.find(e=>e.key===k)).filter(Boolean);
- const reg=x=>order.includes(x.h)?order.indexOf(x.h):99;
- if(s.order!=='manual')rows.sort((a,b)=>reg(a.x)-reg(b.x)||rank(a.o.kind)-rank(b.o.kind)||a.x.booth.localeCompare(b.x.booth,'ja'));
- return rows;
+// Group choices from the directory, guide, corporate tables and custom entries at the same stop.
+const tripZones=['west','wc','south','sc','east','seven'];
+const mapNames={west:'西 1·2',wc:'西 3·4 企业',south:'南 1·2',sc:'南 3·4 企业',east:'东 1·2·3',seven:'东 7'};
+const boothLookup=new Map(index.map(x=>[norm(x.booth),x]));
+const companyLookup=new Map(G.plans.flatMap((group,i)=>group.map(([no,x,y,w])=>[String(no),{area:i?'sc':'wc',x:x+w/2,y:y+14,h:(i?'南':'西')+(y<(i?185:134)?'4':'3')}])));
+const dims=area=>area==='wc'?[540,341]:area==='sc'?[540,385]:[2048,1447];
+function locateStop(x){
+ const no=x.firm||x.booth.normalize('NFKC').match(/#\s*(\d+)/)?.[1];
+ if(no){
+  const p=companyLookup.get(no);
+  return {...p,no,code:(p?.h||G.firms[no]?.hall||x.h)+' #'+no,firm:G.firms[no],id:'#'+no};
+ }
+ const r=index[x.circle]||boothLookup.get(norm(x.booth));
+ if(r)return {code:r.booth,id:r.booth,h:r.h,r,area:zone(r.h),x:r.x,y:r.y};
+ return {code:x.booth,id:x.booth,h:x.h}
 }
-function total(){
- let n=0,sum=0,unpriced=0,finished=0,route=new Set(),lines=['C109 · D'+d+'  12 月 '+(28+d)+' 日'];
- for(const {x,o} of entries()){
-   const b=s.bag[o.key];route.add(x.h);
+function itinerary(data){
+ const custom=new Map(data.extra.map(i=>[i.key,i])),groups=new Map();
+ for(const k of Object.keys(data.bag)){
+  const row=choices.get(k)||custom.get(k);
+  if(!row)continue;
+  const {x,o}=row,p=locateStop(x);
+  if(!groups.has(p.id))groups.set(p.id,{...p,seller:p.r?.seller||p.firm?.name||x.seller||'自填摊位',rows:[],frames:[]});
+  const stop=groups.get(p.id);
+  stop.rows.push(row);
+  if(x.i!=null&&!stop.r?.adult&&!stop.r?.note.noPreview)stop.frames.push(...guideFrames(x));
+ }
+ const stops=[...groups.values()];
+ for(const g of stops){
+  if(g.r&&canPreview(g.r))g.frames.push(...circleFrames(g.r));
+  if(g.firm?.frames)g.frames.push(...g.firm.frames.map(f=>({...f,alt:g.seller})));
+  g.frames=[...new Map(g.frames.map(f=>[f.src.split('?')[0],f])).values()];
+  g.done=g.rows.every(({o})=>data.bag[o.key].done);
+  g.absent=!!g.r?.note.absent;
+  const chosen=g.rows.filter(r=>r.o.key!==g.r?.key).map(r=>r.o.kind).filter(Boolean);
+  g.sales=saleTypes([...(g.r?.sales||[]),...chosen.filter(k=>k!=='check')]);
+  const scarcity=['only','limited','bonus','check','shop'];
+  g.rarity=Math.min(...g.sales.map(k=>scarcity.indexOf(k)));
+ }
+ return stops
+}
+function newTrip(){return {stops:[],priority:'distance',area:'',origin:null,plan:false,picking:false,zoom:1,center:null,highlight:'',expanded:!matchMedia('(max-width:800px)').matches}}
+let personal=newTrip(),guestTrip=newTrip(),sharedList=null,activeShare='',lastStamp='',shareTimer,checking=null,shareSeq=0;
+const isPublic=()=>current==='shared';
+const stateTrip=()=>isPublic()?guestTrip:personal;
+const tripData=()=>isPublic()?sharedList:s;
+function resetTrip(){personal=newTrip();$('#tripMap').replaceChildren();if($('#shareSettings'))close()}
+const tripMap=()=>$(isPublic()?'#guestMap':'#tripMap'),tripCards=()=>$(isPublic()?'#guestCards':'#purchases');
+function sortTrip(stops,order,state){
+ const halls=order==='east'?['东1','东2','东3','东7','西1','西2','南1','南2','西3','西4','南3','南4']:['西2','西1','南1','南2','西3','西4','南3','南4','东1','东2','东3','东7'];
+ const pos=h=>halls.includes(h)?halls.indexOf(h):99;
+ if(order!=='manual')stops.sort((a,b)=>pos(a.h)-pos(b.h)||Math.min(...a.rows.map(i=>rank(i.o.kind)))-Math.min(...b.rows.map(i=>rank(i.o.kind)))||a.code.localeCompare(b.code,'ja'));
+ const tier=t=>state.priority==='rare'?t.rarity:0;
+ const byPriority=(a,b)=>Number(a.absent||a.done)-Number(b.absent||b.done)||tier(a)-tier(b);
+ if(!state.plan||!state.origin)return state.priority==='rare'?stops.sort(byPriority):stops;
+ const orders={
+  west:['west','wc','south','sc','east','seven'],wc:['wc','west','south','sc','east','seven'],
+  south:['south','sc','west','wc','east','seven'],sc:['sc','south','west','wc','east','seven'],
+  east:['east','seven','west','wc','south','sc'],seven:['seven','east','west','wc','south','sc']
+ };
+ const left=stops.filter(t=>!t.absent&&!t.done),sorted=[];
+ let pt=state.origin;
+ for(const level of [...new Set(left.map(tier))].sort((a,b)=>a-b)){
+  const group=left.filter(t=>tier(t)===level);
+  // Only compare positions on one floor plan. Visit separate floors in the indicated order.
+  for(const z of orders[pt.area]){
+   const queue=group.filter(t=>t.area===z);
+   while(queue.length){
+    let best=0,dist=Infinity;
+    if(pt.area===z)for(let i=0;i<queue.length;i++){
+     const t=queue[i],value=Math.hypot(pt.x-t.x,pt.y-t.y);
+     if(value<dist){best=i;dist=value}
+    }
+    pt=queue.splice(best,1)[0];sorted.push(pt)
+   }
+  }
+  sorted.push(...group.filter(g=>!g.area))
+ }
+ return sorted.concat(stops.filter(t=>t.absent||t.done))
+}
+function entries(){return personal.stops.flatMap(t=>t.rows)}
+function summary(data,stops,el){
+ let n=0,sum=0,unpriced=0,finished=0;
+ const lines=['C109 · D'+d+'  12 月 '+(28+d)+' 日'];
+ for(const [i,t] of stops.entries()){
+  lines.push('',(i+1)+'. '+t.code+' '+t.seller+(t.absent?'（已公告缺席）':'　'+t.sales.filter(k=>k!=='check'||t.sales.length===1).map(k=>shortSale[k]).join('、')));
+  for(const {x,o} of t.rows){
+   const b=data.bag[o.key];
    n+=b.q;if(o.price==null)unpriced+=b.q;else sum+=b.q*o.price;
    if(b.done)finished+=b.q;
-   lines.push((b.done?'☑ ':'□ ')+x.booth+' '+x.seller,o.name+' ×'+b.q+' · '+yen(o.price)+(b.comment?' · '+b.comment:''));if(o.post||x.url)lines.push(o.post||x.url);
+   lines.push((b.done?'☑ ':'□ ')+o.name+' ×'+b.q+' · '+yen(o.price)+(b.comment?' · '+b.comment:''));
+   if(o.post||x.url)lines.push(o.post||x.url);
+  }
  }
- const text=n+' 件 · 已知合计 '+yen(sum).replace('免费或达标赠','¥0')+(unpriced?' · '+unpriced+' 件待问价':'');
- $('#summary').innerHTML='<b>'+n+' 件 · 已知合计 '+(sum?yen(sum):'¥0')+'</b><p class="hint">已完成 '+finished+' 件'+(unpriced?' · '+unpriced+' 件待问价':'')+'　'+esc([...route].join(' → '))+'</p>';
- $('#out').value=[...lines,'',text,s.note].join('\n').trim();update();
+ const text=n+' 件 · 已知合计 '+(sum?yen(sum):'¥0');
+ const unknown=Object.keys(data.bag).length-stops.reduce((n,t)=>n+t.rows.length,0);
+ el.innerHTML='<div class="tripMetrics"><b>'+stops.length+' 摊</b><span>'+text+'</span></div><div class="tripStatus">已完成 '+finished+' 件'+(unpriced?' · '+unpriced+' 件待问价':'')+(unknown?' · '+unknown+' 项未能匹配，请联系清单主人核对':'')+'</div><div class="tripBar"><i style="width:'+(n?finished/n*100:0)+'%"></i></div>';
+ return [...lines,'',text+(unpriced?' · '+unpriced+' 件待问价':''),data.note].join('\n').trim()
+}
+function total(){
+ $('#out').value=summary(s,personal.stops,$('#summary'));update();
+}
+const routeSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h8a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h8"/></svg>';
+function purchaseRow({x,o},data,readOnly){
+ const b=data.bag[o.key],k=esc(o.key),amount=yen(o.price);
+ const flag=o.kind&&o.kind!=='check'&&o.name!=='到摊查看'?'<span class="sale '+o.kind+'">'+shortSale[o.kind]+'</span> ':'';
+ const source=link(o.post||x.url,'来源');
+ if(readOnly)return '<div class="lineItem"><strong class="'+(b.done?'done':'')+'">'+(b.done?'已完成 · ':'')+flag+esc(o.name)+' × '+b.q+'</strong><div class="qtyLine"><b>'+amount+'</b>'+source+'</div>'+(b.comment?'<p class="buyNote">'+esc(b.comment)+'</p>':'')+'</div>';
+ return '<div class="lineItem"><label class="'+(b.done?'done':'')+'"><input type="checkbox" data-done="'+k+'" '+(b.done?'checked':'')+'> '+flag+esc(o.name)+'</label><div class="qtyLine"><b>'+amount+'</b><span>×</span><input type="number" inputmode="numeric" aria-label="数量" min="1" max="99" data-qty="'+k+'" value="'+b.q+'">'+source+'<button class="dropItem" data-remove="'+k+'">移除</button></div><input type="search" aria-label="款式和备选" placeholder="备注款式或备选" data-comment="'+k+'" value="'+esc(b.comment)+'"></div>';
+}
+function tripCard(t,i){
+ const article=t.r||{note:{},mention:[],tags:t.firm?.ip?[t.firm.ip]:t.rows[0].x.tags||[],booth:t.code,seller:t.seller,links:[]};
+ const fallback='<div class="thumb noFrames"><strong>'+esc(t.code)+'</strong><span>'+(t.absent?'已公告缺席':'暂无预览图')+'</span></div>';
+ const mini=t.area?'<button class="miniPlan" data-spot="'+i+'" aria-label="在清单地图定位 '+esc(t.code)+'"><canvas width="500" height="326" aria-hidden="true"></canvas><span>地图定位</span></button>':'<div class="unmapped">暂无坐标'+(t.no?link(corpSite,'企业展位图'):' · 请核对摊号')+'</div>';
+ const action=t.r&&!isPublic()?'data-focusrow="'+t.r.i+'"':t.area?'data-spot="'+i+'"':'disabled';
+ const location='<button '+action+' aria-label="地图定位 '+esc(t.code)+'">'+esc(t.code)+'</button>';
+ const url=t.r?.id?urlRoot+'d'+d+'/#booth-'+t.r.id:t.firm?.frames?urlRoot+'d'+d+'/#company-'+t.no:'';
+ const title=t.firm?.frames&&!isPublic()?'<button class="photoName" data-no="'+t.no+'">'+esc(t.seller)+' · 官方品书</button>':url?'<a class="photoName" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(t.seller)+'</a>':'<b class="photoName">'+esc(t.seller)+'</b>';
+ const price=article.from>0?yen(article.from)+' 起':'';
+ const body=mini+t.rows.map(row=>purchaseRow(row,tripData(),isPublic())).join('');
+ return photoCard({...article,sales:t.sales},t.frames,{num:i,done:t.done,location,title,price,body,fallback})
+}
+function priorityBar(st){
+ const el=$(isPublic()?'#shareSort':'#bagSort');
+ el.hidden=!st.stops.length;
+ el.innerHTML='<div role="group" aria-label="清单排序方式"><button data-priority="distance" aria-pressed="'+(st.priority==='distance')+'">距离优先</button><button data-priority="rare" aria-pressed="'+(st.priority==='rare')+'">稀缺优先</button></div><p>'+(st.priority==='rare'?'依次优先看仅场贩、限量 / 限购、特典 / 活动。'+(st.plan?'同级按距离排。':'可选起点，按距离排同级摊位。'):st.plan?'从所选位置出发，同馆先去附近的摊位。':'选起点后从近到远排，未选时沿用清单顺序。')+'</p>';
+ el.onclick=e=>{
+  const pick=e.target.closest('[data-priority]')?.dataset.priority;
+  if(!pick)return;
+  st.priority=pick;
+  if(st.origin){st.plan=true;areaView(st,sortTrip(st.stops.slice(),tripData().order,st)[0]?.area||st.origin.area)}
+  else if(pick==='distance'){st.expanded=true;st.picking=true}
+  renderTrip()
+ }
+}
+function renderTrip(){
+ const state=stateTrip(),data=tripData();
+ if(!data)return;
+ state.stops=sortTrip(itinerary(data),data.order,state);
+ priorityBar(state);
+ state.area||=state.stops.find(t=>t.area)?.area||'west';
+ if(isPublic()){
+  summary(data,state.stops,$('#guestSummary'));
+  $('#guestNote').hidden=!data.note;$('#guestNote').textContent=data.note;
+ }else total();
+ const cards=tripCards();
+ cards.innerHTML=state.stops.map(tripCard).join('')||(isPublic()?'<p class="panel">对方当天的清单目前为空。</p>':'<div class="tripEmpty"><h3>清单还是空的</h3><p>在画廊点「＋」记下摊位，也可以在品书下单独选商品。</p><a href="#gallery">逛画廊</a>　<a href="#map">从地图找摊位</a></div>');
+ cards.querySelectorAll('img').forEach(img=>{img.onerror=()=>{img.hidden=true;img.nextElementSibling.hidden=false}});
+ drawRoutePanel();
+ watchMinis();
 }
 function bag(){
- $('#order').value=s.order;$('#note').value=s.note;
- $('#purchases').innerHTML=entries().map(({x,o})=>{
- const b=s.bag[o.key],k=esc(o.key);
- return '<div class="panel"><div class="row"><b>'+esc(x.booth+' · '+x.seller)+'</b>'+(x.circle!=null?'<button data-focusrow="'+x.circle+'">地图</button>':x.firm?'<button data-no="'+x.firm+'">官方品书</button>':x.i!=null?locate(x):'')+link(o.post||x.url,'来源')+'</div><label class="'+(b.done?'done':'')+'"><input type="checkbox" data-done="'+k+'" '+(b.done?'checked':'')+'> '+esc(o.name)+'</label><div class="row"><b class="money">'+yen(o.price)+'</b><input type="number" aria-label="数量" min="1" max="99" data-qty="'+k+'" value="'+b.q+'"><button data-remove="'+k+'">移除</button></div><input type="search" aria-label="款式和备选" placeholder="备注款式或备选" data-comment="'+k+'" value="'+esc(b.comment)+'"></div>'
- }).join('')||'<p class="panel">清单还没有商品。去<a href="#list">精选商品</a>选款，或补充自己的摊位。</p>';
- total();
+ $('#order').value=s.order;$('#note').value=s.note;$('#manageLink').hidden=offline||location.protocol==='file:';
+ renderTrip()
 }
-$('#order').onchange=e=>{s.order=e.target.value;bag()};
+$('#order').onchange=e=>{s.order=e.target.value;personal={...newTrip(),priority:personal.priority};bag()};
+function markStop(el){
+ let i=Number(el.closest('article').id.slice(5)),t=personal.stops[i];t.done=t.rows.every(r=>s.bag[r.o.key].done);
+ el.closest('article').querySelector('.tripDone').textContent=t.done?'已完成':'';
+ drawRoutePanel()
+}
+const planImages=new Map();
+let miniWatch,mapResize;
+function drawTrip(node,area,center,zoom,stops,origin,small=false){
+ if(!node?.isConnected)return;
+ const [mw,mh]=dims(area),box=node.getBoundingClientRect();
+ if(!box.width||!box.height)return;
+ const W=box.width,H=box.height,ratio=Math.min(window.devicePixelRatio||1,2);
+ node.width=Math.round(W*ratio);node.height=Math.round(H*ratio);
+ const ctx=node.getContext('2d');ctx.scale(ratio,ratio);
+ const scale=small?Math.max(W/(mw*.17),H/(mh*.2)):Math.min((W-22)/mw,(H-18)/mh)*zoom;
+ const ox=W/2-(center?.x??mw/2)*scale,oy=H/2-(center?.y??mh/2)*scale;
+ const pixel=t=>[ox+t.x*scale,oy+t.y*scale];
+ const label=(str,x,y,color,size)=>{ctx.font='bold '+size+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(str,x,y)};
+ ctx.fillStyle='#eff4fc';ctx.fillRect(0,0,W,H);
+ if(mainHall[area]){
+  if(!planImages.has(area)){
+   const img=new Image();planImages.set(area,img);img.src=media(G.pics[mainHall[area]]);
+   img.onload=()=>{if(['bag','shared'].includes(current)){paintTripMap();watchMinis()}};
+   img.onerror=()=>{planImages.delete(area);toast('底图未加载，请联网重试')};
+  }
+  const img=planImages.get(area);
+  if(img?.naturalWidth)ctx.drawImage(img,ox,oy,mw*scale,mh*scale);
+  else {
+   ctx.fillStyle='#a2b6d1';for(const r of index)if(zone(r.h)===area)ctx.fillRect(ox+r.x*scale,oy+r.y*scale,Math.max(1,12*scale),Math.max(1,12*scale));
+  }
+ }else{
+  for(const [no,x,y,w] of G.plans[area==='wc'?0:1]){
+   ctx.fillStyle='#d8e4f8';ctx.fillRect(ox+x*scale,oy+y*scale,w*scale,28*scale);
+   if(scale>.5)label(no,ox+(x+w/2)*scale,oy+(y+14)*scale,'#3b5686',Math.min(17,11*scale))
+  }
+ }
+ const state=stateTrip();
+ const pins=stops.filter(g=>g.area===area&&!g.absent);
+ if(state.plan&&!small){
+  // Never connect two visits through a missing section of the route on another floor.
+  const order=[origin,...stops.filter(g=>!g.done&&!g.absent)];
+  ctx.beginPath();order.forEach((g,i)=>{if(g?.area===area)ctx[order[i-1]?.area===area?'lineTo':'moveTo'](...pixel(g))});
+  ctx.lineWidth=5;ctx.strokeStyle='white';ctx.stroke();ctx.lineWidth=2.5;ctx.strokeStyle='#214be4';ctx.setLineDash([6,4]);ctx.stroke();ctx.setLineDash([])
+ }
+ const dot=(g,str,color,r=12)=>{
+  const [a,b]=pixel(g);ctx.beginPath();ctx.arc(a,b,r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=2.2;ctx.stroke();label(str,a,b+.4,'#fff',str.length>2?10:13)
+ };
+ const selected=state.highlight;
+ for(const g of [...pins].sort((a,b)=>Number(a.id===selected)-Number(b.id===selected))){
+  const [a,b]=pixel(g);
+  if(small){
+   ctx.strokeStyle='#f24b26';ctx.lineWidth=3;ctx.beginPath();ctx.arc(a,b,12,0,2*Math.PI);ctx.stroke();ctx.beginPath();ctx.moveTo(a,b-10);ctx.lineTo(a-8,b-23);ctx.lineTo(a+8,b-23);ctx.fillStyle=ctx.strokeStyle;ctx.fill()
+  }else dot(g,String(state.stops.indexOf(g)+1),g.id===selected?'#db4221':g.done?'#4f766f':'#2044c3',g.id===selected?15:12)
+ }
+ if(!small&&origin?.area===area){
+  const [a,b]=pixel(origin);
+  ctx.beginPath();ctx.arc(a,b,6,0,Math.PI*2);ctx.fillStyle='#f65023';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke();
+  const x=Math.min(W-20,Math.max(20,a)),y=b<36?b+23:b-23;
+  ctx.fillStyle='#bb3519';ctx.fillRect(x-17,y-10,34,20);label('起点',x,y,'#fff',12);
+  const first=pins.find(t=>t.x===origin.x&&t.y===origin.y);
+  if(first)dot(first,String(state.stops.indexOf(first)+1),'#bb3519',13);
+ }
+ return {scale,ox,oy,pixel,mw,mh,pins}
+}
+function watchMinis(){
+ miniWatch?.disconnect();
+ const st=stateTrip(),draw=n=>{const g=st.stops[+n.parentElement.dataset.spot];if(g)drawTrip(n,g.area,g,1,[g],null,true)};
+ const canvases=tripCards().querySelectorAll('canvas');
+ if('IntersectionObserver' in window){
+  miniWatch=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting&&e.target.isConnected)draw(e.target)},{rootMargin:'160px'});
+  canvases.forEach(c=>miniWatch.observe(c))
+ }else canvases.forEach(draw)
+}
+function areaView(st,area){st.area=area;st.center=null;st.zoom=1;st.highlight=''}
+function focusStop(i){
+ const st=stateTrip(),t=st.stops[i];
+ if(!t?.area)return;
+ areaView(st,t.area);st.expanded=true;st.center=t;st.zoom=3;st.highlight=t.id;st.picking=false;
+ drawRoutePanel();tripMap().scrollIntoView({block:'center'});
+}
+function paintTripMap(){
+ const el=tripMap()?.querySelector('canvas'),st=stateTrip();
+ if(!el)return;
+ const {area,center,zoom,stops,origin}=st;
+ const plan=drawTrip(el,area,center,zoom,stops,origin);
+ if(!plan)return;
+ const {scale,ox,oy,mw,mh,pins,pixel}=plan;
+ const clamp=(x,y)=>({area,x:Math.min(mw,Math.max(0,x)),y:Math.min(mh,Math.max(0,y))});
+ let down=null;
+ const coord=e=>{const r=el.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+ el.onpointerdown=e=>{down=coord(e);el.setPointerCapture(e.pointerId)};
+ el.onpointercancel=()=>down=null;
+ el.onpointerup=e=>{
+  if(!down)return;
+  const [a,b]=coord(e),dx=a-down[0],dy=b-down[1];down=null;
+  if(Math.hypot(dx,dy)>7){
+   if(st.zoom>1){st.center=clamp((st.center?.x??mw/2)-dx/scale,(st.center?.y??mh/2)-dy/scale);paintTripMap()}return
+  }
+  if(st.picking){
+   const px=(a-ox)/scale,py=(b-oy)/scale;
+   if(px<0||py<0||px>mw||py>mh){toast('请点在场馆图内');return}
+   st.origin=clamp(px,py);st.plan=false;st.picking=false;st.highlight='';
+   renderTrip();return
+  }
+  const dist=t=>{const [x,y]=pixel(t);return Math.hypot(a-x,b-y)};
+  const nearest=pins.sort((a,b)=>dist(a)-dist(b))[0];
+  if(nearest&&dist(nearest)<19)jumpStop(stops.indexOf(nearest));
+  else if(st.zoom>1){st.center=clamp((a-ox)/scale,(b-oy)/scale);paintTripMap()}
+ }
+}
+function jumpStop(i){
+ const el=$('#stop-'+i);if(!el)return;
+ const st=stateTrip();st.highlight=st.stops[i].id;paintTripMap();
+ el.scrollIntoView({block:'center'});el.classList.remove('flashStop');void el.offsetHeight;el.classList.add('flashStop');
+}
+function drawRoutePanel(){
+ const st=stateTrip(),root=tripMap(),{area,origin,stops,picking,plan}=st;
+ mapResize?.disconnect();
+ root.hidden=!stops.length;if(!stops.length){root.replaceChildren();return}
+ if(!st.expanded){
+  root.innerHTML='<button class="tripFold" aria-expanded="false">'+routeSvg+'<b>'+(plan?'已规划 · '+esc(mapNames[origin.area])+'出发':'地图选点 · 规划路线')+'</b><span>展开地图</span></button>';
+  root.querySelector('button').onclick=()=>{st.expanded=true;drawRoutePanel();root.scrollIntoView({block:'start'})};
+  return
+ }
+ const code=stops.find(t=>t.id===st.highlight)?.code;
+ const currentLabel=origin?mapNames[origin.area]+' · '+(origin.name||'图上标记'):'尚未选择';
+ root.innerHTML='<div class="tripMapBox"><div class="tripMapTitle">'+routeSvg+'<button class="foldMap" aria-label="收起路线地图" aria-expanded="true">收起地图</button><select data-route-area aria-label="所在馆区">'+tripZones.map(k=>'<option value="'+k+'" '+(k===area?'selected':'')+'>'+mapNames[k]+' · '+stops.filter(t=>t.area===k).length+' 摊</option>').join('')+'</select></div>'+
+ '<div class="tripCanvas"><canvas aria-label="清单摊位位置与顺序"></canvas><div><button data-zoom-trip="1" aria-label="放大地图">＋</button><button data-zoom-trip="-1" aria-label="缩小地图">−</button><button data-zoom-trip="0">全图</button></div></div>'+
+ '<div class="waypoints">'+(stops.map((g,i)=>g.area===area&&!g.absent?'<button data-jump="'+i+'" aria-pressed="'+(g.id===st.highlight)+'">'+(i+1)+' · '+esc(g.code)+'</button>':'').join('')||'<span>本馆没有已定位的摊位</span>')+'</div>'+
+ '<div class="tripOrigin">'+(picking?'请在上方地图点选当前位置':code?'正在查看 '+esc(code)+'　起点 '+esc(currentLabel):'起点　'+esc(currentLabel))+'</div>'+
+ '<form class="tripAddress"><input aria-label="附近摊号" placeholder="输入附近摊号，如 西2 け20a" maxlength="44"><button>设为起点</button></form>'+
+ '<div class="routeBtns"><button data-pick-point aria-pressed="'+picking+'">'+(picking?'取消选点':'地图选点')+'</button><button class="main" data-plan>'+(plan?'重新规划':'生成顺序')+'</button></div>'+
+ '<p class="tripHint">'+(plan?'已按起点重新排序。虚线只表示先后顺序，不代表可步行通道。':'先选馆区，再点图或输入附近摊号。按馆区和图上距离排序，不计排队或单向通道。')+(plan||origin?' <button class="text" data-trip-reset>恢复原顺序</button>':'')+'</p></div>';
+ root.querySelector('.foldMap').onclick=()=>{st.expanded=false;st.picking=false;drawRoutePanel();root.scrollIntoView({block:'start'})};
+ root.querySelector('select').onchange=e=>{areaView(st,e.target.value);drawRoutePanel()};
+ root.querySelector('form').onsubmit=e=>{
+  e.preventDefault();const v=e.target.querySelector('input').value.trim();
+  if(!v)return toast('请输入摊号');
+  const term=norm(v),num=term.match(/^(?:[西南][34]|企业)?(\d{3,4})$/)?.[1];
+  let pt=num&&companyLookup.get(num);
+  if(pt)pt={...pt,name:'#'+num};
+  else{
+   const base=v=>v.replace(/(\d)[ab]+$/,'$1');
+   const r=boothLookup.get(term)||index.find(t=>base(norm(t.booth))===base(term))||index.find(t=>zone(t.h)===area&&base(norm(t.code))===base(term));
+   if(!r)return toast('未找到摊号，请带上馆号或改用地图选点');
+   pt={area:zone(r.h),x:r.x,y:r.y,name:r.booth}
+  }
+  areaView(st,pt.area);st.origin=pt;st.picking=st.plan=false;renderTrip()
+ };
+ root.querySelector('[data-pick-point]').onclick=()=>{st.picking=!picking;drawRoutePanel()};
+ root.querySelector('[data-plan]').onclick=()=>{
+  if(!origin||picking){st.picking=true;drawRoutePanel();toast('请在地图上点选起点');return}
+  if(!stops.some(t=>t.area&&!t.done&&!t.absent))return toast('没有需要规划的已定位摊位');
+  st.plan=true;areaView(st,sortTrip(stops.slice(),tripData().order,st).find(t=>t.area)?.area||origin.area);renderTrip();toast('已按建议顺序排列，点击序号可查看摊位')
+ };
+ root.querySelector('[data-trip-reset]')?.addEventListener('click',()=>{Object.assign(st,newTrip());renderTrip()});
+ root.querySelectorAll('[data-zoom-trip]').forEach(b=>b.onclick=()=>{
+  const z=+b.dataset.zoomTrip;st.zoom=z?Math.min(10,Math.max(1,st.zoom*1.6**z)):1;
+  if(st.zoom===1)st.center=null;else st.center??=st.origin?.area===area?st.origin:null;
+  paintTripMap()
+ });
+ if(window.ResizeObserver){mapResize=new ResizeObserver(paintTripMap);mapResize.observe(root.querySelector('canvas'))}
+ paintTripMap()
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const a=b.dataset;
+ if(a.frames!=null){
+  const t=stateTrip().stops[+a.frames];
+  show('D'+d+' · '+t.code+'　'+t.seller,galleryMarkup());galleryOpen(t.frames)
+ }
+ if(a.spot!=null)focusStop(+a.spot);
+ if(a.jump!=null)jumpStop(+a.jump)
+});
+// The secret link stays in the fragment. Never replace the viewer's own bag with a shared list.
+$('#manageLink').onclick=async()=>{
+ if(!Cloud.active()){
+   show('分享给代买','<div class="shareIntro"><h2>登录后生成同步链接</h2><p>注册或登录时，勾选「合并本机三天的清单和偏好」可带上这份游客清单。也可直接复制清单文字。</p><button class="main" id="loginShare">登录 / 注册</button></div>');
+   $('#loginShare').onclick=()=>{close();$('#accountOpen').click()};return
+ }
+ show('D'+d+' · 分享给代买','<div class="shareIntro" id="shareSettings"><h2>分享当天清单</h2><p>拿到链接的人都能查看当天的摊位、商品、数量、完成状态和备注。你在账号中添加或移除商品后，同一链接会自动更新。</p><p>对方可以自己选起点、排顺序，不能修改你的清单。备注里请勿填写私人信息。</p><div class="shareResult" aria-live="polite"></div></div>');
+ const root=$('#shareSettings .shareResult');
+ async function requestLink(action){
+  root.textContent=action==='share'?'正在同步清单…':'正在读取分享状态…';
+  try{
+   const access=await Cloud.share(action,d);
+   if(!root.isConnected)return;
+   if(!access){
+    root.innerHTML=(action==='unshare'?'<p>原链接已停用。</p>':'')+'<button class="main" id="createShare">生成只读链接</button>';
+    $('#createShare').onclick=()=>requestLink('share');return
+   }
+   const href=urlRoot+'d'+d+'/#share-'+access;
+   root.innerHTML='<b>分享已开启 · D'+d+'</b><input aria-label="代买链接" readonly><div class="tools"><button class="main" id="copyShare">复制链接</button><a target="_blank" rel="noopener noreferrer">预览清单</a><button id="endShare">停用分享</button></div><span role="status"></span>';
+   const input=root.querySelector('input');input.value=href;root.querySelector('a').href=href;
+   $('#copyShare').onclick=async()=>{
+    try{await navigator.clipboard.writeText(href);root.querySelector('[role=status]').textContent='已复制，可发给代买者。'}
+    catch{input.select();root.querySelector('[role=status]').textContent='请长按选中的链接复制。'}
+   };
+   $('#endShare').onclick=()=>{if(confirm('停用后所有拿到旧链接的人都将无法再查看这份清单。确定停用？'))requestLink('unshare')};
+  }catch(e){
+   if(!root.isConnected)return;
+   root.textContent=e.message==='expired'?'登录已过期，请重新登录。':'暂时无法连接，请确认清单已同步后重试。';
+   const b=document.createElement('button');b.textContent='重试';b.onclick=()=>requestLink(action);root.append(b)
+  }
+ }
+ await requestLink('shareStatus')
+};
+function leaveShared(){
+ miniWatch?.disconnect();mapResize?.disconnect();
+ if(!activeShare)return;
+ ++shareSeq;clearInterval(shareTimer);activeShare=lastStamp='';sharedList=null;checking=null;guestTrip=newTrip();
+ document.body.classList.remove('readingTrip');$('#shared').replaceChildren()
+}
+function enterShared(access){
+ if(activeShare===access){refreshShared();return}
+ leaveShared();activeShare=access;document.body.classList.add('readingTrip');
+ $('#shared').innerHTML='<div class="tripTitle"><h2>D'+d+' 代买清单</h2><span>只读分享</span></div><div class="shareInfo"><span id="fresh" role="status">正在读取清单…</span><button id="refreshList">刷新</button></div><div id="guestContent" hidden><div id="guestSummary"></div><p id="guestNote" class="buyNote"></p><div id="shareSort" class="priorityBar"></div><div class="tripGrid"><div id="guestMap"></div><div id="guestCards" class="tripCards"></div></div></div>';
+ $('#refreshList').onclick=()=>refreshShared();
+ refreshShared();shareTimer=setInterval(()=>{if(!document.hidden)refreshShared()},20000)
+}
+async function refreshShared(){
+ if(!activeShare||!isPublic()||checking)return;
+ const version=++shareSeq;checking=true;
+ const el=$('#fresh');
+ try{
+  const r=await Cloud.view(d,activeShare,lastStamp);
+  if(shareSeq!==version)return;
+  if(r.list){
+   lastStamp=r.stamp;sharedList=ListData.clean(r.list);$('#guestContent').hidden=false;renderTrip()
+  }
+  el.textContent='自动更新 · '+new Date().toLocaleTimeString('zh-CN',{hour12:false})+' 已同步';
+ }catch(e){
+  if(version!==shareSeq)return;
+  if(e.message==='unavailableShare'){
+   close();clearInterval(shareTimer);sharedList=null;lastStamp='';guestTrip=newTrip();$('#guestCards').replaceChildren();$('#guestMap').replaceChildren();$('#guestNote').textContent='';$('#guestSummary').replaceChildren();$('#guestContent').hidden=true;
+   el.textContent='链接已停用或无效，请向清单主人索取新链接。'
+  }else el.textContent=sharedList?'同步失败，显示上次内容。联网后会重试。':'暂时打不开清单，请联网后刷新。'
+ }finally{if(version===shareSeq)checking=null}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshShared()});
+window.addEventListener('online',refreshShared);
+window.addEventListener('pageshow',e=>{if(e.persisted)refreshShared()});
+
 $('#purchases').oninput=e=>{
  const a=e.target.dataset,v=e.target.value;
  if(a.qty)s.bag[a.qty].q=Math.max(1,Math.min(99,Math.floor(+v||1)));
  if(a.done){s.bag[a.done].done=e.target.checked;e.target.parentElement.classList.toggle('done',e.target.checked)}
- if(a.comment)s.bag[a.comment].comment=v;total()
+ if(a.comment)s.bag[a.comment].comment=v;total();if(a.done)markStop(e.target)
 };
 $('#purchases').onchange=e=>{if(e.target.dataset.qty)e.target.value=s.bag[e.target.dataset.qty].q};
 $('#note').oninput=e=>{s.note=e.target.value;total()};
@@ -1686,7 +2163,9 @@ function nav(top=true){
   }
   z=undefined;id=undefined;
  }
- current=['gallery','directory'].includes(page)?'map':['list','map','company','bag','info'].includes(page)?page:'pick';
+ const shareMatch=location.hash.match(/^#share-([0-9a-f]{64})$/);
+ if(!shareMatch)leaveShared();
+ current=shareMatch?'shared':['gallery','directory'].includes(page)?'map':['list','map','company','bag','info'].includes(page)?page:'pick';
  $('#viewSwitch').hidden=current!=='map';
  if(current==='map'){tiles=page==='gallery';compact=tiles||page==='directory';chosenHall=halls.find(k=>hallCode(k)===z)||(['sc','wc','start'].includes(z)?z:'')}
  $('#pick').hidden=current!=='pick';$('#views').hidden=current==='pick';
@@ -1705,6 +2184,7 @@ function nav(top=true){
   if(boothLink)circleDetail(boothLink);
   if(current==='company'){company();if(G.firms[z]?.frames)companyDetail(z)}
   if(current==='bag')bag();
+  if(current==='shared')enterShared(shareMatch[1]);
   if(current==='info')info();
  }
  if(top&&!(current==='map'&&z==='sc'&&/^firm\d+$/.test(id)))startBrowse();
@@ -1763,7 +2243,7 @@ Cloud.init(d,(value,switching)=>{
  const actuallyEdited=document.activeElement?.matches('#note,[data-qty],[data-comment]')&&!switching;
  if(switching){
   savedMine=null;subTopic='';showFav=false;resetMap();
-  $('#purchases').replaceChildren();$('#note').value=$('#out').value='';$('#summary').replaceChildren();
+  resetTrip();$('#purchases').replaceChildren();$('#note').value=$('#out').value='';$('#summary').replaceChildren();
  }
  Object.assign(s,value);syncLegacy(true);
  if(savedMine!==null){savedMine=s.mine;s.mine=false}
