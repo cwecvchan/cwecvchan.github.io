@@ -1025,16 +1025,19 @@ function photo(x){
 // Linked hall map and circle directory. One interactive target per numbered table.
 const find=$('#find'), fmt=x=>esc(x.booth+' · '+x.seller);
 const catalogURL=x=>x.id?'https://webcatalog.circle.ms/circle/'+x.id:web;
-const sourceName=u=>u.includes('bsky.app')?'Bluesky 原帖':u.includes('pixiv.net')?'pixiv 原帖':'原推';
-const hasPlan=x=>!!s.bag[x.key]||x.guides.some(j=>inBag(items[j]))||!!x.note.items?.some(([name,,url])=>s.bag[productKey(x,name,url)]);
+const sourceName=u=>u.includes('note.com/')?'作者 note':u.includes('bsky.app')?'Bluesky 原帖':u.includes('pixiv.net')?'pixiv 原帖':'原推';
+const savedProducts=x=>x.note.retired?[...x.note.items,...x.note.retired]:x.note.items||[];
+const hasPlan=x=>!!s.bag[x.key]||x.guides.some(j=>inBag(items[j]))||savedProducts(x).some(([name,,url])=>s.bag[productKey(x,name,url)]);
 const inBag=x=>x.options.some(o=>s.bag[o.key]);
 for(const r of index)choices.set(r.key,{x:{h:r.h,booth:r.booth,seller:r.seller,url:r.links[0]?.[0]||catalogURL(r),circle:r.i},o:{key:r.key,name:'到摊查看',kind:'check',price:null}});
 function productKey(x,name,source){
+ const prior=x.note.priorKeys?.find(t=>t[0]===name);
+ if(prior)[,name,source]=prior;
  const old=x.note.previousItem;
  if(old&&name.includes(old[0]))[name,source]=old;
  return x.key+'-item-'+source.split('/').pop()+'-'+name
 }
-for(const x of index)for(const [name,price,url,shop,kind] of x.note.items||[]){
+for(const x of index)for(const [name,price,url,shop,kind] of savedProducts(x)){
  const key=productKey(x,name,url);
  choices.set(key,{x:{booth:x.booth,h:x.h,seller:x.seller,circle:x.i,url},o:{key,name,price,kind:kind||(shop?'shop':'check'),post:url}})
 }
@@ -1271,7 +1274,7 @@ function circleDetail(x){
  x.guides.map(j=>{const t=items[j];return '<div class="panel">'+[...new Set(t.options.map(o=>o.kind))].map(tag).join(' ')+' <b>'+esc(t.name)+'</b><div class="tools"><button class="main" data-detail="'+j+'">看价格与款式</button>'+source(t)+'</div></div>'}).join('')+
  moreInfo(x)+
  (!links&&!x.guides.length&&!frames.length&&!x.note.items?.length?'<p class="panel">暂未收录品书，可查官方目录或作者公告。</p>':'')+
- '<p class="related">'+[list[x.g].name,...(x.note.orderPlan?[]:tags)].map(t=>'<span>'+esc(t)+'</span>').join('')+'</p><p class="hint">作品关联可能包含旧作，实际品项和价格请以作者公告为准。'+(x.adult||x.note.noPreview?'此摊可能有年龄限制，请遵守现场规定。':'')+'</p>');
+ '<p class="related">'+[list[x.g].name,...(x.note.orderPlan?[]:tags)].map(t=>'<span>'+esc(t)+'</span>').join('')+'</p><p class="hint">作品关联可能包含旧作，实际品项和价格请以作者公告为准。'+(x.adult||x.note.noPreview||x.note.reviewedOnly?'此摊可能有年龄限制，请遵守现场规定。':'')+'</p>');
  galleryOpen(frames);
 }
 function gotoMap(z,i=-1){close();const h='#map-'+z+(i>=0?'-'+i:'');if(location.hash===h)nav();else location.hash=h}
