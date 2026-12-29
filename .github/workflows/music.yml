@@ -1,0 +1,52 @@
+name: Match music links
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'music/tracks/*.json'
+      - 'music/_tools/*.py'
+      - '.github/workflows/music.yml'
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: 'Recheck existing matches as well as new songs'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: music-catalog
+  cancel-in-progress: false
+jobs:
+  match:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: music
+      - name: Check matching rules
+        working-directory: music/_tools
+        run: python3 -B -m unittest discover -p '*_test.py'
+      - name: Resolve public music metadata
+        env:
+          REFRESH: ${{ inputs.refresh }}
+        run: |
+          if [ "$REFRESH" = "true" ]; then
+            python3 -B music/_tools/resolve.py --refresh
+          else
+            python3 -B music/_tools/resolve.py
+          fi
+      - name: Save only the generated metadata file
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- music/matches.json; then exit 0; fi
+          file=music/matches.json
+          sha=$(git rev-parse "HEAD:$file")
+          jq -n --arg sha "$sha" --rawfile input "$file" \
+            '{message:"Refresh streaming links for the music journal",branch:"main",sha:$sha,content:($input|@base64)}' |
+            gh api --silent -X PUT "repos/$GITHUB_REPOSITORY/contents/$file" --input -
