@@ -55,14 +55,12 @@ async function writeTag(url) {
   }
 }
 
-async function makeCode(url, token) {
+export async function drawCode(canvas,url,size) {
   const {qrcodegen} = await import('./qrcodegen.js');
-  if (!dialog.open || generation !== token) return;
   const code = qrcodegen.QrCode.encodeText(url,qrcodegen.QrCode.Ecc.MEDIUM);
   const margin = 4;
   const units = code.size + margin * 2;
-  const scale = Math.ceil(1024 / units);
-  const canvas = $('code');
+  const scale = Math.max(1,Math.round(size / units));
   canvas.height = canvas.width = units * scale;
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = '#fff';
@@ -71,8 +69,16 @@ async function makeCode(url, token) {
   for (let y=0; y<code.size; y++) for (let x=0; x<code.size; x++) {
     if (code.getModule(x,y)) ctx.fillRect((x+margin)*scale,(y+margin)*scale,scale,scale);
   }
+}
+
+async function makeCode(url, token) {
+  const canvas = document.createElement('canvas');
+  await drawCode(canvas,url,1050);
+  if (!dialog.open || generation !== token) return;
+  $('code').height = $('code').width = canvas.width;
+  $('code').getContext('2d').drawImage(canvas,0,0);
   $('save-code').href = canvas.toDataURL('image/png');
-  $('save-code').hidden = canvas.hidden = false;
+  $('save-code').hidden = $('code').hidden = false;
 }
 
 export function openCard(track, url, saved) {

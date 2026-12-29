@@ -431,3 +431,32 @@ summary { padding-top: 17px; font-weight: 600; font-size: 15px }
   #services:has(.service:nth-child(13)) .service { min-height: 50px }
 }
 #options-body .related { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px }
+
+/* A dedicated share action, separate from plain URL copying. */
+#share-panel { width: min(434px,100% - 24px) }
+#share-panel .dialog-bar { margin-bottom: 14px }
+#poster { display: block; width: min(100%, 47svh); height: auto; margin-inline: auto; border-radius: 15px; box-shadow: 0 12px 35px #0002 }
+#poster-info { padding: 26px 0; text-align: center; font-size: 21px; font-weight: 600; overflow-wrap: anywhere }
+#poster-status:empty { display:none }
+#share-panel .actions { margin-top: 18px; gap: 9px; flex-wrap: wrap }
+#share-panel .actions .button { flex: 1; padding: 0 10px }
+#open-poster { margin-top: 0 }
+#open-card, #system-share { margin-top: 10px }
+@media (max-width: 525px) {
+  #listening .actions { gap: 7px }
+  #listening .actions .button:not(.round) { padding-inline: 13px; gap: 5px; font-size: 14px }
+  .single .spotify-name { display: none }
+}
+@media (max-width: 420px) {
+  #listening .actions .button:not(.round) { padding-inline: 11px; font-size: 13px }
+}
+@media (max-width: 384px) {
+  #listening .actions { gap: 5px }
+  #listening .actions .button:not(.round) { padding-inline: 9px; gap: 4px }
+  #listening .actions .button:not(.round) .icon { width: 16px }
+  #share-panel .actions .button { font-size: 13px; padding-inline: 7px }
+}
+@media (max-width: 358px) {
+  #share .icon, .spotify-name { display: none }
+  #listening .actions .button:not(.round) { padding-inline: 8px }
+}

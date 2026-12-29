@@ -1,6 +1,7 @@
-import {openCard} from './card.js';
+import {openCard} from './card.js?v=5';
+import {setShareTrack,openSharePanel} from './share.js';
 import {setCover, drawRipple} from './ambience.js';
-import {isId, parseTrack, coverUrl, loadTrack, publication, serviceId} from './track-data.js?v=4';
+import {isId, parseTrack, coverUrl, loadTrack, publication, serviceId} from './track-data.js?v=5';
 import {destinations, platforms as services, searches, localHelper, instantUrl, sharedIds, validLinks, identify} from './platforms.js?v=4';
 import {discover, stored} from './lookup.js?v=4';
 
@@ -30,6 +31,8 @@ function link(url, text, cls) {
 }
 const home = localHelper ? 'https://cwecvchan.github.io/music/' : location.href;
 const shareUrl = id => instantUrl(home,{id});
+// Keep QR and NFC addresses stable. Only published pages can supply per-song preview tags.
+const previewUrl = track => track.preview ? new URL('./s/'+track.id+'/',home).href : currentUrl(track);
 const songlink = id => 'https://song.link/s/' + id;
 const spotify = id => 'https://open.spotify.com/track/' + id;
 const params = new URLSearchParams(location.search);
@@ -90,7 +93,12 @@ function morePlatforms(track) {
   card.setAttribute('aria-haspopup','dialog');
   card.append(icon('qr'),'二维码与 NFC');
   card.onclick = () => showCard(track);
-  const body = [card];
+  const poster = node('button','button glass wide');
+  poster.id = 'open-poster';
+  poster.setAttribute('aria-haspopup','dialog');
+  poster.append(icon('send'),'查看分享图');
+  poster.onclick = () => openSharePanel();
+  const body = [poster,card];
   const related = node('div','related');
   const {ototoy} = track.releases || {};
   if (/^\d{1,12}#title-\d{1,14}$/.test(ototoy))
@@ -183,6 +191,7 @@ function showTrack(track) {
   $('note').textContent = track.note || '';
   $('sleeve').href = spotify(track.id);
   setCover($('art'), coverUrl(track.cover));
+  setShareTrack(track,previewUrl(track),!!track.preview);
   platforms(track);
 }
 function currentUrl(track) {
@@ -191,7 +200,7 @@ function currentUrl(track) {
 function showCard(track) {
   openCard(track,currentUrl(track),catalog.some(t=>t.id===track.id));
 }
-$('share').onclick = () => copy(current.id,currentUrl(current));
+$('share').onclick = () => copy(current.id,previewUrl(current));
 $('listen').onclick = () => {
   const frame = node('iframe');
   frame.title = '在 Spotify 试听' + (current.title || '歌曲');
@@ -233,7 +242,7 @@ function row(track, i) {
   share.append(icon('link'));
   share.title = '复制《' + track.title + '》的分享链接';
   share.setAttribute('aria-label', share.title);
-  share.onclick = () => copy(track.id);
+  share.onclick = () => copy(track.id,previewUrl(track));
   item.append(open,share);
   return item;
 }
@@ -323,7 +332,9 @@ $('write').onclick = event => {
 document.querySelectorAll('input[readonly],textarea[readonly]').forEach(el => el.onclick = () => el.select());
 $('copy-result').onclick = () => copy(draft.id, $('result-url').value);
 $('result-card').onclick = () => {
-  if (draft) openCard(draft,$('result-url').value,catalog.some(t=>t.id===draft.id));
+  if (!draft) return;
+  const saved = catalog.some(t=>t.id===draft.id);
+  openCard(draft,saved ? shareUrl(draft.id) : $('result-url').value,saved);
 };
 let debounce;
 let autoArtist = '';
@@ -353,7 +364,7 @@ function updatePreview(track, pending=false, saved=false) {
   if (!saved) Object.assign(links,manualPlatforms());
   $('result-card').disabled = pending;
   const preview={...draft,links};
-  const url = saved ? shareUrl(track.id) : instantUrl(home,preview);
+  const url = saved ? previewUrl(track) : instantUrl(home,preview);
   $('preview').href = $('result-url').value = url;
   const direct=destinations(preview);
   $('found').replaceChildren(...direct.map(d=>{
