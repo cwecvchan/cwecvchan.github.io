@@ -616,6 +616,39 @@ a.standShare.copied,.externalPhotos .xSource a.standShare.copied{background:#dff
  .photoCard .ss-full a.standShare.copied{padding-inline:0;font-size:11px}
 }
 @media print{.standLinks,.standShare,.standActions{display:none!important}}
+/* An opaque pattern is rendered locally. No media request precedes the reveal. */
+.photoCard .shutter{position:relative;min-width:0}
+.photoCard .shutter .thumb{margin-bottom:0;vertical-align:top}
+.photoCard .shutter{margin-bottom:8px}
+.shutter .thumb[hidden],.instant .picTools[hidden]{display:none!important}
+.veilArt{--hue:222;position:absolute;inset:0;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:12px 8px 23px;text-align:center;background:hsl(var(--hue) 42% 24%);color:#fff;line-height:1.25}
+.veilArt.ageCover{--hue:261}
+.veilArt:before,.veilArt:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.veilArt:before{
+ background:radial-gradient(ellipse at 6% 4%,hsl(calc(var(--hue) + 31) 60% 64% / .68),transparent 54%),
+ radial-gradient(ellipse at 96% 97%,hsl(calc(var(--hue) - 20) 74% 63% / .6),transparent 58%),
+ linear-gradient(135deg,#fff1 15%,transparent 48%,#0001)}
+.veilArt:after{background:repeating-conic-gradient(#edf4ff0a 0 25%,#0b103619 25% 50%) 0 0 / 32px 32px;mask-image:radial-gradient(ellipse,#0002 25%,#000 75%)}
+.veilArt>svg{display:block;flex:none;width:30px;height:30px;opacity:.86;margin:0 0 3px}
+.shade1 .veilArt{--hue:210}.shade1 .ageCover{--hue:244}
+.shade2 .veilArt{--hue:196}.shade2 .ageCover{--hue:289}
+.shade3 .veilArt{--hue:230}.shade3 .ageCover{--hue:273}
+.shade4 .veilArt{--hue:218}.shade4 .ageCover{--hue:252}
+.photoCard .veilArt{padding:6px 8px 36px}
+.photoCard .shutter .veilArt>*{flex:none}
+.photoCard .shutter .veilArt svg{margin:0 0 4px;position:static}
+.veilArt>strong{color:white;font:750 16px/1.2 system-ui,sans-serif;letter-spacing:.04em}
+.veilArt .veilName{max-width:96%;font-size:12px;color:#f5f6ff;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.veilArt .veilAction{padding:7px 11px;border:1px solid #ffffff5e;border-radius:20px;background:#10163c4f;font-size:12px;font-weight:650;margin-top:4px}
+.closedPhoto:hover .veilAction,.veilDetail:hover .veilAction{background:#fff;color:#313470}
+.photoCard .shutter .relock,.instant .picTop [data-recover]{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid #ffffff4d;border-radius:16px;min-height:30px;padding:4px 10px;color:white;background:#121f43de;font-size:12px;font-weight:650;line-height:1.2}
+.photoCard .shutter .relock{position:absolute;right:4px;top:6px}
+.relock svg{width:15px;height:15px}
+.instant .frame button.veilDetail{display:block;width:100%;height:clamp(192px,35dvh,340px);position:relative;border:0;border-radius:0;padding:0}
+.instant .picTop:has([data-recover]){flex-wrap:wrap;gap:5px}
+.shutter button:focus-visible,.veilDetail:focus-visible{outline:3px solid #87c7ff;outline-offset:-3px}
+@media(max-width:670px){.photoCard .shutter{margin-bottom:5px}}
+@media(max-width:420px),(min-width:941px) and (max-width:1180px){.photoCard .veilArt{gap:5px}.photoCard .veilArt .veilAction{padding:6px 8px;font-size:11px}.photoCard .veilArt>strong{font-size:14px}.photoCard .veilArt>svg{width:24px;height:24px}}
 </style></head>
 <body id="top" class="d2">
 <header><div class="wrap bar"><a href="../" class="word"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#162851" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"><path d="M3 9l11-4 12 4 11-4v26l-11 4-12-4-11 4z" fill="#fffef9" /><path d="M14 5v26l12 4V9Z" fill="#9dcfff" /><path d="M20 26c-2-4-9-9-9-15a9 9 0 0118 0c0 6-7 11-9 15Z" fill="#ff6449" /><circle cx="20" cy="11" r="3" fill="#fffef9" /></svg> C109 <i>D2</i></a><span>12 / 30</span><a href="#bag" id="saveLink">我的收藏</a><button id="download">下载离线版</button><button id="accountOpen" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg><span>登录</span></button></div></header>
@@ -1203,7 +1236,7 @@ const index=G.circles.map(([booth,seller,author,id,handle,g,t,x,y,links,guides,a
  const h=booth.split(' ')[0],code=booth.split(' ')[1],tags=t.map(j=>list[j].name);
  const mention=G.mentions[booth]||[];
  const ageInfo=G.ages?.[booth],age=ageInfo?.[0]||'unknown';
- const note=G.notes[booth]||{},hasPhoto=!adult&&!note.noPreview&&(links.some(m=>m.length>1)||guides.some(j=>items[j].pics.length)||!!note.ad||!!note.web?.some(w=>w[3]));
+ const note=G.notes[booth]||{},hasPhoto=!!note.gallery21?.length||!adult&&!note.noPreview&&(links.some(m=>m.length>1)||guides.some(j=>items[j].pics.length)||!!note.ad||!!note.web?.some(w=>w[3]));
  const search=norm([note.alias||'',note.boothNote||'',...note.people||[],...note.books||[],...note.talents||[],...note.hints||[],...(note.items||[]).map(v=>v[0]),...(note.web||[]).map(v=>v[0]),...mention,booth,h[0]+code,seller,author,id,handle,...tags,...t.map(j=>list[j].aliases),...guides.map(j=>items[j].search)].join('|'));
  const originalPosts=[...links,...(note.ad?[note.ad]:[]),...(note.otherAds||[]),...(note.notices||[]).map(u=>[u]),...(note.absent?[[note.absent]]:[])];
  const evidence=evidenceFor(originalPosts),curated=guides.flatMap(j=>items[j].options.map(o=>o.kind));
@@ -1515,7 +1548,18 @@ function ageBar(missingImages){
  note.innerHTML=ageFilter?ageHints[ageFilter]+(tiles&&missingImages?' <button class="text" data-to-list>列表另有 '+num(missingImages)+' 摊无预览 →</button>':''):''
 }
 
-const canPreview=x=>x.hasPhoto&&!x.note.absent&&!x.note.noPreview;
+const canPreview=x=>x.hasPhoto&&!x.note.absent&&(!x.note.noPreview||!!x.note.gallery21?.length);
+// Only a deliberate click creates an image element for a covered item.
+function coverReason(x){
+ if(x.age==='r18')return '含 R18';
+ if(x.age==='past')return '有成人记录';
+ if(x.note?.cover21||x.adult||x.note?.noPreview)return '图片已遮挡';
+ return ''
+}
+const shutterIcon='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M9.1 5.4Q10.5 5 12 5c5.3 0 9.2 5.2 10 7a16 16 0 0 1-3.2 4.3M6 6.7A17 17 0 0 0 2 12c1.2 2.5 5.1 7 10 7q2.4 0 4.5-1M10 10a3 3 0 0 0 4 4"/></svg>';
+function coveredArt(reason,seller){
+ return '<span class="veilArt'+(reason==='含 R18'?' ageCover':'')+'">'+shutterIcon+'<strong>'+esc(reason)+'</strong><span class="veilName">'+esc(seller)+'</span><span class="veilAction">'+(reason==='含 R18'?'我已满 18 岁，查看':'点击显示图片')+'</span></span>'
+}
 function resetMap(){mapBag=menuOnly=withPrice=withPost=missing=compact=tiles=false;chosenHall=channel='';member.value='';find.value='';activeRow=null}
 function visit(x){
  add(x.key);
@@ -1526,7 +1570,7 @@ function visit(x){
 function galleryMarkup(){
  return '<section class="instant"><div class="picTop"></div><div class="viewer"><div class="frame"></div></div><div class="picTools"><button data-prev aria-label="上一张">‹</button><button data-zoom="-1" aria-label="缩小图片">−</button><button data-zoom="0">适应屏幕</button><button data-zoom="1" aria-label="放大图片">＋</button><button data-next aria-label="下一张">›</button></div></section>';
 }
-function galleryOpen(frames){
+function galleryOpen(frames,uncovered=false){
  const root=$('#body .instant');if(!root||!frames.length)return;
  const v=root.querySelector('.viewer'),frame=v.firstElementChild,prev=root.querySelector('[data-prev]'),next=root.querySelector('[data-next]');
  let i=0,factor=1,photoEl;
@@ -1556,12 +1600,26 @@ function galleryOpen(frames){
    i=(n+frames.length)%frames.length;
    const m=frames[i],title=frameType(m);
    root.querySelectorAll('.imageGroups button').forEach(el=>press(el,el.textContent===title));
-   root.querySelector('.picTop').innerHTML='<strong>'+esc(title)+(frames.length>1?'　'+(i+1)+' / '+frames.length:'')+'</strong>'+link(m.src?.startsWith('https:')?m.src:m.full,'原图')+link(m.url,m.label||sourceName(m.url||''));
-   factor=1;frame.style.width='100%';v.scrollTo(0,0);
+   const top=root.querySelector('.picTop'),hidden=m.cover&&!uncovered;
+   top.innerHTML='<strong>'+esc(title)+(frames.length>1?'　'+(i+1)+' / '+frames.length:'')+'</strong>'+(hidden?'':link(m.src?.startsWith('https:')?m.src:m.full,'原图'))+link(m.url,m.label||sourceName(m.url||''));
+   factor=1;frame.style.width='100%';v.scrollTo(0,0);photoEl=null;
+   v.removeAttribute('aria-busy');
+   root.querySelector('.picTools').hidden=!!hidden;
+   if(hidden){
+     frame.innerHTML='<button type="button" class="veilDetail">'+coveredArt(m.cover,m.alt)+'</button>';
+     frame.firstElementChild.onclick=()=>{uncovered=true;render(i);top.querySelector('[data-recover]')?.focus({preventScroll:true})};
+     return;
+   }
+   if(m.cover){
+     const back=document.createElement('button');
+     back.type='button';back.dataset.recover='';back.textContent='遮挡';
+     back.onclick=()=>{uncovered=false;render(i);frame.firstElementChild.focus({preventScroll:true})};
+     top.prepend(back)
+   }
    const img=new Image();photoEl=img;
    img.referrerPolicy='no-referrer';img.alt=m.alt+' · '+title;img.decoding='async';
    img.onload=()=>{if(img===photoEl)v.removeAttribute('aria-busy')};
-   img.onerror=()=>{if(photoEl!==img)return;v.removeAttribute('aria-busy');frame.innerHTML='<p>图片加载失败。'+(m.url?link(m.url,m.label?'打开 '+m.label+' 商品页':'查看原帖'):'')+'<br><button type="button">重新加载</button></p>';frame.querySelector('button').onclick=()=>render(i)};
+   img.onerror=()=>{if(photoEl!==img)return;v.removeAttribute('aria-busy');frame.innerHTML='<p>图片加载失败。'+(m.url?link(m.url,m.url.startsWith('https://x.com/')?'查看原推':m.label?'打开 '+m.label+' 商品页':'查看原帖'):'')+'<br><button type="button">重新加载</button></p>';frame.querySelector('button').onclick=()=>render(i)};
    img.onclick=e=>{const rect=v.getBoundingClientRect();zoom(factor>1?0:1,[e.clientX-rect.left,e.clientY-rect.top])};
    v.setAttribute('aria-busy','true');frame.replaceChildren(img);img.src=m.src;
  }
@@ -1569,11 +1627,11 @@ function galleryOpen(frames){
  all('#body [data-zoom]').forEach(b=>b.onclick=()=>zoom(+b.dataset.zoom));
  let start;
  v.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null};
- v.ontouchend=e=>{if(!start||factor!==1||frames.length<2)return;let p=e.changedTouches[0],dx=p.clientX-start.clientX,dy=p.clientY-start.clientY;start=null;if(Math.abs(dx)>Math.max(52,Math.abs(dy)*2))render(i+(dx<0?1:-1))};
+ v.ontouchend=e=>{if(!start||!photoEl||factor!==1||frames.length<2)return;let p=e.changedTouches[0],dx=p.clientX-start.clientX,dy=p.clientY-start.clientY;start=null;if(Math.abs(dx)>Math.max(52,Math.abs(dy)*2))render(i+(dx<0?1:-1))};
  render(0);
 }
 function guideFrames(t){
- return t.pics.map((k,i)=>({src:media(k),local:true,alt:t.seller||t.name,full:i?'':t.img,url:t.post||t.url,label:t.broad?'展位公告':t.post?'原推':'来源'}))
+ return t.pics.map((k,i)=>({src:media(k),local:true,cover:coverReason(t),alt:t.seller||t.name,full:i?'':t.img,url:t.post||t.url,label:t.broad?'展位公告':t.post?'原推':'来源'}))
 }
 function gameFocus(){return subTopic||(s.mine&&s.picked.length===1?s.picked[0]:'')}
 function pickTopic(x){return x.note.orderPlan&&x.note.gamePick?Object.keys(x.note.gamePick)[0]:gameFocus()}
@@ -1584,6 +1642,11 @@ function priceLabel(x){
  return x.from?yen(x.from)+' 起':'';
 }
 function circleFrames(x){
+ const cover=coverReason(x);
+ if(x.note.absent)return [];
+ if(x.note.gallery21?.length)return x.note.gallery21.flatMap(([url,title,...pics])=>pics.map(src=>({
+   src,url,title,cover,alt:x.seller,label:url.includes('melonbooks.co.jp/')?'Melonbooks':url.includes('toranoana.jp/')?'虎之穴':url.includes('booth.pm/')?'BOOTH':sourceName(url)
+ })));
  if(x.adult||x.note.noPreview)return [];
  const menus=x.links.flatMap(([url,...pics])=>pics.map(src=>({url,src,alt:x.seller,title:x.note.imageLabels?.[src]})));
  const local=x.guides.flatMap(j=>guideFrames(items[j]));
@@ -1597,7 +1660,7 @@ function circleFrames(x){
  if(posts&&!offline)ordered.sort((a,b)=>Number(posts.includes(b.url))-Number(posts.includes(a.url)));
  if(x.note.firstPic&&!offline)ordered.sort((a,b)=>Number(b.src===x.note.firstPic)-Number(a.src===x.note.firstPic));
  const seen=new Set();
- return ordered.filter(m=>{const k=m.src.split('?')[0];if(seen.has(k))return false;seen.add(k);return true})
+ return ordered.filter(m=>{const k=m.src.split('?')[0];if(seen.has(k))return false;seen.add(k);return true}).map(m=>cover?{...m,cover}:m)
 }
 let stopPictures=()=>{};
 function relatedPeople(x){
@@ -1639,7 +1702,8 @@ function photoCard(x,frames,trip){
  const hint=trip?'':gamePick(x)?.[0]||(!gameFocus()&&x.note.boothNote?x.note.items?.[0]?.[0]:'');
  const imgTitle=m.title||(m.local?'精选商品':'品书');
  const src=m.src?.startsWith('https://pbs.twimg.com/media/')?m.src.split('?')[0]+'?name=small':m.src;
- const face=src?'<button class="thumb'+(trip?' tripPhoto decoded':'')+'" '+(trip?'data-frames="'+idx+'"':'data-circle="'+x.i+'"')+' aria-label="查看'+esc(x.booth+' '+x.seller+' '+imgTitle)+'"><img alt="'+esc(x.seller+' · '+imgTitle)+'" referrerpolicy="no-referrer" decoding="async" '+(trip?'loading="lazy" src':'data-thumb')+'="'+esc(src)+'"><span class="fail" hidden>图片加载失败<br>点开查看来源</span>'+
+ const cover=m.cover||coverReason(x);
+ const face=src&&cover?'<div class="shutter shade'+((x.id||0)%5)+'"><button type="button" class="thumb closedPhoto" data-peek="'+x.i+'" '+(trip?'data-stop-index="'+idx+'"':'')+' aria-label="'+esc(x.booth+' '+x.seller+' · '+cover+' · 点击显示图片')+'">'+coveredArt(cover,x.seller)+'<span class="imgType">'+esc(imgTitle)+'</span>'+(frames.length>1?'<span class="imgCount">1 / '+frames.length+'</span>':'')+'</button></div>':src?'<button class="thumb'+(trip?' tripPhoto decoded':'')+'" '+(trip?'data-frames="'+idx+'"':'data-circle="'+x.i+'"')+' aria-label="查看'+esc(x.booth+' '+x.seller+' '+imgTitle)+'"><img alt="'+esc(x.seller+' · '+imgTitle)+'" referrerpolicy="no-referrer" decoding="async" '+(trip?'loading="lazy" src':'data-thumb')+'="'+esc(src)+'"><span class="fail" hidden>图片加载失败<br>点开查看来源</span>'+
  (x.age==='r18'?'<span class="ratingFlag">含 R18</span>':'')+'<span class="imgType">'+esc(imgTitle)+'</span>'+(frames.length>1?'<span class="imgCount">1 / '+frames.length+'</span>':'')+'</button>':trip.fallback;
  const badge=trip?'<div class="stamp tripCode">'+trip.location+'<span class="sequence">'+(idx+1)+'</span></div>':
  '<div class="stamp"><button data-focusrow="'+x.i+'" aria-label="地图定位 '+esc(x.booth)+'">'+esc(x.booth)+'</button><button class="saveSmall" data-visit="'+x.i+'" aria-label="收藏 '+esc(x.seller)+'" aria-pressed="'+!!s.bag[x.key]+'">'+(s.bag[x.key]?'✓':'＋')+'</button></div>';
@@ -1651,6 +1715,27 @@ function photoCard(x,frames,trip){
  '<div class="photoTags">'+markers(x)+(tag?'<span>'+esc(tag)+'</span>':'')+(who&&who!==tag?'<span class="castTag">'+esc(who)+'</span>':'')+(trip?'<small class="tripDone">'+(trip.done?'已完成':'')+'</small>':'')+'</div>'+
  '<div class="photoSource">'+link(sourceLink,m.label||sourceName(sourceLink||''))+(price?'<b>'+price+'</b>':'')+'</div>'+standLink(trip?trip.publicBooth:x.booth)+(trip?.body||'')+'</article>'
 }
+document.addEventListener('click',e=>{
+ const trigger=e.target.closest('button[data-peek]');if(!trigger)return;
+ const shell=trigger.parentElement,trip=trigger.dataset.stopIndex;
+ const x=trip!=null?stateTrip().stops[+trip]:index[+trigger.dataset.peek];
+ const m=trip!=null?x?.frames[0]:x&&circleFrames(x)[0];
+ if(!m?.src||trigger.hidden)return;
+ const button=document.createElement('button'),back=document.createElement('button'),img=new Image();
+ button.type='button';button.className='thumb revealedPhoto';button.dataset.revealed='';
+ button.dataset[trip!=null?'frames':'circle']=trip??trigger.dataset.peek;
+ button.setAttribute('aria-label','放大查看 '+m.alt);
+ const chips=[...trigger.querySelectorAll('.imgType,.imgCount')].map(n=>n.cloneNode(true));
+ back.type='button';back.className='relock';back.innerHTML=shutterIcon+'遮挡';
+ back.setAttribute('aria-label','重新遮挡 '+m.alt);
+ back.onclick=()=>{button.remove();back.remove();trigger.hidden=false;trigger.focus({preventScroll:true})};
+ img.alt=m.alt;img.decoding='async';img.referrerPolicy='no-referrer';
+ img.onload=()=>button.classList.add('decoded');
+ img.onerror=()=>{const warning=document.createElement('span');warning.className='fail';warning.textContent='加载失败，点击查看来源';img.replaceWith(warning)};
+ trigger.hidden=true;button.append(img,...chips);shell.append(button,back);
+ button.focus({preventScroll:true});
+ img.src=m.src.startsWith('https://pbs.twimg.com/media/')?m.src.split('?')[0]+'?name=small':m.src
+});
 function loadPreviews(grid){
  const load=img=>{
    img.onload=()=>img.parentElement.classList.add('decoded');
@@ -1661,7 +1746,7 @@ function loadPreviews(grid){
    for(const e of batch)if(e.isIntersecting&&e.target.isConnected){watcher.unobserve(e.target);load(e.target)}
  },{rootMargin:'200px 0px'}):null;
  stopPictures=()=>watcher?.disconnect();
- grid.querySelectorAll('img').forEach(img=>watcher?watcher.observe(img):load(img));
+ grid.querySelectorAll('img[data-thumb]').forEach(img=>watcher?watcher.observe(img):load(img));
 }
 
 const shortSale={only:'仅场贩',bonus:'特典 / 活动',limited:'限量 / 限购',check:'通贩待确认',shop:'有通贩'};
@@ -1764,7 +1849,7 @@ function salesNote(x){
  (plan?'<div class="panel orderPlan"><p>'+esc(plan.info)+'</p><div class="tools">'+link(plan.post,'通贩预告')+link(plan.reprint,'再版说明')+link(plan.bookPage,'作者作品页')+'</div></div>':'')+
  (shown.length?'<p class="hint">相关角色与团体　'+esc(shown.join(' · '))+'</p>':'')+x.evidence.filter(m=>m.url!==plan?.post).map(m=>'<p class="quote" lang="ja">'+esc(m.quote)+' '+link(m.url,sourceName(m.url))+'</p>').join('')
 }
-function circleDetail(x){
+function circleDetail(x,uncovered=false){
  const tags=x.tags.filter(t=>t!==list[x.g].name),frames=circleFrames(x);
  const standalone=x.links.filter(([u])=>!frames.some(m=>m.url===u));
  const used=new Set([...x.links.map(l=>l[0]),x.note.ad?.[0],...(x.note.otherAds||[]).map(l=>l[0]),...x.note.notices||[],...(x.note.items||[]).map(t=>t[2]),...(x.note.web||[]).map(t=>t[2])]);
@@ -1773,7 +1858,7 @@ function circleDetail(x){
  const pix=x.note.pixivArt;
  const xLink=(ext?link(ext[0],(ext[1]==='品书原推'?'在 X 看品书':'在 X 看配图')+(ext[2]?' · 内容警告':'')):'')+(pix?link(pix[0],'pixiv · '+pix[1]):'');
  const links=xLink+attribution.filter(u=>u!==ext?.[0]).map((u,i)=>link(u,(u.startsWith('https://x.com/')?'相关原推':'作品关联来源')+(attribution.length>1?' '+(i+1):''))).join('')+standalone.filter(([u])=>u!==ext?.[0]&&u!==pix?.[0]).map(([u],i)=>link(u,'品书'+(standalone.length>1?' '+(i+1):'')+' · '+sourceName(u))).join('')+
- (x.note.notices||[]).filter(u=>![x.note.orderPlan?.post,x.note.orderPlan?.reprint,ext?.[0],pix?.[0]].includes(u)).map((u,i,arr)=>link(u,'商品公告'+(arr.length>1?' '+(i+1):'')+' · '+sourceName(u))).join('');
+ (x.note.notices||[]).filter(u=>!x.note.gallery21?.some(g=>g[0]===u)&&![x.note.orderPlan?.post,x.note.orderPlan?.reprint,ext?.[0],pix?.[0]].includes(u)).map((u,i,arr)=>link(u,'商品公告'+(arr.length>1?' '+(i+1):'')+' · '+sourceName(u))).join('');
  show('D'+d+'　'+x.booth,'<div class="identity"><h2>'+esc(x.seller)+'</h2><small>'+esc(x.author)+'</small></div>'+ageDetail(x)+
  (x.note.boothNote?'<p class="panel gameInfo">'+esc(x.note.boothNote)+'</p>':'')+
  (x.note.orderPlan?'<p class="related">'+tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</p>':'')+
@@ -1784,8 +1869,8 @@ function circleDetail(x){
  x.guides.map(j=>{const t=items[j];return '<div class="panel">'+[...new Set(t.options.map(o=>o.kind))].map(tag).join(' ')+' <b>'+esc(t.name)+'</b><div class="tools"><button class="main" data-detail="'+j+'">看价格与款式</button>'+source(t)+'</div></div>'}).join('')+
  moreInfo(x)+
  (!links&&!x.guides.length&&!frames.length&&!x.note.items?.length&&!x.note.web?.length?'<p class="panel">暂未收录品书，可查官方目录或作者公告。</p>':'')+
- '<p class="related">'+[list[x.g].name,...(x.note.orderPlan?[]:tags)].map(t=>'<span>'+esc(t)+'</span>').join('')+'</p><p class="hint">作品关联可能包含旧作，实际品项和价格请以作者公告为准。'+(x.adult||x.note.noPreview?'本站不展示该摊位的图片预览。':'')+'</p>',x.booth);
- galleryOpen(frames);
+ '<p class="related">'+[list[x.g].name,...(x.note.orderPlan?[]:tags)].map(t=>'<span>'+esc(t)+'</span>').join('')+'</p><p class="hint">作品关联可能包含旧作，实际品项和价格请以作者公告为准。'+((x.adult||x.note.noPreview)&&!frames.length?'本站不展示该摊位的图片预览。':'')+'</p>',x.booth);
+ galleryOpen(frames,uncovered);
 }
 function gotoMap(z,i=-1){close();const h='#map-'+z+(i>=0?'-'+i:'');if(location.hash===h)nav();else location.hash=h}
 function focusRow(i){
@@ -2524,7 +2609,7 @@ document.addEventListener('click',e=>{
  const a=b.dataset;
  if(a.frames!=null){
   const t=stateTrip().stops[+a.frames];
-  show('D'+d+' · '+t.code+'　'+t.seller,galleryMarkup(),t.r?.booth||(t.no?'#'+t.no:t.code));galleryOpen(t.frames)
+  show('D'+d+' · '+t.code+'　'+t.seller,galleryMarkup(),t.r?.booth||(t.no?'#'+t.no:t.code));galleryOpen(t.frames,b.hasAttribute('data-revealed'))
  }
  if(a.spot!=null)focusStop(+a.spot);
  if(a.jump!=null)jumpStop(+a.jump)
@@ -2744,7 +2829,7 @@ document.addEventListener('click',e=>{
  if('circle'in a){
    const row=index[+a.circle];
    if(b.classList.contains('pair'))onFocus(row,false);
-   circleDetail(row)
+   circleDetail(row,b.hasAttribute('data-revealed'))
  }
  if('visit'in a)visit(index[+a.visit]);
  if('focusrow'in a)focusRow(+a.focusrow);
