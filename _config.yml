@@ -1,0 +1,5 @@
+# Generate a second, previewable URL for each song without replacing its JSON endpoint.
+plugins:
+  - jekyll-redirect-from
+redirect_from:
+  json: false

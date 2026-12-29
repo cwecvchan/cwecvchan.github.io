@@ -1,5 +1,6 @@
 ---
 layout: null
-track: {"id":"4T95OyIQ7TcRPZukiXdzmq","title":"Pulse in Flora","artist":"Empty old City","album":"Strings in Owl","added":"2026-12-29T10:00:00.000Z","cover":"https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e023df9c237e870e2bfca52ecdb","apple":"1888375909","youtube":"7gGnC8EAh28","isrc":"JPY392503471","upc":"4573696007333","number":5,"duration":237.533,"links":{"qq":"002vRvAl3zPGsn","netease":"2736681111","deezer":"3924520881","awa":"9e1b87a7ec89b96d3499","tidal":"510561165","amazon":"jp.B0GV369QRP","anghami":"1266744083","bugs":"131859473","flo":"581622120"},"editions":{"netease":"单曲版"},"releases":{"qobuz":"pulse-in-flora-empty-old-city-and-hoyofair/zvnxakv0lnoaa","ototoy":"3647266#title-22204997"}}
+track: {"preview":true,"id":"4T95OyIQ7TcRPZukiXdzmq","title":"Pulse in Flora","artist":"Empty old City","album":"Strings in Owl","added":"2026-12-29T10:00:00.000Z","cover":"https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e023df9c237e870e2bfca52ecdb","apple":"1888375909","youtube":"7gGnC8EAh28","isrc":"JPY392503471","upc":"4573696007333","number":5,"duration":237.533,"links":{"qq":"002vRvAl3zPGsn","netease":"2736681111","deezer":"3924520881","awa":"9e1b87a7ec89b96d3499","tidal":"510561165","amazon":"jp.B0GV369QRP","anghami":"1266744083","bugs":"131859473","flo":"581622120"},"editions":{"netease":"单曲版"},"releases":{"qobuz":"pulse-in-flora-empty-old-city-and-hoyofair/zvnxakv0lnoaa","ototoy":"3647266#title-22204997"}}
+redirect_from: /music/s/4T95OyIQ7TcRPZukiXdzmq/
 ---
 {{ page.track | jsonify }}

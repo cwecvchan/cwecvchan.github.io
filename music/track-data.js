@@ -97,7 +97,7 @@ export function publication({ id, title, artist = '', note = '', cover, added, a
   if (typeof added !== 'string' || !Number.isFinite(Date.parse(added))) {
     throw new TypeError('歌曲的添加时间无效。');
   }
-  const record = { id, title: title.trim(), artist: artist.trim(), note: note.trim(), cover: coverUrl(cover), added };
+  const record = { id, preview:true, title: title.trim(), artist: artist.trim(), note: note.trim(), cover: coverUrl(cover), added };
   if (/^\d{5,14}$/.test(apple || '')) record.apple = apple;
   if (/^[\w-]{11}$/.test(youtube || '')) record.youtube = youtube;
   if (/^[A-Za-z0-9]{14}$/.test(qq || '')) record.qq = qq;
@@ -108,7 +108,7 @@ export function publication({ id, title, artist = '', note = '', cover, added, a
   const json = JSON.stringify(record).replace(/[<>\u007f-\u009f\u2028\u2029\ufeff]|\{(?=[{%#])/g,
     c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
   const path = 'music/tracks/' + id + '.json';
-  const content = '---\nlayout: null\ntrack: ' + json + '\n---\n{{ page.track | jsonify }}\n';
+  const content = '---\nlayout: null\ntrack: ' + json + '\nredirect_from: /music/s/' + id + '/\n---\n{{ page.track | jsonify }}\n';
   const url = 'https://github.com/cwecvchan/cwecvchan.github.io/new/main?filename=' +
     encodeURIComponent(path) + '&value=' + encodeURIComponent(content);
   return { path, content, url };

@@ -1,0 +1,49 @@
+---
+---
+{% assign route = page.redirect.from | split: '/' %}
+{% assign song_id = route[3] %}
+{% assign songs = site.pages | map: 'track' | compact %}
+{% assign song = songs | where: 'id', song_id | first %}
+{% if route[1] == 'music' and route[2] == 's' and song %}
+{% capture headline %}{{ song.title }}{% if song.artist != empty and song.artist %} · {{ song.artist }}{% endif %}{% endcapture %}
+{% capture description %}{% if song.album and song.album != empty %}《{{ song.album }}》 · {% endif %}选择你常用的音乐平台收听{% endcapture %}
+{% assign address = page.redirect.from | absolute_url %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ headline | escape }}</title>
+  <link rel="canonical" href="{{ address | escape }}">
+  <meta name="description" content="{{ description | escape }}">
+  <meta property="og:type" content="music.song">
+  <meta property="og:site_name" content="听歌手记">
+  <meta property="og:url" content="{{ address | escape }}">
+  <meta property="og:title" content="{{ headline | escape }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ headline | escape }}">
+  <meta name="twitter:description" content="{{ description | escape }}">
+  {% if song.cover and song.cover != empty %}
+  <meta property="og:image" content="{{ song.cover | escape }}">
+  <meta property="og:image:secure_url" content="{{ song.cover | escape }}">
+  <meta property="og:image:alt" content="{{ headline | escape }} 封面">
+  <meta name="twitter:image" content="{{ song.cover | escape }}">
+  <meta name="twitter:image:alt" content="{{ headline | escape }} 封面">
+  {% endif %}
+  <style>body{background:#15232e;color:#fff;font:18px/1.5 system-ui;text-align:center;padding:8vh 1em}img{display:block;margin:0 auto 1.5em;width:min(70vw,300px);border-radius:8px}a{color:inherit}</style>
+</head>
+<body>
+  <a id="song" href="/music/?t={{ song.id | url_encode }}">
+    {% if song.cover and song.cover != empty %}<img src="{{ song.cover | escape }}" alt="">{% endif %}
+    {{ headline | escape }}
+  </a>
+  <script>location.replace(document.getElementById('song').href);</script>
+  <noscript><p><a href="https://open.spotify.com/track/{{ song.id | url_encode }}">在 Spotify 打开</a></p></noscript>
+</body>
+</html>
+{% else %}
+<!doctype html><meta charset="utf-8">
+<meta http-equiv="refresh" content="0;url={{ page.redirect.to | escape }}">
+<a href="{{ page.redirect.to | escape }}">继续访问</a>
+{% endif %}
