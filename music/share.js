@@ -142,13 +142,11 @@ function canSend(data) {
   } catch { return false; }
 }
 
-function payload(item) {
-  if (item.file && canSend({files:[item.file]})) {
-    const mixed = {...item.link,files:[item.file]};
-    if (canSend(mixed)) return mixed;
-    return {files:[item.file]};
-  }
-  return canSend(item.link) ? item.link : null;
+// A URL and a full poster in one request can turn the poster into a tiny link
+// thumbnail. Hand off exactly one kind of content per native share operation.
+function payload(item, image=false) {
+  const data=image ? (item.file && {files:[item.file]}) : {title:item.title,url:item.link.url};
+  return data && canSend(data) ? data : null;
 }
 
 function clearPreview() {
@@ -165,7 +163,7 @@ export async function openSharePanel(error='') {
   clearPreview();
   $('share-text').hidden=true;
   $('copy-caption').textContent='复制歌名和链接';
-  $('poster').hidden=$('save-poster').hidden=$('system-share').hidden=true;
+  $('poster').hidden=$('save-poster').hidden=$('send-options').hidden=true;
   $('poster-info').textContent=item.link.title;
   $('poster-info').hidden=false;
   $('poster-status').textContent=item.cover ? '正在生成分享图…' : '';
@@ -180,20 +178,17 @@ export async function openSharePanel(error='') {
     $('poster-info').hidden=true;
     $('poster').hidden=$('save-poster').hidden=false;
   }
-  const data=payload(item);
-  $('system-share').hidden=!data;
-  $('system-share').textContent=data?.files ? '分享图片' : '分享歌名和链接';
+  $('system-link').hidden=!payload(item);
+  $('system-share').hidden=!payload(item,true);
+  $('send-options').hidden=$('system-link').hidden && $('system-share').hidden;
   $('poster-status').textContent=error || (item.file ? '' : '暂时无法生成带封面的图片，仍可分享歌名和链接。');
 }
 
-async function share(fromPanel=false) {
+async function share(image=false) {
   if (!active || busy) return;
   const item=active;
-  const data=payload(item);
-  // Call the native API in the click itself. Waiting for an image can lose user activation.
-  if (!data || (!fromPanel && !data.files && item.cover && !item.hasPreview)) {
-    return openSharePanel();
-  }
+  const data=payload(item,image);
+  if (!data) return openSharePanel();
   busy=true;
   try {
     await navigator.share(data);
@@ -204,6 +199,7 @@ async function share(fromPanel=false) {
 }
 
 send.onclick=()=>share();
+$('system-link').onclick=()=>share();
 $('system-share').onclick=()=>share(true);
 $('copy-caption').onclick=async()=>{
   const value=active.link.text+'\n'+active.link.url;
@@ -220,10 +216,9 @@ $('copy-caption').onclick=async()=>{
   }
 };
 
-export function setShareTrack(track,url,hasPreview) {
+export function setShareTrack(track,url) {
   const title=track.title || 'Spotify 单曲';
   const artist=track.artist || '';
   const text=title+(artist ? ' · '+artist : '');
-  const item=active={title,artist,link:{title:text,text,url},hasPreview,cover:!!track.cover};
-  if (item.cover && navigator.share && navigator.canShare) prepare(item);
+  active={title,artist,link:{title:text,text,url},cover:!!track.cover};
 }

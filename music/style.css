@@ -441,7 +441,7 @@ summary { padding-top: 17px; font-weight: 600; font-size: 15px }
 #share-panel .actions { margin-top: 18px; gap: 9px; flex-wrap: wrap }
 #share-panel .actions .button { flex: 1; padding: 0 10px }
 #open-poster { margin-top: 0 }
-#open-card, #system-share { margin-top: 10px }
+#open-card, #share-panel #send-options { margin-top: 10px }
 @media (max-width: 525px) {
   #listening .actions { gap: 7px }
   #listening .actions .button:not(.round) { padding-inline: 13px; gap: 5px; font-size: 14px }

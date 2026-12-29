@@ -1,5 +1,5 @@
 import {openCard} from './card.js?v=5';
-import {setShareTrack,openSharePanel} from './share.js';
+import {setShareTrack,openSharePanel} from './share.js?v=6';
 import {setCover, drawRipple} from './ambience.js';
 import {isId, parseTrack, coverUrl, loadTrack, publication, serviceId} from './track-data.js?v=5';
 import {destinations, platforms as services, searches, localHelper, instantUrl, sharedIds, validLinks, identify} from './platforms.js?v=4';
@@ -31,8 +31,33 @@ function link(url, text, cls) {
 }
 const home = localHelper ? 'https://cwecvchan.github.io/music/' : location.href;
 const shareUrl = id => instantUrl(home,{id});
-// Keep QR and NFC addresses stable. Only published pages can supply per-song preview tags.
-const previewUrl = track => track.preview ? new URL('./s/'+track.id+'/',home).href : currentUrl(track);
+// Only the public track ID and validated platform IDs belong in a shared URL.
+const previewOrigin = 'https://music-link-cwe.neon-lily-2872.chatgpt.site';
+function previewUrl(track) {
+  if (track.preview) return new URL('./s/'+track.id+'/',home).href;
+  const page = new URL('/s/'+track.id,previewOrigin);
+  page.search = new URL(instantUrl(home,track)).hash.slice(1);
+  return page.href;
+}
+
+async function sharedTrack(id) {
+  // Spotify oEmbed omits the artist. Use the same public metadata as the link
+  // preview, with the existing lookup as a fallback during a service outage.
+  try {
+    const response=await fetch(previewOrigin+'/info/'+id,{
+      credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(4200)
+    });
+    if (response.ok) {
+      const item=await response.json();
+      if (item.id===id && typeof item.title==='string' && item.title && coverUrl(item.cover)) {
+        const data={title:item.title,cover:item.cover};
+        for (const key of ['artist','album']) if (typeof item[key]==='string' && item[key]) data[key]=item[key];
+        return data;
+      }
+    }
+  } catch {}
+  return loadTrack(id,AbortSignal.timeout(6000));
+}
 const songlink = id => 'https://song.link/s/' + id;
 const spotify = id => 'https://open.spotify.com/track/' + id;
 const params = new URLSearchParams(location.search);
@@ -122,7 +147,7 @@ function morePlatforms(track) {
 }
 $('about').onclick = () => {
   const p = node('p','hint','分享页只提供平台链接。网页会用 Spotify 歌曲编号、歌名和歌手查询公开目录，推荐语仅在你收录歌曲时随文件提交给 GitHub。');
-  const extra = node('p','hint','网页通过 Jina Reader 查询 Songlink、网易云音乐、QQ 音乐和 Deezer 的公开信息，也会查询 Apple 和 FLO 的歌曲目录。匹配结果在本机缓存七天。二维码在当前设备生成。');
+  const extra = node('p','hint','网页通过 Jina Reader 查询 Songlink、网易云音乐、QQ 音乐和 Deezer 的公开信息，也会查询 Apple 和 FLO 的歌曲目录。匹配结果在本机缓存七天。临时分享页通过听歌手记的公开预览服务读取 Spotify 曲目信息。只有歌曲和平台编号会出现在分享网址中。二维码在当前设备生成。');
   const published = node('p','hint','收录后，GitHub 会再查询公开曲库，包括 Deezer 和 MusicBrainz。直达链接可能对应同一录音的其他发行版本。标为“搜索”的按钮打开搜索结果。');
   const list=node('p','hint');
   for (const [name,url] of [['Songlink','https://odesli.co/'],['Jina Reader','https://jina.ai/reader/'],['MusicBrainz','https://musicbrainz.org/']]) {
@@ -191,7 +216,14 @@ function showTrack(track) {
   $('note').textContent = track.note || '';
   $('sleeve').href = spotify(track.id);
   setCover($('art'), coverUrl(track.cover));
-  setShareTrack(track,previewUrl(track),!!track.preview);
+  const url = previewUrl(track);
+  const description = [track.artist,track.album].filter(Boolean).join(' · ') || track.title || '选择音乐平台收听';
+  // Also refresh the current document for in-browser share menus.
+  for (const [key,value] of Object.entries({title:$('title').textContent,description,url,image:coverUrl(track.cover)})) {
+    document.querySelector('meta[property="og:'+key+'"]').content = value;
+  }
+  document.querySelector('meta[name="description"]').content = description;
+  setShareTrack(track,url);
   platforms(track);
 }
 function currentUrl(track) {
@@ -334,7 +366,7 @@ $('copy-result').onclick = () => copy(draft.id, $('result-url').value);
 $('result-card').onclick = () => {
   if (!draft) return;
   const saved = catalog.some(t=>t.id===draft.id);
-  openCard(draft,saved ? shareUrl(draft.id) : $('result-url').value,saved);
+  openCard(draft,$('result-card').dataset.url,saved);
 };
 let debounce;
 let autoArtist = '';
@@ -364,8 +396,9 @@ function updatePreview(track, pending=false, saved=false) {
   if (!saved) Object.assign(links,manualPlatforms());
   $('result-card').disabled = pending;
   const preview={...draft,links};
-  const url = saved ? previewUrl(track) : instantUrl(home,preview);
-  $('preview').href = $('result-url').value = url;
+  $('result-url').value = previewUrl(saved ? track : preview);
+  $('preview').href = saved ? shareUrl(track.id) : instantUrl(home,preview);
+  $('result-card').dataset.url = $('preview').href;
   const direct=destinations(preview);
   $('found').replaceChildren(...direct.map(d=>{
     const a=link(d.url,'','chip');
@@ -499,7 +532,7 @@ async function start() {
     let t={id:requested,links:{...cached?.links,...ids}};
     try {
       if (Object.keys(t.links).length) {
-        t={...cached,...t,...await loadTrack(requested,AbortSignal.timeout(6000))};
+        t={...cached,...t,...await sharedTrack(requested)};
         showTrack(t);
       } else {
         t=await discover(requested,AbortSignal.timeout(20000),partial=>{
@@ -511,6 +544,13 @@ async function start() {
     } catch {
       showTrack(t);
       if (!t.title) explain('暂时没有读到歌曲信息。请在 Spotify 或更多平台中核对这首歌。');
+    }
+    if (!t.artist && !Object.keys(ids).length) {
+      try {
+        const info=await sharedTrack(requested);
+        showTrack({...t,...info});
+        explain('');
+      } catch { /* Keep the working Spotify destination. */ }
     }
     if (params.has('card') && current) showCard(current);
   } else if (catalog.length) {

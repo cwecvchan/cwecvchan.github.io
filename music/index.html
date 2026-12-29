@@ -8,12 +8,14 @@
   <meta name="description" content="我喜欢的歌，分享给你。选一首歌，用你常用的音乐平台打开。">
   <meta property="og:title" content="听歌手记 · 分享一首歌">
   <meta property="og:description" content="打开歌曲，选择你常用的音乐平台。">
+  <meta property="og:image" content="">
+  <meta property="og:url" content="">
   <meta property="og:type" content="website">
   <title>听歌手记 · 我的歌单</title>
   <link rel="icon" href="./mark.svg?v=3">
   <link rel="preload" href="./dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=5">
-  <script type="module" src="./app.js?v=5"></script>
+  <link rel="stylesheet" href="./style.css?v=6">
+  <script type="module" src="./app.js?v=6"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
@@ -152,7 +154,7 @@
           <div class="actions">
             <a id="all" class="button glass round" href="./#library" aria-label="全部歌曲" title="全部歌曲" hidden><svg class="icon"><use href="#queue"/></svg></a>
             <button id="listen" aria-label="Spotify 试听" aria-haspopup="dialog" class="button primary"><svg class="icon"><use href="#play"/></svg><span><span class="spotify-name">Spotify </span>试听</span></button>
-            <button id="share-song" class="button glass" title="分享歌名、封面和链接"><svg class="icon"><use href="#send"/></svg>分享</button>
+            <button id="share-song" class="button glass" title="分享歌曲链接"><svg class="icon"><use href="#send"/></svg>分享</button>
             <button id="share" class="button glass" aria-label="复制分享链接"><svg class="icon"><use href="#link"/></svg>复制链接</button>
             <button id="more-services" aria-haspopup="dialog" class="button glass round" title="更多平台" aria-label="更多平台"><svg class="icon"><use href="#dots"/></svg></button>
           </div>
@@ -239,7 +241,10 @@
         <a id="save-poster" class="button primary" download hidden>保存分享图</a>
         <button id="copy-caption" class="button glass">复制歌名和链接</button>
       </div>
-      <button id="system-share" class="button glass wide" hidden>系统分享</button>
+      <div class="actions" id="send-options" hidden>
+        <button id="system-link" class="button glass" hidden>分享链接</button>
+        <button id="system-share" class="button glass" hidden>分享图片</button>
+      </div>
     </div>
   </dialog>
   <dialog id="card" aria-labelledby="card-title">
