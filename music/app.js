@@ -1,7 +1,8 @@
+import {openCard} from './card.js';
 import {setCover, drawRipple} from './ambience.js';
-import {isId, parseTrack, coverUrl, loadTrack, publication, serviceId} from './track-data.js?v=2';
-import {destinations, platforms as services, searches, localHelper, instantUrl, sharedIds, validLinks} from './platforms.js';
-import {discover, stored} from './lookup.js';
+import {isId, parseTrack, coverUrl, loadTrack, publication, serviceId} from './track-data.js?v=4';
+import {destinations, platforms as services, searches, localHelper, instantUrl, sharedIds, validLinks, identify} from './platforms.js?v=4';
+import {discover, stored} from './lookup.js?v=4';
 
 const $ = id => document.getElementById(id);
 const node = (tag, cls, text) => {
@@ -84,7 +85,18 @@ function matcher(id, height) {
   return frame;
 }
 function morePlatforms(track) {
-  const body = [matcher(track.id, 160)];
+  const card = node('button','button glass wide');
+  card.id = 'open-card';
+  card.setAttribute('aria-haspopup','dialog');
+  card.append(icon('qr'),'二维码与 NFC');
+  card.onclick = () => showCard(track);
+  const body = [card];
+  const related = node('div','related');
+  const {ototoy} = track.releases || {};
+  if (/^\d{1,12}#title-\d{1,14}$/.test(ototoy))
+    related.append(link('https://ototoy.jp/_/default/p/'+ototoy,'OTOTOY 购买页 ↗','chip'));
+  if (related.children.length) body.push(related);
+  body.push(matcher(track.id, 160));
   const a = link(songlink(track.id), '打开 Songlink 完整列表', 'text-link');
   const tip = node('p','hint');
   tip.append(a, '。同一录音可能收录在不同专辑中，可播放范围由平台决定。');
@@ -102,7 +114,7 @@ function morePlatforms(track) {
 }
 $('about').onclick = () => {
   const p = node('p','hint','分享页只提供平台链接。网页会用 Spotify 歌曲编号、歌名和歌手查询公开目录，推荐语仅在你收录歌曲时随文件提交给 GitHub。');
-  const extra = node('p','hint','网页通过 Jina Reader 查询 Songlink、网易云音乐、QQ 音乐和 Deezer 的公开信息，也会查询 Apple 的歌曲目录。匹配结果在本机缓存七天。免费查询有次数限制。');
+  const extra = node('p','hint','网页通过 Jina Reader 查询 Songlink、网易云音乐、QQ 音乐和 Deezer 的公开信息，也会查询 Apple 和 FLO 的歌曲目录。匹配结果在本机缓存七天。二维码在当前设备生成。');
   const published = node('p','hint','收录后，GitHub 会再查询公开曲库，包括 Deezer 和 MusicBrainz。直达链接可能对应同一录音的其他发行版本。标为“搜索”的按钮打开搜索结果。');
   const list=node('p','hint');
   for (const [name,url] of [['Songlink','https://odesli.co/'],['Jina Reader','https://jina.ai/reader/'],['MusicBrainz','https://musicbrainz.org/']]) {
@@ -129,6 +141,14 @@ function platforms(track) {
   const direct = destinations(track);
   $('direct-count').textContent = direct.length+' 个直达';
   const elements = direct.map(({key,url})=>service(key,url,track.editions?.[key]));
+  // Only show a separately verified, single-song release. It is not a track ID.
+  const edition = track.releases?.qobuz;
+  if (!direct.some(d=>d.key==='qobuz') && /^[a-z0-9-]{1,100}\/[a-z0-9]{13}$/.test(edition)) {
+    const entry=service('qobuz','https://www.qobuz.com/us-en/album/'+edition,'单曲版');
+    entry.title = '在 Qobuz 打开这首歌的单曲发行页';
+    entry.dataset.release = 'single';
+    elements.push(entry);
+  }
   if (track.title) {
     const q = encodeURIComponent([track.title,track.artist].filter(Boolean).join(' '));
     for (const [key,search] of Object.entries(searches)) {
@@ -165,8 +185,13 @@ function showTrack(track) {
   setCover($('art'), coverUrl(track.cover));
   platforms(track);
 }
-$('share').onclick = () => copy(current.id,catalog.some(t=>t.id===current.id)
-  ? shareUrl(current.id) : instantUrl(home,current));
+function currentUrl(track) {
+  return catalog.some(t=>t.id===track.id) ? shareUrl(track.id) : instantUrl(home,track);
+}
+function showCard(track) {
+  openCard(track,currentUrl(track),catalog.some(t=>t.id===track.id));
+}
+$('share').onclick = () => copy(current.id,currentUrl(current));
 $('listen').onclick = () => {
   const frame = node('iframe');
   frame.title = '在 Spotify 试听' + (current.title || '歌曲');
@@ -229,10 +254,40 @@ $('search-box').oninput = () => { limit = batch; renderList(); };
 
 let draft;
 let request;
+function manualPlatforms() {
+  const field = $('more-urls');
+  const values = {};
+  let message = '';
+  for (const [index,line] of field.value.split(/\r?\n/).entries()) {
+    if (!line.trim()) continue;
+    const entry = Object.entries(identify(line.trim()))[0];
+    if (!entry) {
+      message = '第 '+(index+1)+' 行不是支持的单曲网址，请修改或删除。';
+      break;
+    }
+    const [key,value] = entry;
+    if (['apple','youtube','netease','qq'].includes(key)) {
+      message = '请把第 '+(index+1)+' 行的网址填入上方的 '+services[key][0]+' 栏。';
+      break;
+    }
+    if (values[key] && values[key]!==value) {
+      message = services[key][0]+' 出现了两个不同的网址，请只保留一个。';
+      break;
+    }
+    values[key]=value;
+  }
+  field.setCustomValidity(message);
+  $('url-report').classList.toggle('invalid',!!message);
+  const names = Object.keys(values).map(k=>services[k][0]);
+  $('url-report').textContent = message || (names.length ? '已识别 '+names.join('、')+'。请打开上方的平台链接核对歌曲。' : '');
+  return values;
+}
 function prepareCommit() {
   $('write').removeAttribute('href');
   $('filename').value = $('contents').value = '';
   if (!draft || !$('song-title').value.trim()) return;
+  const manual = manualPlatforms();
+  if (!$('more-urls').validity.valid) return;
   const extras = {};
   for (const name of ['apple','youtube','netease','qq']) {
     const field = $('song-' + name);
@@ -242,7 +297,7 @@ function prepareCommit() {
     if (invalid) return;
   }
   const {url, path, content} = publication({
-    ...draft, auto:validLinks(draft.links), ...extras, title:$('song-title').value, artist:$('song-artist').value, note:$('song-note').value
+    ...draft, auto:validLinks(draft.links), manual, ...extras, title:$('song-title').value, artist:$('song-artist').value, note:$('song-note').value
   });
   $('write').href = url;
   $('filename').value = path;
@@ -259,7 +314,7 @@ $('write').onclick = event => {
       $('song-title').reportValidity();
     } else {
       $('extra').open = true;
-      $('extra').querySelector('input:invalid')?.reportValidity();
+      $('extra').querySelector('input:invalid,textarea:invalid')?.reportValidity();
     }
     return;
   }
@@ -267,6 +322,9 @@ $('write').onclick = event => {
 };
 document.querySelectorAll('input[readonly],textarea[readonly]').forEach(el => el.onclick = () => el.select());
 $('copy-result').onclick = () => copy(draft.id, $('result-url').value);
+$('result-card').onclick = () => {
+  if (draft) openCard(draft,$('result-url').value,catalog.some(t=>t.id===draft.id));
+};
 let debounce;
 let autoArtist = '';
 function resetDraft() {
@@ -274,6 +332,7 @@ function resetDraft() {
   request?.abort();
   request = draft = null;
   autoArtist = '';
+  $('url-report').textContent = '';
   $('result').hidden = $('error').hidden = true;
   $('generate').hidden = false;
   $('retry-row').hidden = true;
@@ -291,6 +350,8 @@ function updatePreview(track, pending=false, saved=false) {
     const manual=serviceId(key,$('song-'+key).value);
     if (manual) links[key]=manual;
   }
+  if (!saved) Object.assign(links,manualPlatforms());
+  $('result-card').disabled = pending;
   const preview={...draft,links};
   const url = saved ? shareUrl(track.id) : instantUrl(home,preview);
   $('preview').href = $('result-url').value = url;
@@ -359,8 +420,15 @@ function enriched(track, extra={}) {
   return {...track,artist:track.artist || extra.artist,album:track.album || extra.album,links,checked:!!extra.source};
 }
 
-async function getCatalog() {
-  const [data, matches]=await Promise.all([metadataFile('./catalog.json'),metadataFile('./matches.json').catch(()=>({}))]);
+async function getCatalog(songId) {
+  // A tag for a saved track can request that record without fetching the full library.
+  const records = songId && !localHelper
+    ? metadataFile('./tracks/'+songId+'.json').then(track=>{
+        if (track?.id!==songId || !track.title) throw Error('missing track');
+        return [track];
+      }).catch(()=>metadataFile('./catalog.json'))
+    : metadataFile('./catalog.json');
+  const [data, matches]=await Promise.all([records,metadataFile('./matches.json').catch(()=>({}))]);
   const list=data.filter(t=>t && isId(t.id) && typeof t.title==='string' && t.title.trim());
   let resolved=matches;
   if (list.some(t=>!matches[t.id])) {
@@ -404,13 +472,17 @@ async function start() {
   $('add').hidden = single;
   if (requested !== null && !single) explain('分享链接里的歌曲编号无效，下面显示的是公开歌单。');
   try {
-    catalog = await getCatalog();
+    catalog = await getCatalog(single && !location.hash ? requested : null);
   } catch {
     if (!single) explain('歌单暂时无法加载，请稍后刷新。你仍然可以生成单曲链接。');
   }
   if (single) {
     const saved = catalog.find(t => t.id === requested);
-    if (saved) return showTrack(saved);
+    if (saved) {
+      showTrack(saved);
+      if (params.has('card')) showCard(saved);
+      return;
+    }
     const ids=sharedIds(location.hash);
     const cached=stored(requested);
     let t={id:requested,links:{...cached?.links,...ids}};
@@ -429,6 +501,7 @@ async function start() {
       showTrack(t);
       if (!t.title) explain('暂时没有读到歌曲信息。请在 Spotify 或更多平台中核对这首歌。');
     }
+    if (params.has('card') && current) showCard(current);
   } else if (catalog.length) {
     showTrack(catalog[0]);
     $('library').hidden = false;

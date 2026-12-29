@@ -12,11 +12,36 @@
   <title>听歌手记 · 我的歌单</title>
   <link rel="icon" href="./mark.svg?v=3">
   <link rel="preload" href="./dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=3">
-  <script type="module" src="./app.js?v=3"></script>
+  <link rel="stylesheet" href="./style.css?v=4">
+  <script type="module" src="./app.js?v=4"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="flo" viewBox="0 0 24 24">
+      <rect width="24" height="24" rx="5.6" fill="#3645ff"/>
+      <path stroke="#fff" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M3.7 15.7V8.4h4m-4 3.4h3m3.5-3.4v7.3h3.3M20.7 12c0 5-5.8 5-5.8 0s5.8-5 5.8 0Z"/>
+    </symbol>
+    <symbol id="yandex" viewBox="0 0 24 24">
+      <rect width="24" height="24" rx="5.5" fill="#120a0b"/>
+      <path fill="#ffdf00" d="M13 2.2 15 6l2.1-2.9-.3 4.1 3.5-1.6-2.2 3.3 3.9.7-3.6 1.1 3.4 2.5-4.4-1.1 3.1 5-4.7-4.2 1.4 7.2-3.2-6.5-3.3 8.2 1.7-9.1-9.2 5.5 7.4-7-9-1.3 9-1.2-6.7-4.4 8.3 2.9L8.5 2l5 4.1Z"/>
+    </symbol>
+    <symbol id="boomplay" viewBox="0 0 24 24">
+      <rect width="24" height="24" rx="5.5" fill="#111"/>
+      <path fill="#00f6f7" d="M8.5 3.5h6.1c5.3 0 5.8 6.5.8 7.7 6.1 1.4 3.4 9.2-1.7 9.2H6.5c-1.2 0-1.9-.9-1.6-2.1l1.1-4.7 4.2.7a2.1 2.1 0 1 0 2.3-1.4l-6.1-1 1.2-5.4 3.6.6a1.8 1.8 0 1 0 2-1.1l-5.1-.9Z"/>
+    </symbol>
+    <symbol id="melon" viewBox="0 0 24 24">
+      <circle cx="10.9" cy="13.9" r="6.6" fill="none" stroke="#00d344" stroke-width="3.9"/>
+      <circle cx="18.5" cy="4.1" r="3.1" fill="#00d344"/>
+    </symbol>
+    <symbol id="genie" viewBox="0 0 24 24">
+      <path d="M16 9a4.7 4.7 0 0 0-9.4 0v3a4.7 4.7 0 0 0 9.4 0m.2-8.1v12.7c0 4.7-4.8 6.3-8.2 3.6" fill="none" stroke="#0096f5" stroke-width="3.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="vibe" viewBox="0 0 24 24">
+      <defs><linearGradient id="vibe-spectrum" x1="18%" y1="0%" x2="82%" y2="100%"><stop stop-color="#ff1548"/><stop offset=".45" stop-color="#e21087"/><stop offset="1" stop-color="#5926fb"/></linearGradient></defs>
+      <rect width="24" height="24" rx="5.5" fill="url(#vibe-spectrum)"/>
+      <path d="M4.4 7.4v5.4m3.8-7.7v10.7M12 9v10m3.8-13.9v10.7m3.8-8.4v5.4" stroke="#fff" stroke-width="2.45"/>
+    </symbol>
+    <symbol id="qr" viewBox="0 0 24 24"><rect x="3" y="3" width="6.5" height="6.5" rx="1"/><rect x="14.5" y="3" width="6.5" height="6.5" rx="1"/><rect x="3" y="14.5" width="6.5" height="6.5" rx="1"/><path d="M14.5 14.5h2.2v2.2h-2.2V21m6.5-6.5v2.2m0 2.8V21h-2.5"/></symbol>
     <symbol id="queue" viewBox="0 0 24 24"><path d="M3 5h17M3 11h10M3 17h7m9-7v7.2m0-7.2 3 1.1"/><ellipse cx="16.5" cy="17.5" rx="2.5" ry="2.2"/></symbol>
     <symbol id="dots" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="5.2" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.8" cy="12" r="1.8"/></g></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path d="M5 4.1a1.75 1.75 0 0 1 2.66-1.5l13.1 7.9a1.76 1.76 0 0 1 0 3l-13.1 7.9A1.75 1.75 0 0 1 5 19.9Z" fill="currentColor" stroke="none"/></symbol>
@@ -164,6 +189,7 @@
           <button id="copy-result" type="button" class="button primary"><svg class="icon"><use href="#copy"/></svg>复制链接</button>
           <a id="preview" class="button glass" target="_blank" rel="noopener">查看分享页<svg class="icon"><use href="#out"/></svg></a>
         </div>
+        <button id="result-card" class="button glass wide" type="button" aria-haspopup="dialog"><svg class="icon"><use href="#qr"/></svg>二维码与 NFC</button>
         <p id="duplicate" class="hint" hidden>这首歌已经在公开歌单里，可以直接分享。</p>
         <div class="retry-row" id="retry-row" hidden><button id="retry" type="button" class="text-link">重新匹配</button></div>
         <details id="publish">
@@ -179,6 +205,8 @@
             <label class="field">QQ 音乐<input type="url" id="song-qq" placeholder="https://y.qq.com/n/ryqq_v2/songDetail/…" maxlength="700"></label>
             <label class="field">Apple Music<input type="url" id="song-apple" placeholder="https://music.apple.com/…" maxlength="700"></label>
             <label class="field">YouTube Music<input type="url" id="song-youtube" placeholder="https://music.youtube.com/watch?v=…" maxlength="700"></label>
+            <label class="field">其他平台的单曲网址，每行一个<textarea id="more-urls" rows="3" maxlength="6000" placeholder="可粘贴 Melon、Genie、NAVER VIBE、TIDAL 等平台的单曲网址" spellcheck="false"></textarea></label>
+            <p id="url-report" class="hint" role="status"></p>
           </details>
           <a id="write" target="_blank" rel="noopener noreferrer" class="button primary wide">去 GitHub 确认收录<svg class="icon"><use href="#out"/></svg></a>
           <p class="hint">在 GitHub 点 <b>Commit changes…</b>，选择提交到 <b>main</b>，再点 <b>Commit changes</b>。更新可能需要几分钟。</p>
@@ -196,6 +224,24 @@
     <div class="inside">
       <div class="dialog-bar"><h2 id="options-title">更多平台</h2><button class="icon-button" data-close aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div>
       <div id="options-body"></div>
+    </div>
+  </dialog>
+  <dialog id="card" aria-labelledby="card-title">
+    <div class="inside">
+      <div class="dialog-bar"><h2 id="card-title">二维码与 NFC</h2><button class="icon-button" data-close aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div>
+      <div class="code-panel">
+        <canvas id="code" role="img" aria-label="扫码打开歌曲分享页" hidden></canvas>
+        <p id="card-song" dir="auto"></p>
+      </div>
+      <input id="card-url" class="manual" type="text" aria-label="歌曲分享网址" readonly>
+      <div class="actions">
+        <button id="card-copy" type="button" class="button primary">复制网址</button>
+        <a id="save-code" class="button glass" hidden download>保存二维码</a>
+      </div>
+      <p id="card-guide" class="hint"></p>
+      <p id="nfc-guide" class="hint"></p>
+      <button id="write-tag" type="button" class="button glass wide" hidden>写入空白 NFC 标签</button>
+      <p id="card-status" class="hint" role="status"></p>
     </div>
   </dialog>
   <div id="toast" popover="manual" role="status"></div>

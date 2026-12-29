@@ -80,28 +80,55 @@ class SongPage(HTMLParser):
 
 # Never follow a link from another service. Keep only a bounded platform identifier.
 def identify(url):
-    parsed = urlsplit(url)
-    host, path = parsed.hostname or '', parsed.path.rstrip('/')
-    if parsed.scheme != 'https' or parsed.username or parsed.password or parsed.port:
+    if not isinstance(url, str) or len(url) > 2048 or re.search(r'[\x00-\x20\\\x7f]', url):
         return {}
-    host = host.removeprefix('www.')
-    q = parse_qs(parsed.query)
+    try:
+        parsed = urlsplit(url)
+        q = parse_qs(parsed.query, keep_blank_values=True, max_num_fields=64)
+    except ValueError:
+        return {}
+    # Reject credentials, ports, blank or repeated ID parameters. Keep no query
+    # string in the output, including tracking tags and possible redirect URLs.
+    if parsed.scheme != 'https' or parsed.netloc.lower() != parsed.hostname:
+        return {}
+    host = parsed.hostname.removeprefix('www.')
+    path = parsed.path.removesuffix('/')
+
     def arg(key):
-        return q.get(key, [''])[0]
-    if host == 'music.apple.com' and '/album/' in path and re.fullmatch(r'\d{5,14}', arg('i')):
-        return {'apple': arg('i')}
+        values = q.get(key, [])
+        return values[0] if len(values) == 1 else ''
+
+    if host == 'geo.music.apple.com':
+        host = 'music.apple.com'
+    if host == 'music.apple.com' and 'i' in q:
+        if re.fullmatch(r'/(?:[a-zA-Z]{2}/)?album/(?:[^/]+/)?[0-9]{5,14}', path) and re.fullmatch(r'[0-9]{5,14}', arg('i')):
+            return {'apple': arg('i')}
+        return {}
+    for domain, endpoint, parameter, key in (
+        ('melon.com', '/song/detail.htm', 'songId', 'melon'),
+        ('genie.co.kr', '/detail/songInfo', 'xgnm', 'genie'),
+    ):
+        if host == domain and path == endpoint and re.fullmatch(r'[1-9][0-9]{0,14}', arg(parameter)):
+            return {key: arg(parameter)}
     if host in ('music.youtube.com', 'youtube.com') and path == '/watch' and re.fullmatch(r'[\w-]{11}', arg('v'), re.ASCII):
         return {'youtube': arg('v')}
     if host == 'music.amazon.com' and re.fullmatch('/albums/[A-Z0-9]{10}', path) and re.fullmatch('[A-Z0-9]{10}', arg('trackAsin')):
         return {'amazon': path.split('/')[-1] + '.' + arg('trackAsin')}
     if host == 'music.163.com' and path in ('/song', '/m/song') and re.fullmatch(r'[1-9]\d{0,14}', arg('id')):
         return {'netease': arg('id')}
+    if parsed.hostname in ('m.music-flo.com', 'www.music-flo.com'):
+        match = re.fullmatch(r'/detail/track/([1-9][0-9]{0,14})(?:/details)?', path)
+        return {'flo': match[1]} if match else {}
+    tidal = ('tidal', r'/(?:browse/)?(?:album/[0-9]+/)?track/([0-9]{1,14})')
     patterns = {
         'music.apple.com': ('apple', r'/(?:\w{2}/)?song/(?:[^/]+/)?(\d{5,14})'),
         'youtu.be': ('youtube', r'/([\w-]{11})'),
         'deezer.com': ('deezer', r'/(?:\w{2}/)?track/(\d{1,14})'),
-        'tidal.com': ('tidal', r'/(?:browse/)?(?:album/\d+/)?track/(\d{1,14})'),
-        'listen.tidal.com': ('tidal', r'/track/(\d{1,14})'),
+        'tidal.com': tidal,
+        'listen.tidal.com': tidal,
+        'music.yandex.ru': ('yandex', r'/(?:album/[1-9][0-9]{0,14}/)?track/([1-9][0-9]{0,14})'),
+        'boomplay.com': ('boomplay', r'/songs/([1-9][0-9]{0,14})'),
+        'vibe.naver.com': ('vibe', r'/track/([1-9][0-9]{0,14})'),
         'pandora.com': ('pandora', r'/(?:artist/[^/]+/[^/]+/[^/]+/)?(TR:?[A-Za-z0-9]{4,28})'),
         's.awa.fm': ('awa', r'/track/([a-f0-9]{12,32})'),
         'soundcloud.com': ('soundcloud', r'/([\w-]{1,80}/[\w-]{1,160})'),
@@ -179,6 +206,41 @@ def apple(t):
     return best(picks)
 
 
+def flo_rows(title):
+    url = 'https://www.music-flo.com/api/search/v2/search?keyword=' + quote(title, safe='')
+    data = read(url + '&searchType=TRACK&sortType=ACCURACY&size=5')
+    groups = data.get('data', {}).get('list') or []
+    return (groups[0].get('list') or [])[:5] if groups else []
+
+
+def flo_match(track, rows):
+    """Require exact artist credits and corroborate with the album or playing time."""
+    title, artist, album = (norm(track.get(k)) for k in ('title', 'artist', 'album'))
+    seconds = track.get('duration') or 0
+    if not title or not artist or not (album or seconds > 0):
+        return {}
+    matches = set()
+    for row in rows:
+        if row.get('svcStreamingYn') != 'Y' or row.get('dimYn') != 'N':
+            continue
+        sid = str(row.get('id', ''))
+        if not re.fullmatch(r'[1-9][0-9]{0,14}', sid) or norm(row.get('name')) != title:
+            continue
+        names = [norm(a.get('name')) for a in row.get('artistList') or []]
+        if not all(names) or ''.join(names) != artist:
+            continue
+        if album and norm((row.get('album') or {}).get('title')) != album:
+            continue
+        clock = re.fullmatch(r'([0-9]{1,3}):([0-5][0-9])', row.get('playTime') or '')
+        if not clock:
+            continue
+        duration = 60 * int(clock[1]) + int(clock[2])
+        if not duration or (seconds and abs(seconds - duration) > 3):
+            continue
+        matches.add(sid)
+    return {'flo': matches.pop()} if len(matches) == 1 else {}
+
+
 def merge(t, attrs):
     for key in ('artist','album','number','duration','isrc','upc'):
         if attrs.get(key) and not t.get(key):
@@ -192,15 +254,21 @@ def resolve(track):
     source = attempt('Songlink',lambda: songlink(t))
     merge(t,source)
     links = dict(source.get('links',{}))
+    saved_flo = t.get('flo') or (t.get('links') or {}).get('flo')
+    if isinstance(saved_flo, str) and re.fullmatch(r'[1-9][0-9]{0,14}', saved_flo):
+        links['flo'] = saved_flo
     if t.get('artist'):
         details = attempt('Deezer',lambda: deezer(t, links.get('deezer')))
         if details.get('deezer'):
             links['deezer'] = details['deezer']
             merge(t, details)
-        with concurrent.futures.ThreadPoolExecutor(3) as pool:
+        with concurrent.futures.ThreadPoolExecutor(4) as pool:
             cn = pool.submit(attempt,'CN',lambda: chinese.lookup(dict(t)))
             brain = pool.submit(attempt,'MusicBrainz',lambda: mb.lookup(dict(t)))
             itunes = pool.submit(attempt,'Apple',lambda: apple(dict(t)))
+            flo = None
+            if 'flo' not in links and norm(t['artist']) and norm(t['title']):
+                flo = pool.submit(attempt, 'FLO', lambda: flo_rows(t['title']), [])
             apple_data, musicbrainz, chinese_data = itunes.result(), brain.result(), cn.result()
         merge(t, apple_data)
         merge(t, musicbrainz)
@@ -210,6 +278,8 @@ def resolve(track):
         if apple_data.get('apple'):
             links['apple'] = apple_data['apple']
         links.update(chinese_data)
+        if flo and 'flo' not in links:
+            links.update(attempt('FLO match', lambda: flo_match(t, flo.result())))
     # Explicit manual mappings win in the browser even if a service is temporarily unavailable.
     out = {k:t[k] for k in ('artist','album','duration','isrc','upc') if t.get(k)}
     out['links'] = links

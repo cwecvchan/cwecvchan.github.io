@@ -1,10 +1,10 @@
-import {loadTrack, isId} from './track-data.js?v=2';
-import {identify, validLinks, localHelper} from './platforms.js';
+import {loadTrack, isId} from './track-data.js?v=4';
+import {identify, validLinks, localHelper} from './platforms.js?v=4';
 
 const norm = s => String(s || '').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 const compact = v => typeof v === 'string' && v.length <= 160 ? v.trim() : '';
 const within = (a,b,n=3) => !a || !b || Math.abs(a-b)<=n;
-const cachedKey = id => 'music:match:1:' + id;
+const cachedKey = id => 'music:match:2:' + id;
 const age = 7 * 86400000;
 
 export function stored(id) {
@@ -17,12 +17,12 @@ export function stored(id) {
   return null;
 }
 
-async function json(url,signal,headers={}) {
+async function json(url,signal,headers={},timeout=localHelper ? 64000 : 12000) {
   const ctrl = new AbortController();
   const cancel = () => ctrl.abort();
   signal?.throwIfAborted();
   signal?.addEventListener('abort',cancel,{once:true});
-  const timer = setTimeout(cancel,localHelper ? 64000 : 12000);
+  const timer = setTimeout(cancel,timeout);
   try {
     const response = await fetch(url,{signal:ctrl.signal,headers,credentials:'omit',referrerPolicy:'no-referrer'});
     if (!response.ok) throw Error('HTTP '+response.status);
@@ -84,6 +84,22 @@ export function chineseMatch(t, service, data) {
   });
   return validLinks({[service]:pick(scores)?.id});
 }
+// A matching title alone is not enough to distinguish releases on FLO.
+export function floMatch(t, data) {
+  const rows = data?.data?.list?.[0]?.list;
+  if (!Array.isArray(rows) || !norm(t.artist) || !norm(t.title) || (!norm(t.album) && !t.duration)) return {};
+  const found = new Set();
+  for (const song of rows.slice(0,5)) {
+    if (song?.svcStreamingYn !== 'Y' || song.dimYn !== 'N' || norm(song.name)!==norm(t.title)) continue;
+    if (!Array.isArray(song.artistList) || norm(song.artistList.map(x=>x?.name).join(' '))!==norm(t.artist)) continue;
+    const time = /^(\d{1,3}):([0-5]\d)$/.exec(song.playTime);
+    if (!time || (t.duration && Math.abs(t.duration - (60*Number(time[1])+Number(time[2]))) > 3)) continue;
+    if (norm(t.album) && norm(song.album?.title)!==norm(t.album)) continue;
+    const id = validLinks({flo:String(song.id)}).flo;
+    if (id) found.add(id);
+  }
+  return found.size===1 ? {flo:[...found][0]} : {};
+}
 export function appleMatch(t, rows) {
   const candidates = rows.filter(s=>s.kind==='song').map(s=>{
     const seconds=s.trackTimeMillis/1000;
@@ -143,6 +159,8 @@ export async function discover(id, signal, report=()=>{}, refresh=false, inputAr
           t.album=compact(d.album?.title);
         }
       })(),
+      t.links.flo ? null : json('https://www.music-flo.com/api/search/v2/search?keyword='+query+
+        '&searchType=TRACK&sortType=ACCURACY&size=5',signal,{},4500),
       ...[['qq',qq],['netease',ne]].filter(([k])=>!t.links[k] || refresh).map(async ([k,url])=>{
         const data=await metadata(url,signal);
         Object.assign(t.links,chineseMatch(t,k,data));
@@ -161,7 +179,8 @@ export async function discover(id, signal, report=()=>{}, refresh=false, inputAr
       }
     }
     // A late duration may rule out a namesake or confirm alternate credits.
-    for (const task of done.slice(2)) {
+    if (done[2].status==='fulfilled') Object.assign(t.links,floMatch(t,done[2].value));
+    for (const task of done.slice(3)) {
       if (task.status==='fulfilled') {
         const key=task.value[0];
         delete t.links[key];

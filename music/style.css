@@ -410,3 +410,24 @@ summary { padding-top: 17px; font-weight: 600; font-size: 15px }
   #ripple { display: none }
   #services { background: var(--glass) }
 }
+
+/* QR code and NFC tools only open on request. */
+#card { width: min(440px, 100% - 24px) }
+#card .dialog-bar { margin-bottom: 12px }
+.code-panel { display: grid; justify-items: center; gap: 12px; margin: 15px auto }
+#code { width: min(62vw, 30svh, 236px); height: auto; border-radius: 14px; background: white }
+#card-song { text-align: center; overflow-wrap: anywhere; min-width: 0; max-width: 100%; font-size: 17px; font-weight: 600 }
+#card-url { font-size: 14px; padding-block: 9px; text-overflow: ellipsis; color: var(--soft) }
+#card .actions { margin-top: 12px }
+#card .actions > * { flex: 1; padding-inline: 8px }
+#card-guide, #nfc-guide, #card-status { font-size: 13px; line-height: 1.6; margin-top: 12px }
+#card-status { color: var(--mist); font-weight: 600 }
+#card-status:empty, #url-report:empty { display: none }
+#open-card { margin: 0 0 16px }
+#result-card { margin-top: 10px }
+#url-report.invalid { color: #ffbcc5 }
+#result-card:disabled { opacity: .55; cursor: progress }
+@media (max-width: 714px) {
+  #services:has(.service:nth-child(13)) .service { min-height: 50px }
+}
+#options-body .related { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px }

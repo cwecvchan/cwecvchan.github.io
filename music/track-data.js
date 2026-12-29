@@ -64,6 +64,7 @@ export function serviceId(service, value) {
     if (service === 'netease' && /^(?:y\.)?music\.163\.com$/.test(url.hostname)) {
       const u = url.hash.startsWith('#/') ? new URL(url.origin+url.hash.slice(1)) : url;
       if (!/^\/(?:m\/)?song\/?$/.test(u.pathname)) return '';
+      if (u.searchParams.getAll('id').length!==1) return '';
       const id = u.searchParams.get('id');
       return /^[1-9]\d{0,14}$/.test(id) ? id : '';
     }
@@ -73,13 +74,15 @@ export function serviceId(service, value) {
       const mid = url.searchParams.get('songmid');
       return /\/song(?:Detail)?\/?/i.test(url.pathname) && /^[a-zA-Z0-9]{14}$/.test(mid) ? mid : '';
     }
-    if (service === 'apple' && url.hostname === 'music.apple.com') {
+    if (service === 'apple' && ['music.apple.com','geo.music.apple.com'].includes(url.hostname)) {
+      if (url.searchParams.getAll('i').length>1) return '';
       const path = url.pathname.match(/^\/(?:[a-z]{2}\/)?(song|album)\/(?:[^/]+\/)?(\d{5,14})\/?$/i);
       if (!path) return '';
       const id = path[1] === 'album' ? url.searchParams.get('i') : path[2];
       return /^\d{5,14}$/.test(id) ? id : '';
     }
     if (service === 'youtube') {
+      if (url.searchParams.getAll('v').length>1) return '';
       const id = url.hostname === 'youtu.be' ? url.pathname.slice(1) :
         /^(?:(?:www|music|m)\.)?youtube\.com$/.test(url.hostname) && url.pathname === '/watch' ? url.searchParams.get('v') : '';
       return /^[\w-]{11}$/.test(id) ? id : '';
@@ -88,7 +91,7 @@ export function serviceId(service, value) {
   return '';
 }
 
-export function publication({ id, title, artist = '', note = '', cover, added, apple, youtube, qq, netease, auto }) {
+export function publication({ id, title, artist = '', note = '', cover, added, apple, youtube, qq, netease, auto, manual }) {
   if (!isId(id)) throw new TypeError('Spotify 歌曲编号无效。');
   if (typeof title !== 'string' || !title.trim()) throw new TypeError('请填写歌名。');
   if (typeof added !== 'string' || !Number.isFinite(Date.parse(added))) {
@@ -100,6 +103,7 @@ export function publication({ id, title, artist = '', note = '', cover, added, a
   if (/^[A-Za-z0-9]{14}$/.test(qq || '')) record.qq = qq;
   if (/^[1-9]\d{0,14}$/.test(netease || '')) record.netease = netease;
   if (auto && Object.keys(auto).length) record.auto = auto;
+  if (manual && Object.keys(manual).length) record.links = manual;
   // 保留单行 JSON，防止备注里的换行、Liquid 标签或 HTML 被当作模板处理。
   const json = JSON.stringify(record).replace(/[<>\u007f-\u009f\u2028\u2029\ufeff]|\{(?=[{%#])/g,
     c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
