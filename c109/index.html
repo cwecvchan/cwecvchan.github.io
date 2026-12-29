@@ -524,6 +524,9 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
     }
     return out;
   }
+  function stop(seller,done,note){
+    return note.trim()?{seller,done,memo:note}:{seller,done};
+  }
   function cleanStops(rows){
     const out={};
     if(!record(rows))return out;
@@ -531,7 +534,7 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
       if(!key.startsWith('stop-'))continue;
       const id=key.slice(5),entry=field(rows,key);
       if(!record(entry)||!id||id.length>80||id!==id.trim()||/[\x00-\x1f\x7f]/.test(id))continue;
-      out[key]={seller:text(field(entry,'seller')).trim(),done:field(entry,'done')===true};
+      out[key]=stop(text(field(entry,'seller')).trim(),field(entry,'done')===true,text(field(entry,'memo')));
     }
     return out;
   }
@@ -596,10 +599,11 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
     // A removal on either device wins over an offline edit to a shared booth.
     for(const k of mergeSet(...[b,l,r].map(s=>Object.keys(s.buy)))){
       const old=b.buy[k],left=l.buy[k],right=r.buy[k];
-      out.buy[k]=left&&right?{
-        seller:scalar(old?.seller??'',left.seller,right.seller),
-        done:scalar(old?.done??false,left.done,right.done)
-      }:left||right;
+      out.buy[k]=left&&right?stop(
+        scalar(old?.seller??'',left.seller,right.seller),
+        scalar(old?.done??false,left.done,right.done),
+        memo(old?.memo??'',left.memo??'',right.memo??'')
+      ):left||right;
     }
     for(const k of ['fav','picked'])out[k]=mergeSet(b[k],l[k],r[k]);
     out.mine=scalar(b.mine,l.mine,r.mine)&&out.picked.length>0;
@@ -732,7 +736,7 @@ const Cloud=(()=>{
    for(let step=0;step<5;step++){
     const before=current();
     const writing=pending(before)&&before.rev>=0,expected=before.rev,sent=before.local;
-    const res=writing?await request('write',{token,rev:expected,days:sent}):await request('read',{token});
+    const res=writing?await request('write',{token,rev:expected,days:sent,memoVersion:1}):await request('read',{token});
     if(!still())return false;
     if(res.id!==who.id||!Number.isSafeInteger(res.rev))throw Error('invalid');
     let next=current();

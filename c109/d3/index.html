@@ -539,6 +539,18 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
 
 .tripCard .lineItem .visitActions{padding:0 0 5px;border:0}.tripCard .lineItem .visitActions label{display:flex;align-items:center;font-weight:650;font-size:.85rem}.tripCard .lineItem .visitActions input{margin:0;width:17px;height:17px}
 @media(max-width:380px){.tripCard .lineItem .visitActions label,.tripCard .lineItem .visitActions button{font-size:.79rem}}
+
+/* Shared instructions are distinct from the owner's private favorite notes. */
+.buyerMemo{display:block;min-width:0;font-size:.9rem;line-height:1.45;font-weight:700;color:#223d71}
+#listNote.buyerMemo{margin:12px 0;background:#eff5ff;border:1px solid #d3e1fa;border-radius:14px;padding:11px 13px;font-size:1rem}
+.tripCard .buyerMemo{margin:7px 0 5px;white-space:normal}
+.buyerMemo textarea,#bag .buyerMemo textarea{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;background:white;color:#17294a;margin:6px 0 0;padding:8px 10px;font-size:1rem;font-weight:400;line-height:1.45;min-height:4rem;border-radius:10px;border:1px solid #b7c9e6;resize:vertical;overflow-wrap:anywhere}
+.buyerMemo textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+.buyerMemo textarea::placeholder{color:#667695;font-size:.875rem}
+.buyerMessage,.buyNote{color:#583a07;background:#fff4d8;border-radius:10px;line-height:1.5;overflow-wrap:anywhere}
+.buyerMessage{padding:8px 10px;margin:6px 0}
+.buyerMessage b,.buyNote b{display:block;font-size:.875rem;color:#80520b}
+.buyerMemoText,#guestNote{font-size:1rem;line-height:1.5;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;margin:3px 0 0;color:#493005}
 </style></head>
 <body id="top" class="d3">
 <header><div class="wrap bar"><a href="../" class="word"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#162851" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"><path d="M3 9l11-4 12 4 11-4v26l-11 4-12-4-11 4z" fill="#fffef9" /><path d="M14 5v26l12 4V9Z" fill="#9dcfff" /><path d="M20 26c-2-4-9-9-9-15a9 9 0 0118 0c0 6-7 11-9 15Z" fill="#ff6449" /><circle cx="20" cy="11" r="3" fill="#fffef9" /></svg> C109 <i>D3</i></a><span>12 / 31</span><a href="#bag" id="saveLink">我的收藏</a><button id="download">下载离线版</button><button id="accountOpen" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg><span>登录</span></button></div></header>
@@ -604,7 +616,7 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
 <div class="listHelp"><p id="bagHelp"></p><button class="main" id="manageLink" hidden>分享给代买</button></div>
 <div id="cloudSummary"><span>游客数据只保存在当前浏览器。</span><button type="button">登录 / 注册</button></div><div id="summary"></div>
 <div class="tools tripActions"><select id="order" aria-label="清单排序"><option value="west">西南出发</option><option value="east">东馆出发</option><option value="manual">按加入顺序</option></select><button id="custom">＋ 补充摊位</button><button id="saved">已标星的精选</button><a id="chooseMore" href="#bag" hidden>＋ 从收藏挑选</a></div>
-<div id="bagSort" class="priorityBar"></div><div class="tripGrid"><div id="tripMap"></div><div id="purchases" class="tripCards"></div></div><label><span id="noteLabel">收藏备注（仅自己可见）</span><textarea id="note" rows="2"></textarea></label>
+<div id="bagSort" class="priorityBar"></div><div class="tripGrid"><div id="tripMap"></div><div id="purchases" class="tripCards"></div></div><label id="listNote"><span id="noteLabel">收藏备注（仅自己可见）</span><textarea id="note" rows="2"></textarea></label>
 <details id="exportPreview"><summary>查看代买清单文本</summary><textarea rows="8" id="out" aria-label="清单预览" readonly></textarea></details><div class="tools"><button class="main" id="copy">复制代买清单</button><button id="txt">保存 TXT</button></div><p id="storage"></p>
 </section>
 <section id="info" hidden><h2>当日分区与入场</h2><div id="explain"></div></section>
@@ -683,6 +695,9 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
     }
     return out;
   }
+  function stop(seller,done,note){
+    return note.trim()?{seller,done,memo:note}:{seller,done};
+  }
   function cleanStops(rows){
     const out={};
     if(!record(rows))return out;
@@ -690,7 +705,7 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
       if(!key.startsWith('stop-'))continue;
       const id=key.slice(5),entry=field(rows,key);
       if(!record(entry)||!id||id.length>80||id!==id.trim()||/[\x00-\x1f\x7f]/.test(id))continue;
-      out[key]={seller:text(field(entry,'seller')).trim(),done:field(entry,'done')===true};
+      out[key]=stop(text(field(entry,'seller')).trim(),field(entry,'done')===true,text(field(entry,'memo')));
     }
     return out;
   }
@@ -755,10 +770,11 @@ button:hover,.tools a:hover{border-color:#5975c2}input[type=search]{border-radiu
     // A removal on either device wins over an offline edit to a shared booth.
     for(const k of mergeSet(...[b,l,r].map(s=>Object.keys(s.buy)))){
       const old=b.buy[k],left=l.buy[k],right=r.buy[k];
-      out.buy[k]=left&&right?{
-        seller:scalar(old?.seller??'',left.seller,right.seller),
-        done:scalar(old?.done??false,left.done,right.done)
-      }:left||right;
+      out.buy[k]=left&&right?stop(
+        scalar(old?.seller??'',left.seller,right.seller),
+        scalar(old?.done??false,left.done,right.done),
+        memo(old?.memo??'',left.memo??'',right.memo??'')
+      ):left||right;
     }
     for(const k of ['fav','picked'])out[k]=mergeSet(b[k],l[k],r[k]);
     out.mine=scalar(b.mine,l.mine,r.mine)&&out.picked.length>0;
@@ -891,7 +907,7 @@ const Cloud=(()=>{
    for(let step=0;step<5;step++){
     const before=current();
     const writing=pending(before)&&before.rev>=0,expected=before.rev,sent=before.local;
-    const res=writing?await request('write',{token,rev:expected,days:sent}):await request('read',{token});
+    const res=writing?await request('write',{token,rev:expected,days:sent,memoVersion:1}):await request('read',{token});
     if(!still())return false;
     if(res.id!==who.id||!Number.isSafeInteger(res.rev))throw Error('invalid');
     let next=current();
@@ -1973,8 +1989,14 @@ function summary(data,stops,el){
  if(boothMode()){
   const done=stops.filter(t=>t.done).length,n=stops.length;
   el.innerHTML='<div class="tripMetrics"><b>'+n+' 个摊位</b><span>已完成 '+done+' / '+n+'</span></div><div class="tripBar"><i style="width:'+(n?100*done/n:0)+'%"></i></div>';
-  const lines=stops.map((t,i)=>(i+1)+'. '+t.code+'　'+t.seller+(t.done?'（已完成）':t.absent?'（已公告缺席）':''));
-  return ['C109 · D'+d+' 代买清单　'+n+' 个摊位',...lines,'',data.note].join('\n').trim()
+  const lines=['C109 · D'+d+' 代买清单　'+n+' 个摊位'];
+  if(data.note.trim())lines.push('【整单备注】'+data.note.trim(),'');
+  for(const [i,t] of stops.entries()){
+   lines.push((i+1)+'. '+t.code+'　'+t.seller+(t.done?'（已完成）':t.absent?'（已公告缺席）':''));
+   const memo=data.buy[t.key]?.memo;
+   if(memo?.trim())lines.push('   备注　'+memo.trim().replace(/\n/g,'\n　　　 '));
+  }
+  return lines.join('\n').trim()
  }
  let n=0,sum=0,unpriced=0;
  const lines=['C109 · D'+d+' 我的收藏（私人备份）  12 月 '+(28+d)+' 日'];
@@ -2019,8 +2041,12 @@ function tripCard(t,i){
  let body=mini;
  if(buying()){
   const k=esc(t.key);
+  body='<label class="buyerMemo">给代买的备注<textarea data-buy-memo="'+k+'" rows="2" aria-label="'+esc(t.code)+' 给代买的备注" placeholder="例如，只买新刊">'+esc(s.buy[t.key]?.memo)+'</textarea></label>'+mini;
   body+='<div class="visitActions"><label><input type="checkbox" data-done="'+k+'" '+(t.done?'checked':'')+'>已完成</label><button data-remove="'+k+'" aria-label="从代买清单移除 '+esc(t.code)+'">移除</button></div>';
- }else if(!isPublic()){
+ }else if(isPublic()){
+  const memo=sharedList.buy[t.key]?.memo;
+  if(memo?.trim())body='<div class="buyerMessage"><b>摊位备注</b><p class="buyerMemoText">'+esc(memo)+'</p></div>'+mini;
+ }else{
   const k='stop-'+t.id;
   body='<button class="sendBuy" data-transfer="'+esc(k)+'" aria-pressed="'+!!s.buy[k]+'">'+(s.buy[k]?'✓ 已加入代买':'＋ 加入代买')+'</button>'+mini+t.rows.map(row=>purchaseRow(row,s)).join('');
  }
@@ -2047,7 +2073,7 @@ function renderTrip(){
  state.area||=state.stops.find(t=>t.area)?.area||'west';
  if(isPublic()){
   summary(data,state.stops,$('#guestSummary'));
-  $('#guestNote').hidden=!data.note;$('#guestNote').textContent=data.note;
+  $('#guestNoteBlock').hidden=!data.note.trim();$('#guestNote').textContent=data.note;
  }else total();
  const cards=tripCards();
  const empty=isPublic()?'<p class="panel">对方当天还没有选代买摊位。</p>':buying()?'<div class="tripEmpty"><h3>还没选代买摊位</h3><p>在「我的收藏」里点「加入代买」，选好后再分享。</p><a href="#bag">从收藏挑选 →</a></div>':'<div class="tripEmpty"><h3>还没有收藏</h3><p>在画廊点「＋」收藏摊位，再从这里挑选需要代买的摊位。</p><a href="#gallery">逛画廊</a>　<a href="#map">从地图找摊位</a></div>';
@@ -2074,15 +2100,18 @@ function shareCaption(){
  const has=!!Object.keys(s.buy).length;
  $('#manageLink').hidden=offline||location.protocol==='file:'||(!has&&(!Cloud.active()||shareEnabled===false));
  $('#manageLink').textContent=shareEnabled?'管理分享':has?'分享给代买':'查看分享状态';
- $('#bagHelp').textContent=shareEnabled?'分享中 · 增减摊位、勾选完成或修改代买备注后，原链接会同步更新。':'只分享选中的摊位、完成状态和代买备注。旧版链接已停用。';
+ $('#bagHelp').textContent=shareEnabled?'分享中 · 整单和每个摊位的备注都会同步到原链接。':'可写整单备注，也可在摊位卡片上单独写。分享后两种备注都对代买可见。';
 }
 function bag(){
  const mode=buying();
  if(mode!==wasBuying){shareEnabled=null;statusRequest++;personal=newTrip();wasBuying=mode;$('#exportPreview').open=false}
  const data=tripData();
  $('#order').value=data.order;$('#note').value=data.note;
- $('#noteLabel').textContent=mode?'给代买的备注（分享时可见）':'收藏备注（仅自己可见）';
- $('#note').placeholder=mode?'可选，例如优先去西馆':'可选，记录自己想看的内容';
+  const note=$('#listNote');
+ if(mode)$('#summary').after(note);else $('#exportPreview').before(note);
+ note.classList.toggle('buyerMemo',mode);
+ $('#noteLabel').textContent=mode?'给代买的备注 · 整单':'收藏备注（仅自己可见）';
+ $('#note').placeholder=mode?'例如，总预算 1 万日元，缺货就跳过':'可选，记录自己想看的内容';
  for(const a of all('.listTabs a')){
   if(a.hash===(mode?'#buy':'#bag'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
  }
@@ -2283,7 +2312,7 @@ $('#manageLink').onclick=async()=>{
    show('分享给代买','<div class="shareIntro"><h2>登录后生成同步链接</h2><p>注册或登录时，勾选「合并本机三天的收藏和代买清单」可保留本机选择。也可以直接复制代买清单文字。</p><button class="main" id="loginShare">登录 / 注册</button></div>');
    $('#loginShare').onclick=()=>{close();$('#accountOpen').click()};return
  }
- show('D'+d+' · 分享给代买','<div class="shareIntro" id="shareSettings"><h2>分享当天的代买清单</h2><p>拿到链接的人都能查看选中的摊位、完成状态和代买备注。收藏的商品和私人备注不会分享。</p><p>同一链接会随你的修改更新。对方可以选起点、排顺序，不能修改你的清单。</p><div class="shareResult" aria-live="polite"></div></div>');
+ show('D'+d+' · 分享给代买','<div class="shareIntro" id="shareSettings"><h2>分享当天的代买清单</h2><p>拿到链接的人可以查看选中的摊位、完成状态、整单备注和每个摊位的代买备注。收藏的商品和私人备注不会分享。</p><p>同一链接会随你的修改更新。对方可以选起点、排顺序，不能修改你的清单。</p><div class="shareResult" aria-live="polite"></div></div>');
  const root=$('#shareSettings .shareResult');
  async function requestLink(action){
   root.textContent=action==='share'?'正在同步清单…':'正在读取分享状态…';
@@ -2321,7 +2350,7 @@ function leaveShared(){
 function enterShared(access){
  if(activeShare===access){refreshShared();return}
  leaveShared();activeShare=access;document.body.classList.add('readingTrip');
- $('#shared').innerHTML='<div class="tripTitle"><h2>D'+d+' 代买清单</h2><span>只读分享</span></div><div class="shareInfo"><span id="fresh" role="status">正在读取清单…</span><button id="refreshList">刷新</button></div><div id="guestContent" hidden><div id="guestSummary"></div><p id="guestNote" class="buyNote"></p><div id="shareSort" class="priorityBar"></div><div class="tripGrid"><div id="guestMap"></div><div id="guestCards" class="tripCards"></div></div></div>';
+ $('#shared').innerHTML='<div class="tripTitle"><h2>D'+d+' 代买清单</h2><span>只读分享</span></div><div class="shareInfo"><span id="fresh" role="status">正在读取清单…</span><button id="refreshList">刷新</button></div><div id="guestContent" hidden><div id="guestSummary"></div><div class="buyNote" id="guestNoteBlock" hidden><b>整单备注</b><p id="guestNote"></p></div><div id="shareSort" class="priorityBar"></div><div class="tripGrid"><div id="guestMap"></div><div id="guestCards" class="tripCards"></div></div></div>';
  $('#refreshList').onclick=()=>refreshShared();
  refreshShared();shareTimer=setInterval(()=>{if(!document.hidden)refreshShared()},20000)
 }
@@ -2352,6 +2381,11 @@ $('#purchases').oninput=e=>{
  const a=e.target.dataset,v=e.target.value;
  if(a.qty)s.bag[a.qty].q=Math.max(1,Math.min(99,Math.floor(+v||1)));
  if(a.done){(buying()?s.buy:s.bag)[a.done].done=e.target.checked;e.target.parentElement.classList.toggle('done',e.target.checked)}
+ if(a.buyMemo&&buying()){
+  const stop=s.buy[a.buyMemo];
+  if(!stop)return;
+  if(v.trim())stop.memo=v;else delete stop.memo;
+ }
  if(a.comment)s.bag[a.comment].comment=v;if(a.done)markStop(e.target);total()
 };
 $('#purchases').onchange=e=>{if(e.target.dataset.qty)e.target.value=s.bag[e.target.dataset.qty].q};
@@ -2507,7 +2541,7 @@ if(offline){
  finally{download.disabled=false;download.textContent='下载离线版'}
 };
 Cloud.init(d,(value,switching)=>{
- const actuallyEdited=document.activeElement?.matches('#note,[data-qty],[data-comment]')&&!switching;
+ const actuallyEdited=document.activeElement?.matches('#note,[data-qty],[data-comment],[data-buy-memo]')&&!switching;
  if(switching){
   savedMine=null;subTopic='';showFav=false;resetMap();
   ageFilter='';resetTrip();$('#purchases').replaceChildren();$('#note').value=$('#out').value='';$('#summary').replaceChildren();
