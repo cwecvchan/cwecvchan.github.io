@@ -1674,7 +1674,7 @@ function markers(x,includeAge=true){
  return badge+display.map(k=>'<span class="sale '+k+'">'+shortSale[k]+(k==='shop'&&x.note.orderPlan?' · '+esc(x.note.orderPlan.short):'')+'</span>').join('')
 }
 function directoryRow(x,across){
- const via=x.note.xPhoto?'X 有图':x.menu?(x.links.some(l=>l.length>1)||x.guides.some(j=>items[j].pics.length)?'品书':'原帖'):x.guides.length?'看商品':x.hasPhoto?'看图':x.note.items?.some(v=>v[1]!=null)?'看价格':x.note.items?.length?'看商品':x.note.web?.length?'看网店':x.note.notices?.length?'看公告':x.hasPost?'原推':'';
+ const via=x.note.xPhoto?'X 有图':x.note.pixivArt&&!x.hasPhoto?(x.note.pixivArt[1]==='品书'?'品书':'pixiv'):x.menu?(x.links.some(l=>l.length>1)||x.guides.some(j=>items[j].pics.length)?'品书':'原帖'):x.guides.length?'看商品':x.hasPhoto?'看图':x.note.items?.some(v=>v[1]!=null)?'看价格':x.note.items?.length?'看商品':x.note.web?.length?'看网店':x.note.notices?.length?'看公告':x.hasPost?'原推':'';
  const desc=x.guides.map(j=>items[j]).find(t=>t.options.some(o=>o.kind===(channel||x.sales[0])));
  return '<div class="spot" id="spot'+x.i+'"><button data-focusrow="'+x.i+'" aria-label="定位 '+esc(x.booth)+'">'+esc(across?x.booth:x.code)+'</button><button data-circle="'+x.i+'"><b>'+esc(x.seller)+'</b><small>'+markers(x)+(priceLabel(x)?'<b class="fromPrice">'+priceLabel(x)+'</b>':'')+esc(gamePick(x)?.[0]||desc?.name||infoTitle(x))+'</small></button>'+standLink(x.booth,'compact')+'<button class="'+(via?'badge'+(x.menu?'':' guide'):'text')+'" data-circle="'+x.i+'" aria-label="'+esc((via||'查看社团')+' '+x.seller)+'">'+(via||'›')+'</button></div>'
 }
@@ -1684,14 +1684,15 @@ function externalPhotos(desk,rows,expanded){
  if(!rows.length)return;
  const fold=document.createElement('details');
  fold.className='externalPhotos';fold.open=expanded;
- fold.innerHTML='<summary>另有 '+num(rows.length)+' 摊可在 X 看图</summary><p>这些原推有配图，本站未展示。部分内容需登录 X 才能查看，请留意分级。</p><div></div>';
+ const sources=[rows.some(r=>r.note.xPhoto)&&'X',rows.some(r=>!r.note.xPhoto&&r.note.pixivArt)&&'pixiv'].filter(Boolean).join(' 或 ');
+ fold.innerHTML='<summary>另有 '+num(rows.length)+' 摊可在 '+sources+' 看图</summary><p>以下图片在作者原帖中查看。部分内容需要登录，请留意分级。</p><div></div>';
  const panel=fold.lastElementChild;
  let start=0;
  const addPage=()=>{
    panel.querySelector('.moreSources')?.remove();
    const slice=rows.slice(start,start+8);
    for(const x of slice){
-     const [url,label,warning]=x.note.xPhoto;
+     const [url,label,warning]=x.note.xPhoto||[x.note.pixivArt[0],'pixiv '+x.note.pixivArt[1],false];
      const row=document.createElement('div');
      row.className='xSource';
      row.innerHTML='<button type="button" data-circle="'+x.i+'"><b>'+esc(x.booth)+'</b> '+esc(x.seller)+'<small>'+ageBadge(x)+(warning?' X 内容警告':'')+(priceLabel(x)?' '+priceLabel(x):'')+'</small></button>'+link(url,label)+standLink(x.booth,'compact');
@@ -1769,9 +1770,10 @@ function circleDetail(x){
  const used=new Set([...x.links.map(l=>l[0]),x.note.ad?.[0],...(x.note.otherAds||[]).map(l=>l[0]),...x.note.notices||[],...(x.note.items||[]).map(t=>t[2]),...(x.note.web||[]).map(t=>t[2])]);
  const attribution=(x.note.topicSources||[]).filter(u=>!used.has(u));
  const ext=x.note.xPhoto;
- const xLink=ext?link(ext[0],(ext[1]==='品书原推'?'在 X 看品书':'在 X 看配图')+(ext[2]?' · 内容警告':'')):'';
- const links=xLink+attribution.filter(u=>u!==ext?.[0]).map((u,i)=>link(u,(u.startsWith('https://x.com/')?'相关原推':'作品关联来源')+(attribution.length>1?' '+(i+1):''))).join('')+standalone.filter(([u])=>u!==ext?.[0]).map(([u],i)=>link(u,'品书'+(standalone.length>1?' '+(i+1):'')+' · '+sourceName(u))).join('')+
- (x.note.notices||[]).filter(u=>![x.note.orderPlan?.post,x.note.orderPlan?.reprint,ext?.[0]].includes(u)).map((u,i,arr)=>link(u,'商品公告'+(arr.length>1?' '+(i+1):'')+' · '+sourceName(u))).join('');
+ const pix=x.note.pixivArt;
+ const xLink=(ext?link(ext[0],(ext[1]==='品书原推'?'在 X 看品书':'在 X 看配图')+(ext[2]?' · 内容警告':'')):'')+(pix?link(pix[0],'pixiv · '+pix[1]):'');
+ const links=xLink+attribution.filter(u=>u!==ext?.[0]).map((u,i)=>link(u,(u.startsWith('https://x.com/')?'相关原推':'作品关联来源')+(attribution.length>1?' '+(i+1):''))).join('')+standalone.filter(([u])=>u!==ext?.[0]&&u!==pix?.[0]).map(([u],i)=>link(u,'品书'+(standalone.length>1?' '+(i+1):'')+' · '+sourceName(u))).join('')+
+ (x.note.notices||[]).filter(u=>![x.note.orderPlan?.post,x.note.orderPlan?.reprint,ext?.[0],pix?.[0]].includes(u)).map((u,i,arr)=>link(u,'商品公告'+(arr.length>1?' '+(i+1):'')+' · '+sourceName(u))).join('');
  show('D'+d+'　'+x.booth,'<div class="identity"><h2>'+esc(x.seller)+'</h2><small>'+esc(x.author)+'</small></div>'+ageDetail(x)+
  (x.note.boothNote?'<p class="panel gameInfo">'+esc(x.note.boothNote)+'</p>':'')+
  (x.note.orderPlan?'<p class="related">'+tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</p>':'')+
@@ -1861,7 +1863,7 @@ function atlas(z='',i=-1,stand=''){
    if(hit&&tiles&&!canPreview(x)){
      if(!channel||(!x.note.absent&&x.sales.includes(channel))){
        noThumb[x.h]=(noThumb[x.h]||0)+1;
-       if(x.note.xPhoto&&!x.note.absent)external.push(x);
+       if((x.note.xPhoto||x.note.pixivArt)&&!x.note.absent)external.push(x);
      }
      continue
    }
