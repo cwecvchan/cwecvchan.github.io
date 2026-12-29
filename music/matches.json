@@ -2,10 +2,10 @@
   "4T95OyIQ7TcRPZukiXdzmq": {
     "album": "Strings in Owl",
     "artist": "Empty old City",
-    "duration": 237,
+    "duration": 237.533,
     "isrc": "JPY392503471",
     "links": {
-      "amazon": "B0FMJZX593.B0FMK126MX",
+      "amazon": "B0FMJZ6LZ2.B0FMK16Z2M",
       "apple": "1888375909",
       "deezer": "3924520881",
       "netease": "2736681111",
@@ -17,7 +17,9 @@
       "Pulse in Flora",
       "Empty old City",
       "Strings in Owl",
-      "2026-12-29T10:00:00.000Z"
-    ]
+      "2026-12-29T10:00:00.000Z",
+      "JPY392503471"
+    ],
+    "upc": "4573696007333"
   }
 }
