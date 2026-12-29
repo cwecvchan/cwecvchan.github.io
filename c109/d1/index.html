@@ -1203,7 +1203,7 @@ const index=G.circles.map(([booth,seller,author,id,handle,g,t,x,y,links,guides,a
  const h=booth.split(' ')[0],code=booth.split(' ')[1],tags=t.map(j=>list[j].name);
  const mention=G.mentions[booth]||[];
  const ageInfo=G.ages?.[booth],age=ageInfo?.[0]||'unknown';
- const note=G.notes[booth]||{},hasPhoto=!adult&&!note.noPreview&&(links.some(m=>m.length>1)||guides.some(j=>items[j].pics.length)||!!note.ad||!!note.web?.length);
+ const note=G.notes[booth]||{},hasPhoto=!adult&&!note.noPreview&&(links.some(m=>m.length>1)||guides.some(j=>items[j].pics.length)||!!note.ad||!!note.web?.some(w=>w[3]));
  const search=norm([note.alias||'',note.boothNote||'',...note.people||[],...note.books||[],...note.talents||[],...note.hints||[],...(note.items||[]).map(v=>v[0]),...(note.web||[]).map(v=>v[0]),...mention,booth,h[0]+code,seller,author,id,handle,...tags,...t.map(j=>list[j].aliases),...guides.map(j=>items[j].search)].join('|'));
  const originalPosts=[...links,...(note.ad?[note.ad]:[]),...(note.otherAds||[]),...(note.notices||[]).map(u=>[u]),...(note.absent?[[note.absent]]:[])];
  const evidence=evidenceFor(originalPosts),curated=guides.flatMap(j=>items[j].options.map(o=>o.kind));
@@ -1588,7 +1588,7 @@ function circleFrames(x){
  const menus=x.links.flatMap(([url,...pics])=>pics.map(src=>({url,src,alt:x.seller,title:x.note.imageLabels?.[src]})));
  const local=x.guides.flatMap(j=>guideFrames(items[j]));
  if(x.note.ad)for(const [url,...pics] of [x.note.ad,...x.note.otherAds||[]]){for(const src of pics)menus.push({url,src,title:x.note.imageLabels?.[src]||'商品公告',alt:x.seller})}
- for(const [name,,url,src,label='BOOTH'] of x.note.web||[])if(src)menus.push({url,src,alt:name,title:label==='Melonbooks'?'网店书影':'网店商品图',label});
+ for(const [name,,url,src,label='BOOTH'] of x.note.web||[])if(src)menus.push({url,src,alt:name,title:['Melonbooks','虎之穴'].includes(label)?'网店书影':'网店商品图',label});
  const primary=offline?local:menus,extra=offline?menus:local;
  const ordered=[...primary,...extra.filter(m=>!primary.some(v=>v.url===m.url))];
  const focus=gameFocus();
@@ -1606,7 +1606,7 @@ function relatedPeople(x){
 }
 function infoTitle(x){
  const shown=relatedPeople(x);
- return shown.length?'相关角色与团体 · '+shown.slice(0,3).join(' · '):x.note.items?.[0]?.[0]||x.note.talents?.join(' · ')||x.note.books?.[0]||x.note.hints?.join(' · ')||x.tags.slice(0,2).join(' · ')
+ return shown.length?'相关角色与团体 · '+shown.slice(0,3).join(' · '):x.note.items?.[0]?.[0]||x.note.web?.[0]?.[0]||x.note.talents?.join(' · ')||x.note.books?.[0]||x.note.hints?.join(' · ')||x.tags.slice(0,2).join(' · ')
 }
 function creatorLinks(x){
  const urls=new Map();
@@ -1625,7 +1625,7 @@ function moreInfo(x){
  const prices=products.map(([name,p,u,shop,kind])=>'<div class="priceRow"><span>'+(kind?tag(kind)+' ':'')+esc(name)+'</span><b>'+(p==null?'待核价':yen(p))+'</b><div>'+link(u,u?.startsWith('https://x.com/')?'原推':'出处')+' '+link(shop,'通贩')+'</div>'+(!x.note.absent?addBtn(choices.get(productKey(x,name,u)).o):'')+'</div>').join('');
  const shops=stores.map(([name,p,u,,label='BOOTH'])=>'<div class="priceRow"><span>'+esc(name)+'</span><b>'+(p==null?'':yen(p))+'</b><div>'+link(u,label)+'</div></div>').join('');
  return (prices?'<div class="panel stock"><h3>商品与参考价</h3><small>以摊主最新公告和现场价为准。</small>'+prices+'</div>':'')+
- (shops?'<div class="panel stock"><h3>网店商品</h3><small>网店价格和库存可能与会场不同。</small>'+shops+'</div>':'')+
+ (shops?'<div class="panel stock"><h3>网店商品</h3><small>网店信息仅供参考，现场是否发售、价格和库存以摊主公告为准。</small>'+shops+'</div>':'')+
  (hints.length||books.length?'<div class="panel stock"><h3>社团目录线索</h3><small>可能含旧刊，不能据此确认当天有售。</small>'+(hints.length?'<p>预计品类 · '+esc(hints.join('、'))+'</p>':'')+books.map(n=>'<p>'+esc(n)+'</p>').join('')+'</div>':'')
 }
 function cardPreview(x){return photoCard(x,circleFrames(x))}
@@ -1674,7 +1674,7 @@ function markers(x,includeAge=true){
  return badge+display.map(k=>'<span class="sale '+k+'">'+shortSale[k]+(k==='shop'&&x.note.orderPlan?' · '+esc(x.note.orderPlan.short):'')+'</span>').join('')
 }
 function directoryRow(x,across){
- const via=x.note.xPhoto?'X 有图':x.menu?(x.links.some(l=>l.length>1)||x.guides.some(j=>items[j].pics.length)?'品书':'原帖'):x.guides.length?'看商品':x.hasPhoto?'看图':x.note.items?.some(v=>v[1]!=null)?'看价格':x.note.items?.length?'看商品':x.note.notices?.length?'看公告':x.hasPost?'原推':'';
+ const via=x.note.xPhoto?'X 有图':x.menu?(x.links.some(l=>l.length>1)||x.guides.some(j=>items[j].pics.length)?'品书':'原帖'):x.guides.length?'看商品':x.hasPhoto?'看图':x.note.items?.some(v=>v[1]!=null)?'看价格':x.note.items?.length?'看商品':x.note.web?.length?'看网店':x.note.notices?.length?'看公告':x.hasPost?'原推':'';
  const desc=x.guides.map(j=>items[j]).find(t=>t.options.some(o=>o.kind===(channel||x.sales[0])));
  return '<div class="spot" id="spot'+x.i+'"><button data-focusrow="'+x.i+'" aria-label="定位 '+esc(x.booth)+'">'+esc(across?x.booth:x.code)+'</button><button data-circle="'+x.i+'"><b>'+esc(x.seller)+'</b><small>'+markers(x)+(priceLabel(x)?'<b class="fromPrice">'+priceLabel(x)+'</b>':'')+esc(gamePick(x)?.[0]||desc?.name||infoTitle(x))+'</small></button>'+standLink(x.booth,'compact')+'<button class="'+(via?'badge'+(x.menu?'':' guide'):'text')+'" data-circle="'+x.i+'" aria-label="'+esc((via||'查看社团')+' '+x.seller)+'">'+(via||'›')+'</button></div>'
 }
@@ -1781,7 +1781,7 @@ function circleDetail(x){
  (links?'<div class="tools sourceLinks">'+links+'</div>':'')+
  x.guides.map(j=>{const t=items[j];return '<div class="panel">'+[...new Set(t.options.map(o=>o.kind))].map(tag).join(' ')+' <b>'+esc(t.name)+'</b><div class="tools"><button class="main" data-detail="'+j+'">看价格与款式</button>'+source(t)+'</div></div>'}).join('')+
  moreInfo(x)+
- (!links&&!x.guides.length&&!frames.length&&!x.note.items?.length?'<p class="panel">暂未收录品书，可查官方目录或作者公告。</p>':'')+
+ (!links&&!x.guides.length&&!frames.length&&!x.note.items?.length&&!x.note.web?.length?'<p class="panel">暂未收录品书，可查官方目录或作者公告。</p>':'')+
  '<p class="related">'+[list[x.g].name,...(x.note.orderPlan?[]:tags)].map(t=>'<span>'+esc(t)+'</span>').join('')+'</p><p class="hint">作品关联可能包含旧作，实际品项和价格请以作者公告为准。'+(x.adult||x.note.noPreview?'本站不展示该摊位的图片预览。':'')+'</p>',x.booth);
  galleryOpen(frames);
 }
