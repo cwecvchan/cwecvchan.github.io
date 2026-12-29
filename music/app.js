@@ -1,3 +1,4 @@
+import {setCover, drawRipple} from './ambience.js';
 import {isId, parseTrack, coverUrl, loadTrack, publication, serviceId} from './track-data.js?v=2';
 import {destinations, platforms as services, searches, localHelper, instantUrl, sharedIds, validLinks} from './platforms.js';
 import {discover, stored} from './lookup.js';
@@ -33,6 +34,8 @@ const spotify = id => 'https://open.spotify.com/track/' + id;
 const params = new URLSearchParams(location.search);
 const requested = params.get('t');
 const single = isId(requested);
+document.documentElement.classList.add(single ? 'single' : 'home');
+drawRipple($('ripple'));
 let catalog = [];
 let current = null;
 let toastTimer;
@@ -107,19 +110,20 @@ $('about').onclick = () => {
   }
   options('平台匹配与数据来源',p,extra,published,list);
 };
-function serviceLogo(logo) {
-  return $(logo) ? icon(logo,'logo') : node('span','monogram '+logo,({awa:'A',pandora:'P',bugs:'B!',soundcloud:'SC',kkbox:'K',qobuz:'Q'})[logo] || '♪');
-}
 function service(key,url,tag='') {
-  const [label,logo] = services[key] || ['更多平台','more'];
-  const el = url ? link(url, '', 'service') : node('button','service');
-  el.append(serviceLogo(logo),node('span','',label));
+  const [label,logo] = services[key];
+  const el = link(url, '', 'service');
+  el.append(icon(logo,'logo'),node('span','platform-name',label));
   if (tag) {
     el.append(node('span','tag',tag));
-    if (tag==='搜索') el.title = '在 ' + label + ' 搜索这首歌';
-  } else el.append(icon(url ? 'out' : 'next'));
+    if (tag==='搜索') {
+      el.title = '在 ' + label + ' 搜索这首歌';
+      el.classList.add('search-service');
+    }
+  } else el.append(icon('out'));
   return el;
 }
+$('more-services').onclick = () => morePlatforms(current);
 function platforms(track) {
   const box = $('services');
   const direct = destinations(track);
@@ -133,11 +137,13 @@ function platforms(track) {
       }
     }
   }
-  const more=service('more');
-  more.onclick=()=>morePlatforms(track);
-  box.replaceChildren(...elements,more);
+  // Favour complete rows when the number of matched services varies by track.
+  const n = elements.length;
+  box.dataset.columns = n <= 4 ? n : [5,6,9].includes(n) ? 3 : 4;
+  box.replaceChildren(...elements);
   $('matches').replaceChildren();
-  if (direct.length<3) $('matches').append(matcher(track.id, 68));
+  // On single pages, keep the third-party widget inside More Platforms.
+  if (!single && direct.length<3) $('matches').append(matcher(track.id, 68));
   $('listening').hidden = false;
 }
 
@@ -147,24 +153,16 @@ function explain(text) {
 }
 function showTrack(track) {
   current = track;
-  const index = catalog.findIndex(t => t.id === track.id);
-  const num = String(catalog.length - index).padStart(3,'0');
-  $('number').textContent = index >= 0 ? 'Nº ' + num : 'SINGLE';
-  $('featured-label').textContent = single ? (index>=0 ? '单曲分享' : '临时分享') : '最近分享';
   $('title').textContent = track.title || 'Spotify 单曲';
   $('title').classList.toggle('long', (track.title || '').length > 20);
-  document.title = $('title').textContent + (track.artist ? ' · ' + track.artist : '') + '｜听歌手记';
+  document.title = $('title').textContent + (track.artist ? ' · ' + track.artist : '') + (single ? '' : '｜听歌手记');
   $('artist').replaceChildren();
   if (track.artist) $('artist').append(node('strong','',track.artist));
   if (track.album) $('artist').append(node('span','',track.album));
   $('note').hidden = !track.note;
   $('note').textContent = track.note || '';
-  const img = $('art');
-  img.hidden = true;
-  img.onload = () => img.hidden = false;
-  img.onerror = () => img.hidden = true;
-  const art = coverUrl(track.cover);
-  if (art) img.src = art;
+  $('sleeve').href = spotify(track.id);
+  setCover($('art'), coverUrl(track.cover));
   platforms(track);
 }
 $('share').onclick = () => copy(current.id,catalog.some(t=>t.id===current.id)
@@ -215,6 +213,7 @@ function row(track, i) {
   return item;
 }
 function renderList() {
+  document.querySelector('.library-link').hidden = false;
   const words = $('search-box').value.trim().toLowerCase().split(/\s+/);
   const tracks = catalog.filter(t => {
     const text = [t.title,t.artist,t.album,t.note].join(' ').toLowerCase();
@@ -298,7 +297,7 @@ function updatePreview(track, pending=false, saved=false) {
   const direct=destinations(preview);
   $('found').replaceChildren(...direct.map(d=>{
     const a=link(d.url,'','chip');
-    a.append(serviceLogo(d.logo),d.name,icon('out'));
+    a.append(icon(d.logo,'logo'),d.name,icon('out'));
     return a;
   }));
   if (draft.title && !$('song-title').value) $('song-title').value=draft.title.slice(0,160);
@@ -400,6 +399,7 @@ function watchForSong(id) {
 }
 
 async function start() {
+  if (single) $('title').textContent = '正在读取歌曲…';
   $('all').hidden = !single;
   $('add').hidden = single;
   if (requested !== null && !single) explain('分享链接里的歌曲编号无效，下面显示的是公开歌单。');
@@ -411,7 +411,6 @@ async function start() {
   if (single) {
     const saved = catalog.find(t => t.id === requested);
     if (saved) return showTrack(saved);
-    $('title').textContent = '正在读取歌曲…';
     const ids=sharedIds(location.hash);
     const cached=stored(requested);
     let t={id:requested,links:{...cached?.links,...ids}};
@@ -434,9 +433,9 @@ async function start() {
     showTrack(catalog[0]);
     $('library').hidden = false;
     renderList();
+    if (location.hash === '#library') $('library').scrollIntoView();
   } else {
     $('title').textContent = '听歌手记';
-    $('featured-label').textContent = '我的歌单';
     $('artist').textContent = '点击“添加歌曲”，用 Spotify 单曲链接分享一首歌。';
   }
   if (!single && params.has('add')) $('add').click();

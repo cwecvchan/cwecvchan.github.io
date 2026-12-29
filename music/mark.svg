@@ -1,4 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44">
-<path fill="#284ed8" d="M22 0a22 22 0 1 0 0 44 22 22 0 0 0 0-44Z"/>
+<defs>
+  <linearGradient id="mist" x1="0" y1="0" x2=".67" y2="1">
+    <stop stop-color="#80bcd2"/>
+    <stop offset=".55" stop-color="#2a5368"/>
+    <stop offset="1" stop-color="#1c2842"/>
+  </linearGradient>
+</defs>
+<circle fill="url(#mist)" cx="22" cy="22" r="22"/>
 <g stroke="#fff" stroke-width="3.1" stroke-linecap="round" fill="none"><path d="M10 21v4m6-9v13m6-19v21m6-16v11m6-6v3"/></g>
 </svg>
