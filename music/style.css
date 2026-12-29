@@ -187,3 +187,50 @@ summary { cursor:pointer; font-weight:600; color:var(--blue) }
   .actions .button { font-size:13px }
   .inside { padding-inline:14px }
 }
+.choose { display:flex; align-items:center; justify-content:space-between; margin-top:23px }
+#direct-count { color:var(--blue); font-size:13px; font-weight:500 }
+.service { height:46px; font-size:14px; gap:10px }
+.services { gap:8px 10px }
+.service:last-child:nth-child(odd) { grid-column:1 / -1 }
+.monogram { display:inline-grid; place-items:center; color:white; background:#16171d; font:800 15px Arial,sans-serif; height:23px; width:23px; border-radius:6px; flex:none }
+.monogram.awa { font-style:italic; background:#151515; color:#f6d07f }
+.monogram.pandora { background:#2255e7; font-size:19px }
+.monogram.bugs,.monogram.soundcloud { background:#ed441a }
+.monogram.kkbox { background:#00a7c4 }
+.monogram.qobuz { background:#286395 }
+.service .tag { background:#f0f3f8; padding:3px 6px; border-radius:5px; font-size:11px; white-space:nowrap }
+#about:hover { color:var(--blue) }
+#found { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px }
+.chip { display:inline-flex; align-items:center; gap:6px; font-size:12px; padding:6px 9px; background:#f7f9ff; border:1px solid #e1e7f5; border-radius:9px; font-weight:500 }
+.chip:hover { border-color:var(--blue); color:var(--blue) }
+.chip .logo, .chip .monogram { width:17px; height:17px; font-size:12px }
+.chip .icon { height:11px; width:11px; color:#71819c }
+.retry-row { text-align:right; font-size:13px; margin:12px 0 }
+.success.busy { color:var(--muted) }
+.success.busy::before { content:''; width:11px; height:11px; display:inline-block; border:2px solid #c6d2ef; border-top-color:var(--blue); border-radius:50%; vertical-align:-2px; margin-right:8px; animation:spin .9s linear infinite }
+@keyframes spin { to { transform:rotate(360deg) } }
+@media(prefers-reduced-motion:reduce) { .success.busy::before { animation:none } }
+.feature:has(.service:nth-child(8)) { padding-block:clamp(30px,3.5vw,57px) }
+@media(max-width:960px) {
+  .service { padding:0 10px; gap:7px; font-size:13px }
+  .service .logo,.service .monogram { width:21px; height:21px }
+}
+@media(max-width:560px) {
+  .feature:has(.service:nth-child(8)) { padding:25px 0 28px; gap:21px }
+  .feature:has(.service:nth-child(8)) .sleeve { width:62% }
+  .service { height:44px; gap:7px; padding:0 10px }
+  .services { gap:7px }
+  .service .tag { padding:2px 4px }
+  #direct-count { font-size:12px }
+  .choose { margin-top:17px }
+}
+@media(max-width:410px) {
+  .service { font-size:12.5px; padding-inline:8px; gap:6px }
+  .service .tag { font-size:10px }
+  .service .icon { width:12px; height:12px }
+}
+@media(max-width:370px) {
+  .service { font-size:12px; padding-inline:7px }
+  .service .logo,.service .monogram { width:18px; height:18px }
+  .service .tag { padding:0; background:none }
+}

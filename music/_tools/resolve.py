@@ -107,6 +107,7 @@ def identify(url):
         'soundcloud.com': ('soundcloud', r'/([\w-]{1,80}/[\w-]{1,160})'),
         'open.qobuz.com': ('qobuz', r'/track/(\d{1,15})'),
         'play.anghami.com': ('anghami', r'/song/(\d{1,15})'),
+        'music.bugs.co.kr': ('bugs', r'/track/(\d{1,15})'),
         'kkbox.com': ('kkbox', r'/\w{2}/\w{2}/song/([\w.-]{5,100})'),
         'y.qq.com': ('qq', r'/n/ryqq(?:_v2)?/songDetail/([A-Za-z0-9]{14})'),
     }
@@ -133,6 +134,14 @@ def songlink(track):
 
 
 def deezer(t, known):
+    # Some regions return localized artist names. The source's exact Deezer
+    # link and title identify that listing without comparing translated names.
+    if known and re.fullmatch(r'\d{1,14}',known) and not t.get('album'):
+        record = attempt('Deezer entry',lambda:read('https://api.deezer.com/track/'+known))
+        if (str(record.get('id')) == known and norm(record.get('title')) == norm(t['title'])
+                and (not t.get('isrc') or record.get('isrc') == t['isrc'])):
+            return {'deezer':known, 'album':record.get('album',{}).get('title'),
+                    'duration':record.get('duration'), 'number':record.get('track_position'), 'isrc':record.get('isrc')}
     term = t['title'] + ' ' + t['artist']
     rows = read('https://api.deezer.com/search?q=' + quote(term, safe='') + '&limit=12').get('data', [])
     picks = []
@@ -165,7 +174,8 @@ def apple(t):
         score = close_match(t, row['trackName'], row['artistName'], album, seconds)
         if score:
             key = str(row['trackId'])
-            picks.append((score, key, {'apple': key, 'album': album, 'duration': seconds, 'number': row.get('trackNumber')}))
+            identity = (norm(album), seconds, row.get('trackExplicitness'), row.get('trackNumber'))
+            picks.append((score, identity, {'apple': key, 'album': album, 'duration': seconds, 'number': row.get('trackNumber')}))
     return best(picks)
 
 

@@ -11,8 +11,8 @@
   <meta property="og:type" content="website">
   <title>听歌手记 · 我的歌单</title>
   <link rel="icon" href="./mark.svg">
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.js"></script>
+  <link rel="stylesheet" href="./style.css?v=2">
+  <script type="module" src="./app.js?v=2"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
@@ -39,6 +39,19 @@
       <path d="m9 6.1 9.1-1.85v11.62c0 3.1-5.4 3.6-5.4.65 0-1.55 1.63-2.23 4.1-2.46V8l-6.55 1.33v8.08c0 3.12-5.5 3.69-5.5.63 0-1.62 1.78-2.15 4.25-2.48Z" fill="white"/>
     </symbol>
     <symbol id="yt" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#f20d23"/><circle cx="12" cy="12" r="7.4" fill="none" stroke="white"/><path d="M10 8v8l6-4Z" fill="white"/></symbol>
+    <symbol id="qq" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="12" fill="#ffce26"/>
+      <path fill="#12b979" d="M12 1.3c3.8 4.1 9.1 6.9 9 12 0 5-4 8.4-9 8.4s-9-3.2-9-8.4c.1-5 5.2-7.9 9-12Z"/>
+      <path fill="white" d="M12 7.4c1.1 1.9 4.8 2.1 4.3 5.2-.7-1.1-1.6-1.6-2.8-1.7V16c-.4 2.7-5.9 3.6-5.9.6 0-1.8 2.3-2.7 4.4-2.4Z"/>
+    </symbol>
+    <symbol id="netease" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="12" fill="#e92535"/>
+      <path fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" d="M15 4.4c-2.4-.8-4.1 1.1-3.5 3.1l1.6 5.8c.8 3.3-3.6 4.3-4.2 1.3-.6-3.7 5.7-6.9 8.3-2.7 2.6 4.5-2.5 9-7.6 6.9C4 16.6 4.2 9.5 9.1 7.3"/>
+    </symbol>
+    <symbol id="tidal" viewBox="0 0 24 24"><path fill="#18191a" d="m0 9 4-4 4 4-4 4Zm8 0 4-4 4 4-4 4Zm8 0 4-4 4 4-4 4Zm-8 8 4-4 4 4-4 4Z"/></symbol>
+    <symbol id="deezer" viewBox="0 0 24 24"><rect fill="#9824ff" width="24" height="24" rx="6"/><path stroke="#fff" stroke-width="1.8" stroke-linecap="round" d="M4 10v2m2.7-5v7m2.6-7v9m2.7-6v8m2.7-11v9m2.6-9v7m2.7-4v2"/></symbol>
+    <symbol id="amazon" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#202643"/><path fill="#97f3ff" d="m10 6 7-1.5v3l-5.3 1.1v4.5c0 2.5-5 3-5 .4 0-1.6 1.8-2.2 3.3-2.1Z"/><path fill="none" stroke="#97f3ff" stroke-width="1.35" stroke-linecap="round" d="M5 16q7 5.6 14-.4m-2.9 0H19l-.6 2.4"/></symbol>
+    <symbol id="anghami" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#6531d5"/><g transform="rotate(38 12 12)" stroke="white" stroke-width="2.3" stroke-linecap="round"><path d="M5 10v5m4.6-9v12m4.8-13v12m4.6-8v5"/></g></symbol>
     <symbol id="more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#e6ecfc"/><g fill="#284ed8"><circle cx="6.5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="17.5" cy="12" r="1.5"/></g></symbol>
   </svg>
   <header class="wrap mast">
@@ -60,7 +73,7 @@
         <p class="byline" id="artist"></p>
         <p class="note" id="note" hidden></p>
         <div id="listening" hidden>
-          <h2 class="choose">选择音乐平台</h2>
+          <h2 class="choose">选择音乐平台<span id="direct-count"></span></h2>
           <div id="services" class="services"></div>
           <div id="matches"></div>
           <div class="actions">
@@ -80,34 +93,38 @@
       <button class="button white" id="load" hidden>显示更多</button>
     </section>
   </main>
-  <footer class="wrap"><span>听歌手记</span><span>跨平台匹配由 <a href="https://odesli.co/" target="_blank" rel="noopener noreferrer">Songlink</a> 提供</span></footer>
+  <footer class="wrap"><span>听歌手记</span><button id="about">平台匹配与数据来源</button></footer>
   <dialog id="editor" aria-labelledby="editor-title">
     <div class="inside">
       <div class="dialog-bar"><h2 id="editor-title">添加歌曲</h2><button class="icon-button" data-close aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div>
       <form id="form">
         <label class="field">Spotify 单曲链接或嵌入代码
-          <textarea id="source" rows="3" placeholder="粘贴 https://open.spotify.com/track/… 或整段 &lt;iframe&gt; 代码" required maxlength="10000" autofocus spellcheck="false"></textarea>
+          <textarea id="source" rows="2" placeholder="粘贴后自动生成分享链接并查找其他平台" required maxlength="10000" autofocus spellcheck="false"></textarea>
         </label>
         <p id="error" role="alert" hidden></p>
         <button class="button blue wide" id="generate">生成分享链接</button>
       </form>
       <div id="result" hidden>
         <p class="success" id="generated" role="status"></p>
+        <div id="found" aria-label="已匹配的直达链接"></div>
         <label class="field"><input id="result-url" type="text" readonly aria-label="分享链接"></label>
         <div class="actions">
           <button id="copy-result" type="button" class="button blue"><svg class="icon"><use href="#copy"/></svg>复制链接</button>
           <a id="preview" class="button white" target="_blank" rel="noopener">查看分享页<svg class="icon"><use href="#out"/></svg></a>
         </div>
         <p id="duplicate" class="hint" hidden>这首歌已经在公开歌单里，可以直接分享。</p>
+        <div class="retry-row" id="retry-row" hidden><button id="retry" type="button" class="text-link">重新匹配</button></div>
         <details id="publish">
-          <summary>收进公开歌单</summary>
-          <p class="hint">只有仓库维护者能收录歌曲。用 GitHub 确认提交后，歌单和分享页会一起更新。</p>
+          <summary>收进公开歌单，自动补查平台</summary>
+          <p class="hint">GitHub 确认提交后会自动补查直达链接，原分享地址继续有效。只有仓库维护者能收录歌曲。</p>
           <label class="field">歌名<input id="song-title" maxlength="160" type="text" required placeholder="如果没有自动识别，请填写歌名"></label>
-          <label class="field">歌手（选填）<input id="song-artist" maxlength="100" type="text" placeholder="方便以后搜索"></label>
+          <label class="field">歌手（选填）<input id="song-artist" maxlength="100" type="text" placeholder="没有自动识别时，可填写后点重新匹配"></label>
           <label class="field">推荐语（选填，公开可见）<textarea id="song-note" rows="2" maxlength="180" placeholder="你喜欢这首歌的哪一点？"></textarea></label>
           <details class="backup" id="extra">
             <summary>补充其他平台的单曲链接（选填）</summary>
-            <p class="hint">在这里粘贴你核对过的同一版本，听众就可以直接打开。留空时，页面会提供平台搜索和 Songlink 匹配结果。</p>
+            <p class="hint">填写的链接会优先使用。网易云音乐和 QQ 音乐的短链接请先打开，再复制单曲网页地址。</p>
+            <label class="field">网易云音乐<input type="url" id="song-netease" placeholder="https://music.163.com/song?id=…" maxlength="700"></label>
+            <label class="field">QQ 音乐<input type="url" id="song-qq" placeholder="https://y.qq.com/n/ryqq_v2/songDetail/…" maxlength="700"></label>
             <label class="field">Apple Music<input type="url" id="song-apple" placeholder="https://music.apple.com/…" maxlength="700"></label>
             <label class="field">YouTube Music<input type="url" id="song-youtube" placeholder="https://music.youtube.com/watch?v=…" maxlength="700"></label>
           </details>

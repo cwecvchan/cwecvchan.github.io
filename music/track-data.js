@@ -61,6 +61,18 @@ export function serviceId(service, value) {
   try {
     const url = new URL(value);
     if (url.protocol !== 'https:' || url.username || url.password || url.port) return '';
+    if (service === 'netease' && /^(?:y\.)?music\.163\.com$/.test(url.hostname)) {
+      const u = url.hash.startsWith('#/') ? new URL(url.origin+url.hash.slice(1)) : url;
+      if (!/^\/(?:m\/)?song\/?$/.test(u.pathname)) return '';
+      const id = u.searchParams.get('id');
+      return /^[1-9]\d{0,14}$/.test(id) ? id : '';
+    }
+    if (service === 'qq' && /^(?:i\.)?y\.qq\.com$/.test(url.hostname)) {
+      const detail = url.pathname.match(/^\/(?:n\/ryqq(?:_v2)?\/songDetail|n\/yqq\/song)\/([a-zA-Z0-9]{14})(?:\.html)?\/?$/);
+      if (detail) return detail[1];
+      const mid = url.searchParams.get('songmid');
+      return /\/song(?:Detail)?\/?/i.test(url.pathname) && /^[a-zA-Z0-9]{14}$/.test(mid) ? mid : '';
+    }
     if (service === 'apple' && url.hostname === 'music.apple.com') {
       const path = url.pathname.match(/^\/(?:[a-z]{2}\/)?(song|album)\/(?:[^/]+\/)?(\d{5,14})\/?$/i);
       if (!path) return '';
@@ -76,7 +88,7 @@ export function serviceId(service, value) {
   return '';
 }
 
-export function publication({ id, title, artist = '', note = '', cover, added, apple, youtube }) {
+export function publication({ id, title, artist = '', note = '', cover, added, apple, youtube, qq, netease, auto }) {
   if (!isId(id)) throw new TypeError('Spotify 歌曲编号无效。');
   if (typeof title !== 'string' || !title.trim()) throw new TypeError('请填写歌名。');
   if (typeof added !== 'string' || !Number.isFinite(Date.parse(added))) {
@@ -85,6 +97,9 @@ export function publication({ id, title, artist = '', note = '', cover, added, a
   const record = { id, title: title.trim(), artist: artist.trim(), note: note.trim(), cover: coverUrl(cover), added };
   if (/^\d{5,14}$/.test(apple || '')) record.apple = apple;
   if (/^[\w-]{11}$/.test(youtube || '')) record.youtube = youtube;
+  if (/^[A-Za-z0-9]{14}$/.test(qq || '')) record.qq = qq;
+  if (/^[1-9]\d{0,14}$/.test(netease || '')) record.netease = netease;
+  if (auto && Object.keys(auto).length) record.auto = auto;
   // 保留单行 JSON，防止备注里的换行、Liquid 标签或 HTML 被当作模板处理。
   const json = JSON.stringify(record).replace(/[<>\u007f-\u009f\u2028\u2029\ufeff]|\{(?=[{%#])/g,
     c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
